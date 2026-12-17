@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Digital Jap Mala & Mantra Counter Online | Daily Jaap Streak Tracker — Hindu Research Portal</title>
+<title>Digital Jap Mala: Online Mala Counter for Gayatri &amp; Mahamrityunjaya Mantra</title>
 <meta name="description" content="Free Digital Jap Mala with a 108-bead online mantra counter. Chant the Gayatri Mantra, Mahamrityunjaya Mantra, Hare Krishna, Om Namah Shivaya or your own mantra, and track your Daily Jaap Streak. A modern Sanatan Dharma tool for daily sadhana.">
-<meta name="keywords" content="Digital Jap Mala, Online Mantra Counter, Daily Jaap Streak, Gayatri Mantra Counter, Sanatan Dharma Tools, Mala Jaap Online, Mantra Jaap Tracker, Virtual Mala 108 Beads">
+<meta name="keywords" content="jap mala, digital jap mala, japa mala, mala counter, mantra counter online, 108 mantra counter, online jap mala, Gayatri Mantra, Mahamrityunjaya Mantra, jaap counter, जप माला, मंत्र जाप">
 <meta name="author" content="Hindu Research Portal">
 <meta name="robots" content="index, follow">
 <link rel="icon" type="image/png" href="images/fevicon.png">
 <link rel="canonical" href="https://hinduresearch.com/jap-mala.html">
 
 <meta property="og:type" content="website">
-<meta property="og:title" content="Digital Jap Mala & Mantra Counter Online | Daily Jaap Streak Tracker">
+<meta property="og:title" content="Digital Jap Mala: Online Mala Counter for Gayatri &amp; Mahamrityunjaya Mantra">
 <meta property="og:description" content="Chant Gayatri, Mahamrityunjaya, Hare Krishna & more on a virtual 108-bead mala. Build your daily jaap streak.">
 <meta property="og:url" content="https://hinduresearch.com/jap-mala.html">
 
@@ -269,6 +269,7 @@
     .jap-bead { width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; }
   }
 </style>
+<link rel="stylesheet" href="assets/css/rect.css">
 </head>
 
 <body>
@@ -309,11 +310,11 @@
 <div class="jap-stats-row">
   <div class="jap-stat">
     <div class="jap-stat-value" id="statStreak">0</div>
-    <div class="jap-stat-label" data-i18n="jap_stat_streak">🔥 Day Streak</div>
+    <div class="jap-stat-label" data-i18n="jap_stat_streak">Day Streak</div>
   </div>
   <div class="jap-stat">
     <div class="jap-stat-value" id="statTotal">0</div>
-    <div class="jap-stat-label" data-i18n="jap_stat_total">📿 Total Malas</div>
+    <div class="jap-stat-label" data-i18n="jap_stat_total">Total Malas</div>
   </div>
 </div>
 
@@ -342,12 +343,12 @@
   <div class="jap-tap-hint" data-i18n="jap_tap_hint">Tap to count a bead</div>
 
   <div class="jap-below-row">
-    <button class="jap-chime-btn" id="chimeToggleBtn">🔔 <span data-i18n="jap_chime_on">Chime On</span></button>
+    <button class="jap-chime-btn" id="chimeToggleBtn"><span data-i18n="jap_chime_on">Chime On</span></button>
     <button class="jap-reset-btn" id="resetBtn" data-i18n="jap_reset">Reset Count</button>
   </div>
 </div>
 
-<div class="jap-completion-msg" id="completionMsg" data-i18n="jap_completion">🎉 Mala complete! Your streak has been updated.</div>
+<div class="jap-completion-msg" id="completionMsg" data-i18n="jap_completion">Mala complete! Your streak has been updated.</div>
 
 <footer style="text-align: center; padding: 20px; background-color: #f9f9f9; margin-top: 40px; border-top: 1px solid #eee; font-family: sans-serif;">
     <p style="margin-bottom: 10px; color: #666; font-size: 14px;">© 2026 Hindu Research. All rights reserved.</p>
@@ -376,14 +377,14 @@
     nav_ayurveda: { en: "Ayurveda", hi: "आयुर्वेद" },
     jap_h1: { en: "Digital Jap Mala & Daily Streak Tracker", hi: "डिजिटल जाप माला और दैनिक स्ट्रीक ट्रैकर" },
     jap_sub: { en: "Tap the mala below to chant. Complete a full 108-bead mala once a day to keep your jaap streak alive.", hi: "जाप करने के लिए नीचे माला पर टैप करें। अपनी स्ट्रीक बनाए रखने के लिए दिन में एक बार पूरी 108-मनके माला पूरी करें।" },
-    jap_stat_streak: { en: "🔥 Day Streak", hi: "🔥 दिन की लगन" },
-    jap_stat_total: { en: "📿 Total Malas", hi: "📿 कुल माला" },
+    jap_stat_streak: { en: "Day Streak", hi: "दिन की लगन" },
+    jap_stat_total: { en: "Total Malas", hi: "कुल माला" },
     jap_custom_placeholder: { en: "Type your own mantra...", hi: "अपना मंत्र लिखें..." },
     jap_tap_hint: { en: "Tap to count a bead", hi: "मनका गिनने के लिए टैप करें" },
     jap_chime_on: { en: "Chime On", hi: "ध्वनि चालू" },
     jap_chime_off: { en: "Chime Off", hi: "ध्वनि बंद" },
     jap_reset: { en: "Reset Count", hi: "गिनती रीसेट करें" },
-    jap_completion: { en: "🎉 Mala complete! Your streak has been updated.", hi: "🎉 माला पूर्ण! आपकी स्ट्रीक अपडेट हो गई है।" }
+    jap_completion: { en: "Mala complete! Your streak has been updated.", hi: "माला पूर्ण! आपकी स्ट्रीक अपडेट हो गई है।" }
   };
 
   function applyLang(lang) {

@@ -14,9 +14,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <!-- SEO Meta Tags -->
-<title>Hanuman Chalisa, Shiv Tandav Stotram & More | Read & Listen Online | Hindu Research Portal</title>
-<meta name="description" content="Read and listen to authentic Hanuman Chalisa, Shiv Tandav Stotram, Durga Chalisa, and Bajrang Baan with Sanskrit lyrics, Hindi meaning, and audio. Daily pooja resources.">
-<meta name="keywords" content="hanuman chalisa lyrics hindi, shiv tandav stotram lyrics pdf, bajrang baan audio, durga chalisa lyrics, stotram library online, pooja lyrics and audio, sanatan dharma prayers">
+<title>Hanuman Chalisa Lyrics, Durga Chalisa, Bajrang Baan &amp; Shiv Tandav Stotram</title>
+<meta name="description" content="Hanuman Chalisa lyrics in Hindi, Durga Chalisa, Bajrang Baan and Shiv Tandav Stotram: read with Hindi meaning and listen to audio. हनुमान चालीसा, दुर्गा चालीसा।">
+<meta name="keywords" content="Hanuman Chalisa, Hanuman Chalisa lyrics, Hanuman Chalisa in Hindi, Durga Chalisa, Bajrang Baan, Shiv Tandav Stotram, Hanuman Chalisa path, Durga Chalisa lyrics, हनुमान चालीसा, दुर्गा चालीसा, बजरंग बाण, शिव तांडव स्तोत्र">
 <meta name="author" content="Hindu Research Portal">
 <meta name="robots" content="index, follow">
 <link rel="icon" type="image/png" href="images/fevicon.png">
@@ -24,8 +24,8 @@
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Hanuman Chalisa, Shiv Tandav Stotram & More | Hindu Research Portal">
-<meta property="og:description" content="Read and listen to authentic Hanuman Chalisa, Shiv Tandav Stotram, Durga Chalisa, and Bajrang Baan with Sanskrit lyrics, Hindi meaning, and audio.">
+<meta property="og:title" content="Hanuman Chalisa Lyrics, Durga Chalisa, Bajrang Baan &amp; Shiv Tandav Stotram">
+<meta property="og:description" content="Hanuman Chalisa lyrics in Hindi, Durga Chalisa, Bajrang Baan and Shiv Tandav Stotram: read with Hindi meaning and listen to audio. हनुमान चालीसा, दुर्गा चालीसा।">
 <meta property="og:url" content="https://hinduresearch.com/chalisa-library.html">
 
 <!-- BreadcrumbList Schema -->
@@ -612,6 +612,7 @@
     outline-offset: 2px;
   }
 </style>
+<link rel="stylesheet" href="assets/css/rect.css">
 </head>
 <body>
 
@@ -1005,10 +1006,14 @@
       b.setAttribute('aria-current', b.getAttribute('data-chant-id') === chant.id ? 'true' : 'false');
     });
 
-    document.title = chant.titleEn + " Lyrics, Meaning & Audio | Hindu Research Portal";
+    // keep the library-wide <title> until a visitor opens a specific chant
+    if (titleFromChant) document.title = chant.titleEn + " Lyrics in Hindi, Meaning & Audio | Hindu Research";
   }
 
+  var titleFromChant = false;
+
   function selectChant(id, scrollChip) {
+    titleFromChant = true;
     renderChant(id);
     if (history.replaceState) history.replaceState(null, '', '#' + id);
     if (scrollChip) {
@@ -1025,7 +1030,7 @@
 
   var initialId = chants[0].id;
   var hash = window.location.hash.replace('#', '');
-  if (hash && chants.some(function (c) { return c.id === hash; })) initialId = hash;
+  if (hash && chants.some(function (c) { return c.id === hash; })) { initialId = hash; titleFromChant = true; }
 
   currentChantId = initialId;
   applyLanguage(savedLang);

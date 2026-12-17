@@ -1,0 +1,3882 @@
+  :root {
+    /* ---- Day (Saffron Sunrise) palette ---- */
+    --bg-cream: #fbf3e6;
+    --saffron: #e8641a;
+    --saffron-dark: #b8460d;
+    --gold: #c99a3d;
+    --text-dark: #241c14;
+    --text-muted: #6e6153;
+    --border-soft: #ecdcc2;
+    --card-bg: #ffffff;
+    --header-shadow: rgba(184, 70, 13, 0.10);
+
+    /* ---- Shared design tokens ---- */
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
+    --radius-pill: 999px;
+    --shadow-sm: 0 2px 8px rgba(36, 28, 20, 0.06);
+    --shadow-md: 0 10px 30px -8px rgba(36, 28, 20, 0.14);
+    --shadow-lg: 0 24px 60px -18px rgba(36, 28, 20, 0.22);
+    --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
+    --font-display: 'Fraunces', 'Tiro Devanagari Hindi', serif;
+    --font-body: 'Inter', sans-serif;
+    --sky-day-opacity: 1;
+    --sky-night-opacity: 0;
+  }
+
+  /* ---- Night (repurposes the .green-mode class already wired up in JS
+         as a premium deep-navy "night mode" instead of the old green
+         theme; class name kept as-is so the existing toggle script,
+         localStorage key, and every page that shares it keep working) ---- */
+  body.green-mode {
+    --bg-cream: #0a0f24;
+    --saffron: #4fc3e8;
+    --saffron-dark: #1e6fa8;
+    --gold: #7fd8f0;
+    --text-dark: #eaf0ff;
+    --text-muted: #9fb0d9;
+    --border-soft: rgba(255, 255, 255, 0.12);
+    --card-bg: rgba(22, 30, 58, 0.72);
+    --header-shadow: rgba(0, 0, 0, 0.45);
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 10px 34px -8px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 24px 70px -16px rgba(0, 0, 0, 0.6);
+    --sky-day-opacity: 0;
+    --sky-night-opacity: 1;
+    /* every bit of accent text gets a soft black edge for crisp
+       legibility against the navy background, as requested */
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+  }
+
+  body.green-mode footer {
+    background-color: var(--card-bg) !important;
+    color: var(--text-muted) !important;
+    border-top-color: var(--border-soft) !important;
+  }
+
+  body.green-mode footer p {
+    color: var(--text-muted) !important;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    position: relative;
+    background-color: var(--bg-cream);
+    color: var(--text-dark);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.9s var(--ease-premium), color 0.9s var(--ease-premium);
+    overflow-x: hidden;
+  }
+
+  /* Premium display type for headings & titles across the whole site,
+     applied broadly via attribute-selector so every existing "*-title"
+     class picks it up without needing each rule touched individually. */
+  h1, h2, h3,
+  .brand-text,
+  [class$="-title"],
+  [class*="-title-"],
+  .quiz-box-title,
+  .quiz-result-title {
+    font-family: var(--font-display);
+    letter-spacing: 0.1px;
+  }
+
+  /* ===== AMBIENT SKY BACKGROUND (day \u2194 night) ===== */
+  .sky-layer {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    transition: opacity 1s var(--ease-premium);
+  }
+
+  .sky-day {
+    opacity: var(--sky-day-opacity);
+    background:
+      radial-gradient(120% 60% at 50% 0%, rgba(255, 214, 153, 0.55), transparent 60%),
+      linear-gradient(160deg, #fff6ea 0%, #fdead2 35%, #ffdcae 70%, #ffcf94 100%);
+  }
+
+  .sky-night {
+    opacity: var(--sky-night-opacity);
+    background:
+      radial-gradient(90% 50% at 50% 0%, rgba(66, 88, 158, 0.35), transparent 60%),
+      linear-gradient(180deg, #060a1a 0%, #0a1128 45%, #101a3a 100%);
+    overflow: hidden;
+  }
+
+  .star-layer {
+    position: absolute;
+    inset: 0;
+    animation: twinkle 4.5s ease-in-out infinite;
+    will-change: opacity;
+  }
+
+  .star-layer.mid { animation-duration: 6s; animation-delay: -1.5s; }
+  .star-layer.lg { animation-duration: 3.4s; animation-delay: -0.8s; }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.55; }
+    50% { opacity: 1; }
+  }
+
+  /* Perf: while the user is actively scrolling, freeze the twinkle/shooting-star
+     animations so the browser isn't repainting these heavy multi-gradient
+     layers on every scroll frame (this is what caused the dark-mode scroll
+     jank — .sky-day has no such animation, which is why light mode was smooth). */
+  body.is-scrolling .star-layer,
+  body.is-scrolling .shooting-star {
+    animation-play-state: paused;
+  }
+
+  .shooting-star {
+    position: absolute;
+    top: 12%;
+    left: -10%;
+    width: 140px;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(255,255,255,0.9), transparent);
+    border-radius: 999px;
+    opacity: 0;
+    transform: rotate(18deg);
+    animation: shoot 9s linear infinite;
+    animation-delay: 3s;
+  }
+
+  @keyframes shoot {
+    0% { opacity: 0; transform: translate(0, 0) rotate(18deg); }
+    2% { opacity: 1; }
+    6% { opacity: 0; transform: translate(60vw, 22vh) rotate(18deg); }
+    100% { opacity: 0; transform: translate(60vw, 22vh) rotate(18deg); }
+  }
+
+
+  .star-layer.sm {
+    background-image:
+    radial-gradient(circle, rgba(255,255,255,0.59) 0%, rgba(255,255,255,0) 70%) 63.94% 2.5% / 1.17px 1.17px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.53) 0%, rgba(255,255,255,0) 70%) 73.65% 67.67% / 1.54px 1.54px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0) 70%) 42.19% 2.98% / 1.13px 1.13px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0) 70%) 2.65% 19.88% / 1.39px 1.39px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0) 70%) 22.04% 58.93% / 1.49px 1.49px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.56) 0%, rgba(255,255,255,0) 70%) 80.58% 69.81% / 1.2px 1.2px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.54) 0%, rgba(255,255,255,0) 70%) 95.72% 33.66% / 1.06px 1.06px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.79) 0%, rgba(255,255,255,0) 70%) 84.75% 60.37% / 1.48px 1.48px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0) 70%) 53.62% 97.31% / 1.23px 1.23px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.73) 0%, rgba(255,255,255,0) 70%) 82.94% 61.85% / 1.52px 1.52px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0) 70%) 70.46% 4.58% / 1.14px 1.14px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.61) 0%, rgba(255,255,255,0) 70%) 7.98% 23.28% / 1.06px 1.06px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.58) 0%, rgba(255,255,255,0) 70%) 63.57% 36.48% / 1.22px 1.22px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.74) 0%, rgba(255,255,255,0) 70%) 26.7% 93.67% / 1.39px 1.39px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0) 70%) 17.11% 72.91% / 1.1px 1.1px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.77) 0%, rgba(255,255,255,0) 70%) 98.95% 64.0% / 1.33px 1.33px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.51) 0%, rgba(255,255,255,0) 70%) 84.29% 77.6% / 1.14px 1.14px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0) 70%) 31.55% 26.77% / 1.13px 1.13px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.66) 0%, rgba(255,255,255,0) 70%) 87.64% 31.47% / 1.39px 1.39px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 70%) 91.45% 45.89% / 1.16px 1.16px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.86) 0%, rgba(255,255,255,0) 70%) 56.14% 26.27% / 1.35px 1.35px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0) 70%) 39.94% 21.93% / 1.6px 1.6px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0) 70%) 9.09% 4.71% / 1.07px 1.07px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0) 70%) 79.21% 42.22% / 1.04px 1.04px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.84) 0%, rgba(255,255,255,0) 70%) 99.61% 52.91% / 1.58px 1.58px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.71) 0%, rgba(255,255,255,0) 70%) 1.15% 72.07% / 1.41px 1.41px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.67) 0%, rgba(255,255,255,0) 70%) 26.68% 64.1% / 1.07px 1.07px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.61) 0%, rgba(255,255,255,0) 70%) 45.37% 95.38% / 1.53px 1.53px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 70%) 50.06% 17.87% / 1.55px 1.55px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.56) 0%, rgba(255,255,255,0) 70%) 29.84% 63.89% / 1.37px 1.37px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.71) 0%, rgba(255,255,255,0) 70%) 76.25% 53.94% / 1.47px 1.47px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.87) 0%, rgba(255,255,255,0) 70%) 0.06% 32.42% / 1.01px 1.01px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.52) 0%, rgba(255,255,255,0) 70%) 87.87% 83.17% / 1.18px 1.18px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.69) 0%, rgba(255,255,255,0) 70%) 87.8% 94.69% / 1.05px 1.05px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 70%) 6.92% 76.06% / 1.46px 1.46px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 70%) 47.53% 54.98% / 1.16px 1.16px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.79) 0%, rgba(255,255,255,0) 70%) 42.31% 21.18% / 1.32px 1.32px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.76) 0%, rgba(255,255,255,0) 70%) 20.12% 31.17% / 1.6px 1.6px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.59) 0%, rgba(255,255,255,0) 70%) 43.81% 51.76% / 1.07px 1.07px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.59) 0%, rgba(255,255,255,0) 70%) 33.81% 58.83% / 1.14px 1.14px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.86) 0%, rgba(255,255,255,0) 70%) 7.1% 63.11% / 1.14px 1.14px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.77) 0%, rgba(255,255,255,0) 70%) 85.96% 7.09% / 1.14px 1.14px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.73) 0%, rgba(255,255,255,0) 70%) 21.42% 13.23% / 1.56px 1.56px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.58) 0%, rgba(255,255,255,0) 70%) 47.27% 78.46% / 1.48px 1.48px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.69) 0%, rgba(255,255,255,0) 70%) 9.69% 43.11% / 1.25px 1.25px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.54) 0%, rgba(255,255,255,0) 70%) 72.91% 67.34% / 1.59px 1.59px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 70%) 40.26% 33.93% / 1.52px 1.52px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.61) 0%, rgba(255,255,255,0) 70%) 19.02% 44.86% / 1.25px 1.25px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.84) 0%, rgba(255,255,255,0) 70%) 24.98% 92.33% / 1.27px 1.27px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.83) 0%, rgba(255,255,255,0) 70%) 55.03% 5.06% / 1.6px 1.6px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.57) 0%, rgba(255,255,255,0) 70%) 96.9% 92.64% / 1.51px 1.51px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.52) 0%, rgba(255,255,255,0) 70%) 48.56% 21.37% / 1.24px 1.24px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.81) 0%, rgba(255,255,255,0) 70%) 37.9% 98.53% / 1.16px 1.16px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 70%) 45.5% 42.3% / 1.57px 1.57px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0) 70%) 55.58% 71.84% / 1.09px 1.09px no-repeat;
+  }
+
+  .star-layer.mid {
+    background-image:
+    radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 70%) 96.87% 57.92% / 2.03px 2.03px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0) 70%) 5.72% 58.42% / 2.0px 2.0px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.67) 0%, rgba(255,255,255,0) 70%) 15.74% 96.08% / 1.66px 1.66px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0) 70%) 59.5% 67.52% / 1.79px 1.79px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 70%) 89.03% 24.62% / 2.08px 2.08px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0) 70%) 41.92% 58.37% / 2.02px 2.02px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.76) 0%, rgba(255,255,255,0) 70%) 20.43% 71.62% / 1.79px 1.79px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 70%) 67.17% 30.0% / 1.85px 1.85px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,1.0) 0%, rgba(255,255,255,0) 70%) 7.25% 45.83% / 2.4px 2.4px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0) 70%) 7.33% 21.32% / 1.81px 1.81px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.66) 0%, rgba(255,255,255,0) 70%) 88.09% 87.93% / 1.9px 1.9px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.99) 0%, rgba(255,255,255,0) 70%) 83.37% 70.35% / 2.09px 2.09px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0) 70%) 65.4% 0.78% / 2.25px 2.25px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0) 70%) 66.34% 93.89% / 1.71px 1.71px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.84) 0%, rgba(255,255,255,0) 70%) 10.7% 55.32% / 1.82px 1.82px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.71) 0%, rgba(255,255,255,0) 70%) 71.76% 20.36% / 2.11px 2.11px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.64) 0%, rgba(255,255,255,0) 70%) 48.85% 90.53% / 2.28px 2.28px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.91) 0%, rgba(255,255,255,0) 70%) 42.36% 27.67% / 1.6px 1.6px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.82) 0%, rgba(255,255,255,0) 70%) 63.71% 26.2% / 2.19px 2.19px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 70%) 42.77% 0.97% / 1.66px 1.66px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.83) 0%, rgba(255,255,255,0) 70%) 90.39% 54.56% / 2.27px 2.27px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0) 70%) 14.81% 12.74% / 1.85px 1.85px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.68) 0%, rgba(255,255,255,0) 70%) 79.61% 86.07% / 2.32px 2.32px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 70%) 24.95% 10.28% / 2.22px 2.22px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0) 70%) 40.64% 62.07% / 1.72px 1.72px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 70%) 86.46% 97.62% / 2.25px 2.25px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0) 70%) 2.48% 73.66% / 1.87px 1.87px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.71) 0%, rgba(255,255,255,0) 70%) 80.22% 86.41% / 2.25px 2.25px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0) 70%) 78.74% 10.81% / 2.3px 2.3px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0) 70%) 22.24% 81.66% / 1.97px 1.97px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.68) 0%, rgba(255,255,255,0) 70%) 79.53% 22.76% / 1.62px 1.62px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.71) 0%, rgba(255,255,255,0) 70%) 32.83% 86.44% / 2.37px 2.37px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.81) 0%, rgba(255,255,255,0) 70%) 64.15% 39.97% / 2.38px 2.38px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.67) 0%, rgba(255,255,255,0) 70%) 93.92% 11.53% / 2.38px 2.38px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.77) 0%, rgba(255,255,255,0) 70%) 96.25% 26.55% / 1.69px 1.69px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%) 72.85% 31.37% / 2.08px 2.08px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0) 70%) 38.52% 57.66% / 1.8px 1.8px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.89) 0%, rgba(255,255,255,0) 70%) 0.17% 92.56% / 2.03px 2.03px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.63) 0%, rgba(255,255,255,0) 70%) 74.2% 67.06% / 1.89px 1.89px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0) 70%) 66.42% 33.02% / 1.85px 1.85px no-repeat;
+  }
+
+  .star-layer.lg {
+    background-image:
+    radial-gradient(circle, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 70%) 71.98% 30.03% / 2.51px 2.51px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.86) 0%, rgba(255,255,255,0) 70%) 40.24% 29.57% / 2.33px 2.33px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 70%) 94.04% 67.73% / 3.1px 3.1px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.82) 0%, rgba(255,255,255,0) 70%) 30.09% 54.79% / 2.2px 2.2px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.87) 0%, rgba(255,255,255,0) 70%) 42.99% 58.0% / 2.85px 2.85px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.98) 0%, rgba(255,255,255,0) 70%) 44.22% 21.37% / 2.67px 2.67px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0) 70%) 79.6% 16.97% / 2.28px 2.28px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0) 70%) 63.29% 33.52% / 3.02px 3.02px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.76) 0%, rgba(255,255,255,0) 70%) 67.28% 22.46% / 2.4px 2.4px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.77) 0%, rgba(255,255,255,0) 70%) 24.48% 47.51% / 3.05px 3.05px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0) 70%) 41.44% 62.98% / 2.39px 2.39px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0) 70%) 49.44% 24.4% / 2.86px 2.86px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.86) 0%, rgba(255,255,255,0) 70%) 75.1% 77.0% / 2.31px 2.31px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.76) 0%, rgba(255,255,255,0) 70%) 17.59% 95.8% / 2.72px 2.72px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0) 70%) 24.92% 84.83% / 2.66px 2.66px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.99) 0%, rgba(255,255,255,0) 70%) 66.76% 98.79% / 2.8px 2.8px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0) 70%) 89.14% 61.27% / 2.92px 2.92px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0) 70%) 83.06% 54.79% / 3.1px 3.1px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.91) 0%, rgba(255,255,255,0) 70%) 47.47% 25.92% / 2.45px 2.45px no-repeat,
+    radial-gradient(circle, rgba(255,255,255,0.82) 0%, rgba(255,255,255,0) 70%) 76.58% 52.13% / 2.83px 2.83px no-repeat;
+  }
+
+  /* ===== Sun / Moon toggle icon ===== */
+  .theme-toggle {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .toggle-icon {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 18px;
+    height: 18px;
+    transition: transform 0.6s var(--ease-premium), opacity 0.45s ease;
+  }
+
+  .toggle-icon-sun {
+    color: var(--saffron-dark);
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+
+  .toggle-icon-moon {
+    color: var(--gold);
+    opacity: 0;
+    transform: translateY(14px) rotate(-45deg) scale(0.7);
+  }
+
+  body.green-mode .toggle-icon-sun {
+    opacity: 0;
+    transform: translateY(-14px) rotate(45deg) scale(0.7);
+  }
+
+  body.green-mode .toggle-icon-moon {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+
+  /* ===== HEADER ===== */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: color-mix(in srgb, var(--bg-cream) 88%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(14px) saturate(1.4);
+    border-bottom: 1px solid var(--border-soft);
+    box-shadow: 0 2px 24px var(--header-shadow);
+    transition: background-color 0.9s var(--ease-premium), border-color 0.9s var(--ease-premium), box-shadow 0.9s var(--ease-premium);
+  }
+
+  /* Perf: dark mode's backdrop behind the sticky header is a busy, animated
+     multi-gradient star field, so a full 14px blur+saturate is much more
+     expensive to recompute per scroll frame than in light mode (static sky).
+     A lighter blur here keeps the glass effect without the jank. */
+  body.green-mode .site-header {
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  /* Brand / Logo */
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text-dark);
+  }
+
+  .om-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, var(--saffron), var(--gold));
+    color: #fff5eb;
+    font-size: 20px;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(204, 82, 0, 0.35);
+  }
+
+  .brand-text {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: 19px;
+    line-height: 1.15;
+    letter-spacing: 0.2px;
+  }
+
+  .logo-icon-svg {
+    width: 26px;
+    height: 26px;
+    display: block;
+    transition: transform .7s cubic-bezier(.65, 0, .35, 1);
+  }
+
+  .brand-text .brand-accent {
+    color: var(--saffron-dark);
+  }
+
+  /* ===== NAV (desktop) ===== */
+  .main-nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .main-nav a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-size: 15px;
+    font-weight: 500;
+    position: relative;
+    padding: 4px 2px;
+    transition: color 0.2s ease;
+  }
+
+  .main-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 0%;
+    height: 2px;
+    background-color: var(--saffron);
+    transition: width 0.25s ease;
+  }
+
+  .main-nav a:hover,
+  .main-nav a:focus-visible {
+    color: var(--saffron-dark);
+  }
+
+  .main-nav a:hover::after,
+  .main-nav a:focus-visible::after {
+    width: 100%;
+  }
+
+  /* ===== Right side controls ===== */
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* Language Switcher */
+  .lang-switch {
+    display: flex;
+    align-items: center;
+    background-color: var(--card-bg);
+    border: 1.5px solid var(--saffron);
+    border-radius: 999px;
+    padding: 3px;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .lang-switch button {
+    border: none;
+    background: transparent;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    color: var(--saffron-dark);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .lang-switch button.active {
+    background-color: var(--saffron);
+    color: #fff5eb;
+  }
+
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    border-radius: 50%;
+    border: 1.5px solid var(--saffron);
+    background-color: var(--card-bg);
+    cursor: pointer;
+    font-size: 17px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .theme-toggle:hover {
+    transform: scale(1.06);
+  }
+
+  /* Hamburger (mobile only) */
+  .nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+  }
+
+  .nav-toggle span {
+    width: 22px;
+    height: 2.5px;
+    background-color: var(--saffron-dark);
+    border-radius: 2px;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+
+  .nav-toggle.open span:nth-child(1) {
+    transform: translateY(6.5px) rotate(45deg);
+  }
+  .nav-toggle.open span:nth-child(2) {
+    opacity: 0;
+  }
+  .nav-toggle.open span:nth-child(3) {
+    transform: translateY(-6.5px) rotate(-45deg);
+  }
+
+  /* Account avatar (top-right corner, shows only when logged in) */
+  .account-menu {
+    position: relative;
+    display: none; /* JS switches this to flex once a session exists */
+    align-items: center;
+  }
+
+  .account-avatar-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    overflow: hidden;
+    background: linear-gradient(145deg, var(--saffron), var(--saffron-dark));
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .account-avatar-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .account-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    min-width: 180px;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(46, 42, 38, 0.15);
+    padding: 10px;
+    display: none;
+    z-index: 700;
+  }
+
+  .account-dropdown.open {
+    display: block;
+  }
+
+  .account-dropdown-name {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-dark);
+    padding: 6px 8px 10px;
+    border-bottom: 1px solid var(--border-soft);
+    margin-bottom: 6px;
+    word-break: break-word;
+  }
+
+  .account-dropdown-logout {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 8px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #c0392b;
+    cursor: pointer;
+  }
+
+  .account-dropdown-logout:hover {
+    background-color: var(--card-bg);
+  }
+
+  /* ===== Mobile responsive ===== */
+  @media (max-width: 760px) {
+    .brand-text {
+      font-size: 16px;
+    }
+
+    .main-nav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background-color: var(--bg-cream);
+      border-bottom: 2px solid var(--saffron);
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .main-nav.open {
+      max-height: 280px;
+    }
+
+    .main-nav a {
+      width: 100%;
+      padding: 14px 20px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .main-nav a::after {
+      display: none;
+    }
+
+    .nav-toggle {
+      display: flex;
+    }
+
+    .lang-switch button {
+      padding: 5px 9px;
+      font-size: 12px;
+    }
+  }
+
+  /* ===== RISHI AI — STICKY BOTTOM-LEFT WIDGET ===== */
+  .rishi-widget {
+    position: fixed;
+    bottom: 18px;
+    left: 18px;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: linear-gradient(145deg, #ffffff, #fff8ef);
+    border: 1.5px solid var(--saffron);
+    border-radius: 999px;
+    padding: 6px 14px 6px 6px;
+    box-shadow: 0 8px 22px rgba(204, 82, 0, 0.22);
+    cursor: pointer;
+    font-family: inherit;
+    will-change: transform;
+    /* Perf: only "transform" is animated here now (compositor-only, cheap).
+       Previously this also transitioned "padding" on the .compact toggle,
+       which is a layout-affecting property and forced a reflow every time
+       the widget shrank/grew while scrolling — that reflow, stacked on top
+       of the scroll's own layout work, was the glitch. */
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                box-shadow 0.2s ease;
+  }
+
+  .rishi-widget:hover,
+  .rishi-widget:focus-visible {
+    box-shadow: 0 10px 26px rgba(204, 82, 0, 0.32);
+  }
+
+  /* While actively being dragged, kill the transition so it tracks the finger 1:1 */
+  .rishi-widget.dragging {
+    transition: none;
+    cursor: grabbing;
+  }
+
+  /* Compact state once the page is scrolled — shrinks ~30% via transform only
+     (no padding change), so the shrink is a cheap compositor animation. */
+  .rishi-widget.compact {
+    transform: scale(0.78);
+    transform-origin: bottom left;
+  }
+
+  .rishi-widget-avatar {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, var(--saffron), var(--gold));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff5eb;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  /* Perf: the pulsing glow used to animate the avatar's own box-shadow
+     directly, which forces the browser to repaint that element on every
+     animation frame, continuously — this fought with scroll repaints and
+     was the other half of the "moving around glitches" issue. Now it's a
+     separate pseudo-element ring animating transform + opacity only, which
+     runs on the compositor thread and never triggers paint/layout. */
+  .rishi-widget-avatar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    box-shadow: 0 0 0 0 rgba(255, 102, 0, 0.35);
+    animation: rishiPulseGlow 2.6s ease-in-out infinite;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+
+  body.is-scrolling .rishi-widget-avatar::after {
+    animation-play-state: paused;
+  }
+
+  @keyframes rishiPulseGlow {
+    0% { transform: scale(1); opacity: 0.55; }
+    50% { transform: scale(1.18); opacity: 0; }
+    100% { transform: scale(1); opacity: 0; }
+  }
+
+  .rishi-widget-label {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--saffron-dark);
+    white-space: nowrap;
+  }
+
+  /* ===== RISHI AI — AUTH MODAL ===== */
+  .rishi-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(46, 42, 38, 0.45);
+    backdrop-filter: blur(2px);
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .rishi-modal-overlay.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .rishi-modal {
+    position: relative;
+    background-color: var(--card-bg);
+    border: 1.5px solid var(--border-soft);
+    border-top: 4px solid var(--saffron);
+    border-radius: 18px;
+    max-width: 380px;
+    width: 100%;
+    padding: 34px 28px 28px;
+    text-align: center;
+    transform: translateY(14px) scale(0.97);
+    transition: transform 0.3s ease;
+    box-shadow: 0 18px 50px rgba(46, 42, 38, 0.25);
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .rishi-modal-overlay.visible .rishi-modal {
+    transform: translateY(0) scale(1);
+  }
+
+  .rishi-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--border-soft);
+    color: var(--text-muted);
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .rishi-modal-close:hover,
+  .rishi-modal-close:focus-visible {
+    background-color: var(--saffron);
+    color: #ffffff;
+  }
+
+  .rishi-modal-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    margin: 0 auto 16px;
+    background: linear-gradient(145deg, var(--saffron), var(--gold));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff5eb;
+    font-size: 24px;
+    font-weight: 700;
+  }
+
+  .rishi-modal h3 {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: 20px;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+  }
+
+  .rishi-modal p {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+
+  .rishi-form-field {
+    text-align: left;
+    margin-bottom: 14px;
+  }
+
+  .rishi-form-field label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 5px;
+  }
+
+  .rishi-form-field input {
+    width: 100%;
+    padding: 10px 13px;
+    border: 1.5px solid var(--border-soft);
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text-dark);
+    background-color: var(--card-bg);
+    outline: none;
+    transition: border-color 0.2s ease;
+  }
+
+  .rishi-form-field input:focus {
+    border-color: var(--saffron);
+  }
+
+  .rishi-modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .rishi-modal-actions button {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+  }
+
+  .rishi-btn-primary {
+    border: none;
+    background: linear-gradient(145deg, var(--saffron), var(--saffron-dark));
+    color: #ffffff;
+  }
+
+  .rishi-btn-primary:hover,
+  .rishi-btn-primary:focus-visible {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(204, 82, 0, 0.35);
+  }
+
+  .rishi-btn-secondary {
+    border: 1.5px solid var(--border-soft);
+    background-color: transparent;
+    color: var(--text-dark);
+  }
+
+  .rishi-btn-secondary:hover,
+  .rishi-btn-secondary:focus-visible {
+    background-color: var(--card-bg);
+  }
+
+  .rishi-modal-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0;
+    font-size: 11.5px;
+    color: #b3a89b;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .rishi-modal-divider::before,
+  .rishi-modal-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: var(--border-soft);
+  }
+
+  .rishi-demo-link {
+    background: none;
+    border: none;
+    color: var(--saffron-dark);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 4px;
+  }
+
+  .rishi-btn-google {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border-soft);
+    background-color: var(--card-bg);
+    color: var(--text-dark);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+  }
+
+  .rishi-btn-google:hover,
+  .rishi-btn-google:focus-visible {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(46, 42, 38, 0.12);
+  }
+
+  .rishi-btn-google svg {
+    flex-shrink: 0;
+  }
+
+  /* ===== RISHI AI — FULL CHAT OVERLAY (slide-up, post-login) ===== */
+  .rishi-chat-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 600;
+    background-color: var(--bg-cream);
+    display: flex;
+    flex-direction: column;
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .rishi-chat-overlay.open {
+    transform: translateY(0);
+  }
+
+  .rishi-chat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1.5px solid var(--border-soft);
+    background-color: var(--bg-cream);
+    flex-shrink: 0;
+  }
+
+  .rishi-chat-header-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 700;
+    color: var(--saffron-dark);
+    font-size: 15px;
+  }
+
+  .rishi-chat-header-brand .om-mark {
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
+  }
+
+  .rishi-chat-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--border-soft);
+    color: var(--text-muted);
+    font-size: 17px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .rishi-chat-close:hover,
+  .rishi-chat-close:focus-visible {
+    background-color: var(--saffron);
+    color: #ffffff;
+  }
+
+  .rishi-chat-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+    overflow-y: auto;
+  }
+
+  .rishi-chat-body.has-messages {
+    justify-content: flex-start;
+    align-items: stretch;
+    text-align: left;
+  }
+
+  .rishi-chat-msg {
+    max-width: 78%;
+    padding: 10px 16px;
+    border-radius: 16px;
+    margin-bottom: 10px;
+    font-size: 14.5px;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .rishi-chat-msg.user {
+    align-self: flex-end;
+    background: linear-gradient(120deg, var(--saffron-dark), var(--saffron));
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+  }
+
+  .rishi-chat-msg.assistant {
+    align-self: flex-start;
+    background-color: #fff4e6;
+    color: #3a2a1a;
+    border: 1px solid var(--border-soft);
+    border-bottom-left-radius: 4px;
+  }
+
+  .rishi-chat-msg.assistant.loading {
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  .rishi-chat-empty-title {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: clamp(36px, 9vw, 56px);
+    font-weight: 700;
+    line-height: 1.05;
+    background: linear-gradient(120deg, var(--saffron-dark), var(--gold) 45%, var(--saffron));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 12px;
+  }
+
+  .rishi-chat-empty-sub {
+    font-size: clamp(13px, 2.4vw, 15.5px);
+    color: var(--text-muted);
+    font-weight: 500;
+    max-width: 440px;
+  }
+
+  .rishi-chat-input-bar {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 16px;
+    background-color: var(--card-bg);
+    border: 1.5px solid var(--border-soft);
+    border-radius: 999px;
+    padding: 8px 8px 8px 22px;
+    box-shadow: 0 8px 28px rgba(204, 82, 0, 0.10);
+  }
+
+  .rishi-chat-input-bar input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14.5px;
+    color: var(--text-dark);
+    min-width: 0;
+  }
+
+  .rishi-chat-input-bar input::placeholder {
+    color: #b3a89b;
+  }
+
+  .rishi-chat-send-btn {
+    flex-shrink: 0;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(145deg, var(--saffron), var(--saffron-dark));
+    color: #fff5eb;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .rishi-chat-send-btn:hover,
+  .rishi-chat-send-btn:focus-visible {
+    transform: scale(1.06);
+    box-shadow: 0 4px 14px rgba(204, 82, 0, 0.4);
+  }
+
+  @media (max-width: 600px) {
+    .rishi-widget {
+      bottom: 14px;
+      left: 14px;
+      padding: 6px 12px 6px 6px;
+    }
+
+    .rishi-widget-label {
+      font-size: 13.5px;
+    }
+
+    .rishi-chat-input-bar {
+      margin: 12px;
+      padding: 7px 7px 7px 16px;
+    }
+  }
+
+  /* ===== SWASTIKA EMBLEM ===== */
+  .swastika-badge {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(165deg, #ffffff, #fff8ef);
+    border: 1.5px solid var(--saffron);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(204, 82, 0, 0.15);
+    z-index: 3;
+  }
+
+  .swastika-emblem {
+    width: 30px;
+    height: 30px;
+    transform: rotate(0deg);
+    transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1),
+                filter 0.7s ease;
+    filter: drop-shadow(0 0 0 rgba(255, 102, 0, 0));
+  }
+
+  .swastika-emblem.pulse {
+    filter: drop-shadow(0 0 8px rgba(255, 102, 0, 0.6));
+  }
+
+  .swastika-emblem path,
+  .swastika-emblem circle {
+    fill: var(--saffron-dark);
+  }
+
+  @media (max-width: 600px) {
+    .swastika-badge {
+      width: 46px;
+      height: 46px;
+    }
+    .swastika-emblem {
+      width: 25px;
+      height: 25px;
+    }
+  }
+
+  /* ===== LATEST RESEARCH NEWS — HOMEPAGE ENTRY ===== */
+  .homepage-news-section {
+    background-color: var(--bg-cream);
+    padding: 24px 18px 16px;
+  }
+
+  .homepage-news-card {
+    max-width: 900px;
+    min-height: 150px;
+    margin: 0 auto;
+    padding: 20px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    background: linear-gradient(135deg, var(--card-bg), var(--card-bg));
+    border: 1.5px solid var(--gold);
+    border-left: 5px solid var(--saffron);
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  body.green-mode .homepage-news-card {
+    background: linear-gradient(135deg, rgba(22, 30, 58, 0.9), rgba(22, 30, 58, 0.72));
+  }
+
+  .homepage-news-copy {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .homepage-news-badge {
+    display: inline-block;
+    margin-bottom: 6px;
+    color: var(--saffron-dark);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .07em;
+  }
+
+  .homepage-news-title {
+    margin: 0 0 5px;
+    color: var(--text-dark);
+    font-size: clamp(19px, 3vw, 25px);
+    line-height: 1.2;
+  }
+
+  .homepage-news-desc {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.5;
+    max-width: 680px;
+  }
+
+  .homepage-news-btn {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 9px 17px;
+    border-radius: 999px;
+    background: linear-gradient(145deg, var(--saffron), var(--saffron-dark));
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(204, 82, 0, .16);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+
+  .homepage-news-btn:hover,
+  .homepage-news-btn:focus-visible {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(204, 82, 0, .24);
+  }
+
+  /* The original rotating Sanatan Facts bar remains fully functional,
+     but is intentionally made more compact so News gets equal prominence. */
+  .facts-section {
+    padding-top: 18px;
+    padding-bottom: 18px;
+  }
+
+  .facts-card {
+    padding: 19px 50px 16px;
+  }
+
+  .fact-text {
+    font-size: 14px;
+    line-height: 1.45;
+    margin-bottom: 9px;
+  }
+
+  .facts-dots {
+    margin-top: 9px;
+  }
+
+  @media (max-width: 600px) {
+    .homepage-news-section {
+      padding: 16px 12px 10px;
+    }
+
+    .homepage-news-card {
+      min-height: 0;
+      padding: 17px 18px;
+      gap: 12px;
+    }
+
+    .homepage-news-card {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .homepage-news-title {
+      font-size: 18px;
+    }
+
+    .homepage-news-desc {
+      font-size: 12.5px;
+    }
+
+    .homepage-news-btn {
+      min-height: 38px;
+      padding: 8px 13px;
+      font-size: 12px;
+    }
+
+    .facts-section {
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+
+    .facts-card {
+      padding: 15px 38px 13px;
+    }
+
+    .fact-text {
+      font-size: 13px;
+      line-height: 1.4;
+      margin-bottom: 7px;
+    }
+
+    .facts-dots {
+      margin-top: 7px;
+    }
+  }
+
+  /* ===== DAILY SANATAN FACTS SLIDER ===== */
+  .facts-section {
+    background-color: var(--bg-cream);
+    padding: 22px 18px 20px;
+  }
+
+  .facts-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .facts-card {
+    position: relative;
+    background: linear-gradient(165deg, #ffffff, #fff8ef);
+    border: 1.5px solid var(--border-soft);
+    border-left: 5px solid var(--saffron);
+    border-radius: 16px;
+    padding: 22px 52px 22px;
+    height: auto;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 6px 20px rgba(204, 82, 0, 0.07);
+  }
+
+  .facts-track {
+    position: relative;
+    width: 100%;
+    height: auto;
+  }
+
+  .fact-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+    pointer-events: none;
+  }
+
+  .fact-slide.active {
+    position: relative;
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .fact-source {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #ffffff;
+    background-color: var(--saffron);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+    letter-spacing: 0.03em;
+  }
+
+  .fact-text {
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--text-dark);
+    margin-bottom: 14px;
+  }
+
+  .fact-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .whatsapp-share {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #25d366;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 999px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .whatsapp-share:hover,
+  .whatsapp-share:focus-visible {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(37, 211, 102, 0.35);
+  }
+
+  .whatsapp-share svg {
+    width: 14px;
+    height: 14px;
+    fill: #ffffff;
+  }
+
+  .facts-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1.5px solid var(--saffron);
+    background-color: #ffffff;
+    color: var(--saffron-dark);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    z-index: 2;
+  }
+
+  .facts-arrow:hover,
+  .facts-arrow:focus-visible {
+    background-color: var(--saffron);
+    color: #ffffff;
+  }
+
+  .facts-arrow-left { left: 10px; }
+  .facts-arrow-right { right: 10px; }
+
+  .facts-dots {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 16px;
+  }
+
+  .facts-dots button {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--border-soft);
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 0.2s ease, width 0.2s ease;
+  }
+
+  .facts-dots button.active {
+    background-color: var(--saffron);
+    width: 22px;
+    border-radius: 5px;
+  }
+
+  @media (max-width: 600px) {
+    .facts-card {
+      padding: 24px 40px 26px;
+    }
+
+    .fact-text {
+      font-size: 14.5px;
+    }
+
+    .facts-arrow {
+      width: 28px;
+      height: 28px;
+      font-size: 17px;
+    }
+
+    .facts-arrow-left { left: 4px; }
+    .facts-arrow-right { right: 4px; }
+  }
+
+  /* ===== UNIVERSAL SEARCH BAR ===== */
+  .search-section {
+    padding: 0 18px 40px;
+  }
+
+  .search-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .search-bar-wrap {
+    position: relative;
+    border-radius: 8px;
+    padding: 1.5px;
+    background: linear-gradient(120deg, #1b5e20, #81c784);
+    box-shadow: 0 6px 18px rgba(27, 94, 32, 0.12);
+  }
+
+  .search-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--card-bg);
+    border-radius: 6.5px;
+    padding: 13px 16px;
+  }
+
+  .search-icon {
+    flex-shrink: 0;
+    width: 19px;
+    height: 19px;
+    color: #2e7d32;
+  }
+
+  .search-bar input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14.5px;
+    color: var(--text-dark);
+    min-width: 0;
+  }
+
+  .search-bar input::placeholder {
+    color: #a89a89;
+  }
+
+  .search-clear-btn {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: none;
+    background-color: var(--border-soft);
+    color: var(--text-muted);
+    font-size: 12px;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .search-clear-btn.show {
+    display: flex;
+  }
+
+  /* Trending tags row */
+  .trending-row {
+    display: none;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 0 2px;
+  }
+
+  .trending-row.show {
+    display: flex;
+  }
+
+  .trending-label {
+    width: 100%;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+  }
+
+  .trending-tag {
+    border: 1.5px solid var(--border-soft);
+    background-color: var(--card-bg);
+    color: var(--text-dark);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .trending-tag:hover,
+  .trending-tag:focus-visible {
+    border-color: var(--saffron);
+    background-color: var(--card-bg);
+  }
+
+  /* Dynamic results panel */
+  .search-results {
+    display: none;
+    margin-top: 14px;
+    background-color: var(--card-bg);
+    border: 1.5px solid var(--border-soft);
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(46, 42, 38, 0.10);
+    padding: 18px;
+    max-height: 420px;
+    overflow-y: auto;
+  }
+
+  .search-results.show {
+    display: block;
+  }
+
+  .results-group {
+    margin-bottom: 20px;
+  }
+
+  .results-group:last-child {
+    margin-bottom: 0;
+  }
+
+  .results-group-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--saffron-dark);
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1.5px solid var(--border-soft);
+  }
+
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 10px;
+  }
+
+  .result-card {
+    border: 1.5px solid var(--border-soft);
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .result-thumb {
+    width: 100%;
+    height: 72px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #fff0dc, #ffe0bd);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: var(--saffron-dark);
+  }
+
+  .result-name {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-dark);
+    line-height: 1.3;
+  }
+
+  .result-price {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--saffron-dark);
+  }
+
+  .result-btn {
+    border: none;
+    border-radius: 7px;
+    padding: 8px 10px;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    background: linear-gradient(145deg, var(--saffron), var(--saffron-dark));
+    color: #ffffff;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .result-btn:hover,
+  .result-btn:focus-visible {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(204, 82, 0, 0.3);
+  }
+
+  .result-btn.cart-btn {
+    background: linear-gradient(145deg, #2e7d32, #1b5e20);
+  }
+
+  /* Empty state */
+  .search-empty-state {
+    display: none;
+    text-align: center;
+    padding: 26px 14px;
+  }
+
+  .search-empty-state.show {
+    display: block;
+  }
+
+  .search-empty-state p {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+
+  .ask-rishi-link {
+    border: 1.5px solid var(--saffron);
+    background-color: #fff8ef;
+    color: var(--saffron-dark);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 9px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .ask-rishi-link:hover,
+  .ask-rishi-link:focus-visible {
+    background-color: var(--saffron);
+    color: #ffffff;
+  }
+
+  @media (max-width: 600px) {
+    .search-bar {
+      padding: 11px 13px;
+    }
+
+    .results-grid {
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    }
+  }
+
+  /* ===== VEDIC SCIENTISTS STORIES (Instagram-style) ===== */
+  .stories-section {
+    padding: 0 0 40px;
+  }
+
+  .stories-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .stories-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--saffron-dark);
+    padding: 0 18px;
+    margin-bottom: 12px;
+  }
+
+  .stories-row {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding: 4px 18px 10px;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .stories-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .story-item {
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 72px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .story-ring {
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    padding: 2.5px;
+    background: linear-gradient(135deg, #1b5e20, #81c784);
+    flex-shrink: 0;
+  }
+
+  .story-ring.surprise {
+    background: linear-gradient(135deg, var(--saffron), var(--gold));
+  }
+
+  .story-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid var(--bg-cream);
+    background-size: cover;
+    background-position: center;
+    background-color: var(--card-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+  }
+
+  .story-name {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-dark);
+    text-align: center;
+    line-height: 1.25;
+    width: 100%;
+  }
+
+  /* ===== CHAT WITH GREAT PERSONALITIES — vertical stack, distinct from
+     the horizontal scientist story-rows above. Each new personality is
+     just another .personality-card appended below, so the list grows
+     downward as more are added. Each card is a wide, short light-blue
+     bar with the avatar on the left and name to its right. ===== */
+  .personality-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 18px 6px;
+  }
+
+  .personality-card {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    width: 100%;
+    max-width: 380px;
+    padding: 8px 20px 8px 8px;
+    background-color: #eaf2ff;
+    border: 2px solid #93c5fd;
+    border-radius: 999px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .personality-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.15);
+  }
+
+  .personality-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background-color: var(--card-bg);
+    background-size: cover;
+    background-position: center;
+    border: 2.5px solid var(--saffron);
+    box-shadow: 0 3px 10px rgba(204, 82, 0, 0.18);
+    flex-shrink: 0;
+  }
+
+  .personality-name-badge {
+    color: #1d4ed8;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+    letter-spacing: 0.01em;
+  }
+
+  /* ===== HINDU PHILOSOPHERS golden link card ===== */
+  .philosophers-link-card {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    width: 100%;
+    max-width: 380px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    background: linear-gradient(135deg, #fff8e6, #fce9b8);
+    border: 2px solid var(--gold);
+    border-radius: 999px;
+    box-shadow: 0 3px 10px rgba(212, 160, 23, 0.18);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .philosophers-link-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(212, 160, 23, 0.28);
+  }
+
+  .philosophers-link-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .philosophers-link-text {
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+    letter-spacing: 0.01em;
+    flex: 1;
+  }
+
+  .philosophers-link-arrow {
+    color: var(--gold);
+    font-size: 16px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* Story Modal */
+  .story-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(46, 42, 38, 0.55);
+    backdrop-filter: blur(2px);
+    z-index: 550;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .story-modal-overlay.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .story-modal {
+    position: relative;
+    background-color: var(--card-bg);
+    border-radius: 18px;
+    max-width: 420px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    transform: translateY(14px) scale(0.97);
+    transition: transform 0.3s ease;
+    box-shadow: 0 18px 50px rgba(46, 42, 38, 0.3);
+  }
+
+  .story-modal-overlay.visible .story-modal {
+    transform: translateY(0) scale(1);
+  }
+
+  .story-modal-image {
+    width: 100%;
+    height: 180px;
+    background-size: cover;
+    background-position: center;
+    background-color: var(--card-bg);
+    border-radius: 18px 18px 0 0;
+  }
+
+  .story-modal-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    background-color: var(--saffron-dark);
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.3);
+    z-index: 5;
+  }
+
+  .story-modal-close:hover,
+  .story-modal-close:focus-visible {
+    background-color: var(--saffron);
+    color: #ffffff;
+  }
+
+  .story-modal-body {
+    padding: 22px 24px 26px;
+  }
+
+  .story-modal-name {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: 21px;
+    color: var(--text-dark);
+    margin-bottom: 16px;
+  }
+
+  .story-block {
+    margin-bottom: 16px;
+  }
+
+  .story-block:last-child {
+    margin-bottom: 0;
+  }
+
+  .story-block-label {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #ffffff;
+    background-color: var(--saffron);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 7px;
+    letter-spacing: 0.02em;
+  }
+
+  .story-block-text {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--text-dark);
+  }
+
+  /* CTA button inside a scientist's profile modal (e.g. Ramanujan AI chat) */
+  .btn-chat {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding: 12px 20px;
+    background: linear-gradient(145deg, var(--saffron), var(--saffron-dark));
+    color: #fff5eb;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14.5px;
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(204, 82, 0, 0.25);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .btn-chat:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(204, 82, 0, 0.32);
+  }
+
+  /* Quiz modal specific */
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 4px;
+  }
+
+  .quiz-option {
+    text-align: left;
+    border: 1.5px solid var(--border-soft);
+    background-color: var(--card-bg);
+    color: var(--text-dark);
+    font-family: inherit;
+    font-size: 13px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  .quiz-option:hover,
+  .quiz-option:focus-visible {
+    border-color: var(--saffron);
+    background-color: var(--card-bg);
+  }
+
+  .quiz-option.correct {
+    border-color: #2e7d32;
+    background-color: #e8f5e9;
+    color: #1b5e20;
+    font-weight: 600;
+  }
+
+  .quiz-option.wrong {
+    border-color: #c62828;
+    background-color: #ffebee;
+    color: #b71c1c;
+  }
+
+  .quiz-option:disabled {
+    cursor: default;
+  }
+
+  .quiz-feedback {
+    margin-top: 12px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--saffron-dark);
+    min-height: 18px;
+  }
+
+  @media (max-width: 600px) {
+    .story-item {
+      width: 64px;
+    }
+
+    .story-ring {
+      width: 58px;
+      height: 58px;
+    }
+
+    .story-name {
+      font-size: 10.5px;
+    }
+  }
+
+  /* ===== DEDICATED DAILY QUIZ BOX ===== */
+  .quiz-box-section {
+    padding: 4px 18px 28px;
+  }
+
+  .quiz-box-inner {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .quiz-box {
+    background: linear-gradient(165deg, #fff8ef, #fff0dc);
+    border: 1.5px solid var(--border-soft);
+    border-top: 4px solid var(--saffron);
+    border-radius: 16px;
+    padding: 16px 18px 18px;
+    box-shadow: 0 8px 26px rgba(204, 82, 0, 0.10);
+  }
+
+  .quiz-box-title {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+  }
+
+  .quiz-box-question {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+  }
+
+  @media (max-width: 600px) {
+    .quiz-box {
+      padding: 18px 16px 20px;
+    }
+
+    .quiz-box-title {
+      font-size: 16px;
+    }
+  }
+
+  /* ===== DAILY SANATAN PANCHANG WIDGET ===== */
+  .panchang-section {
+    padding: 4px 18px 36px;
+  }
+
+  .panchang-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .panchang-card {
+    background: linear-gradient(165deg, #fff8ef, #fff0dc);
+    border: 1.5px solid var(--saffron);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 8px 26px rgba(204, 82, 0, 0.12);
+  }
+
+  .panchang-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1.5px dashed var(--border-soft);
+  }
+
+  .panchang-title {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text-dark);
+  }
+
+  .panchang-date {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--saffron-dark);
+  }
+
+  .panchang-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .panchang-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--card-bg);
+    border: 1.5px solid var(--border-soft);
+    border-radius: 12px;
+    padding: 11px 12px;
+  }
+
+  .panchang-icon {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, var(--saffron), var(--gold));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+  }
+
+  .panchang-item-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    margin-bottom: 2px;
+  }
+
+  .panchang-item-value {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.3;
+  }
+
+  .panchang-item.rahukaal .panchang-item-value {
+    color: #c62828;
+  }
+
+  .panchang-item.muhurat .panchang-item-value {
+    color: #2e7d32;
+  }
+
+  .panchang-note {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-align: center;
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+
+  .panchang-share-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    background-color: #25d366;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 13px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .panchang-share-btn:hover,
+  .panchang-share-btn:focus-visible {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(37, 211, 102, 0.35);
+  }
+
+  .panchang-share-btn svg {
+    width: 17px;
+    height: 17px;
+    fill: #ffffff;
+  }
+
+  @media (max-width: 600px) {
+    .panchang-card {
+      padding: 18px 14px;
+    }
+
+    .panchang-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .panchang-item {
+      padding: 9px 10px;
+    }
+
+    .panchang-icon {
+      width: 32px;
+      height: 32px;
+      font-size: 15px;
+    }
+
+    .panchang-item-value {
+      font-size: 12.5px;
+    }
+  }
+
+  /* ===== DIGITAL JAP MALA — HOMEPAGE TEASER ===== */
+  .japmala-teaser-section {
+    padding: 2px 18px 4px;
+  }
+
+  .japmala-teaser-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .japmala-teaser {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    border-radius: 14px;
+    padding: 4px 10px;
+    background: linear-gradient(160deg, #1a0f08 0%, #3a1d0a 45%, #7a3b0a 100%);
+    border: 1.5px solid var(--saffron);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 26px rgba(255, 102, 0, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .japmala-badge-row {
+    display: none;
+  }
+
+  .japmala-icon {
+    font-size: 14px;
+    margin: 0;
+  }
+
+  .japmala-title {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: clamp(12px, 2.4vw, 14px);
+    font-weight: 700;
+    color: #fff5eb;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    margin: 0;
+  }
+
+  .japmala-desc {
+    display: none;
+  }
+
+  .japmala-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: linear-gradient(145deg, #fffaf2, #ffe9c7);
+    color: #8c4600;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    text-decoration: none;
+    padding: 4px 12px;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .japmala-cta-btn:hover,
+  .japmala-cta-btn:focus-visible {
+    transform: scale(1.05);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32), 0 0 20px rgba(255, 153, 51, 0.5);
+  }
+
+  @media (max-width: 600px) {
+    .japmala-teaser {
+      padding: 4px 8px;
+    }
+  }
+
+  /* ===== VRAT CALENDAR — HOMEPAGE TEASER ===== */
+  .vratcal-teaser-section {
+    padding: 6px 18px 12px;
+  }
+
+  .vratcal-teaser-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .vratcal-teaser {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    border-radius: 18px;
+    padding: 18px 20px;
+    background: linear-gradient(160deg, #10131f 0%, #1c2440 45%, #2b1a3d 100%);
+    border: 1.5px solid var(--gold);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 26px rgba(212, 160, 23, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .vratcal-icon {
+    font-size: 26px;
+    margin: 0;
+  }
+
+  .vratcal-title {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: clamp(16px, 3.4vw, 21px);
+    font-weight: 700;
+    color: #fff5eb;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    margin: 0;
+  }
+
+  .vratcal-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(145deg, #fffaf2, #ffe9c7);
+    color: #6b4e00;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .vratcal-cta-btn:hover,
+  .vratcal-cta-btn:focus-visible {
+    transform: scale(1.05);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32), 0 0 20px rgba(212, 160, 23, 0.5);
+  }
+
+  @media (max-width: 600px) {
+    .vratcal-teaser {
+      padding: 16px 16px;
+      flex-direction: column;
+      gap: 10px;
+    }
+  }
+
+  /* ===== STOTRA & CHALISA LIBRARY — HOMEPAGE TEASER ===== */
+  .stotra-teaser-section {
+    padding: 6px 18px 12px;
+  }
+
+  .stotra-teaser-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .stotra-teaser {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    border-radius: 18px;
+    padding: 18px 20px;
+    background: linear-gradient(160deg, #1a0f08 0%, #3a1d0a 45%, #7a3b0a 100%);
+    border: 1.5px solid var(--saffron);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 26px rgba(255, 102, 0, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .stotra-icon {
+    font-size: 26px;
+    margin: 0;
+  }
+
+  .stotra-title {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: clamp(16px, 3.4vw, 21px);
+    font-weight: 700;
+    color: #fff5eb;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    margin: 0;
+  }
+
+  .stotra-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(145deg, #fffaf2, #ffe9c7);
+    color: #8c4600;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .stotra-cta-btn:hover,
+  .stotra-cta-btn:focus-visible {
+    transform: scale(1.05);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32), 0 0 20px rgba(255, 153, 51, 0.5);
+  }
+
+  @media (max-width: 600px) {
+    .stotra-teaser {
+      padding: 16px 16px;
+      flex-direction: column;
+      gap: 10px;
+    }
+  }
+
+  /* ===== SANATAN E-BOOKS LIBRARY ===== */
+  .ebooks-section {
+    padding: 4px 18px 40px;
+  }
+
+  .ebooks-inner {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .ebooks-title {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+  }
+
+  .ebooks-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+  }
+
+  .ebooks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+  }
+
+  .ebook-card {
+    background: linear-gradient(165deg, #ffffff, #fff8ef);
+    border: 1.5px solid var(--border-soft);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 6px 20px rgba(204, 82, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .ebook-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(204, 82, 0, 0.14);
+  }
+
+  .ebook-cover {
+    width: 100%;
+    height: 170px;
+    background-size: cover;
+    background-position: center;
+    background-color: var(--card-bg);
+    position: relative;
+  }
+
+  .ebook-price-tag {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: linear-gradient(145deg, var(--saffron), var(--saffron-dark));
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 999px;
+    box-shadow: 0 3px 10px rgba(204, 82, 0, 0.35);
+  }
+
+  .ebook-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .ebook-title {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.35;
+    margin-bottom: 8px;
+  }
+
+  .ebook-desc {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    flex: 1;
+  }
+
+  .ebook-buy-btn {
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(145deg, var(--saffron), var(--saffron-dark));
+    box-shadow: 0 0 0 0 rgba(255, 102, 0, 0.5);
+    animation: ebookGlow 2.4s ease-in-out infinite;
+    transition: transform 0.15s ease;
+  }
+
+  .ebook-buy-btn:hover,
+  .ebook-buy-btn:focus-visible {
+    transform: translateY(-1px);
+  }
+
+  .ebook-buy-btn svg {
+    width: 16px;
+    height: 16px;
+    fill: #ffffff;
+  }
+
+  @keyframes ebookGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 102, 0, 0.4); }
+    50% { box-shadow: 0 0 0 8px rgba(255, 102, 0, 0); }
+  }
+
+  @media (max-width: 600px) {
+    .ebooks-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .ebook-cover {
+      height: 150px;
+    }
+  }
+
+  /* ===== E-BOOKS TOGGLE TAB ===== */
+  .ebooks-toggle-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border: 1.5px solid var(--saffron);
+    border-radius: 14px;
+    background: linear-gradient(145deg, #fff8ef, #fff0dc);
+    padding: 16px 20px;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 6px 18px rgba(204, 82, 0, 0.10);
+    transition: box-shadow 0.2s ease;
+  }
+
+  .ebooks-toggle-btn:hover,
+  .ebooks-toggle-btn:focus-visible {
+    box-shadow: 0 8px 22px rgba(204, 82, 0, 0.18);
+  }
+
+  .ebooks-toggle-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+  }
+
+  .ebooks-toggle-icon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, var(--saffron), var(--gold));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+
+  .ebooks-toggle-text-main {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.3;
+  }
+
+  .ebooks-toggle-text-sub {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .ebooks-toggle-chevron {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    color: var(--saffron-dark);
+    transition: transform 0.3s ease;
+  }
+
+  .ebooks-toggle-btn.expanded .ebooks-toggle-chevron {
+    transform: rotate(180deg);
+  }
+
+  .ebooks-collapse {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .ebooks-collapse.expanded {
+    max-height: 2400px; /* generous ceiling so 3 cards + padding never clip */
+  }
+
+  .ebooks-collapse-inner {
+    padding-top: 18px;
+  }
+
+  @media (max-width: 600px) {
+    .ebooks-toggle-btn {
+      padding: 14px 16px;
+    }
+
+    .ebooks-toggle-text-main {
+      font-size: 14.5px;
+    }
+
+    .ebooks-toggle-icon {
+      width: 36px;
+      height: 36px;
+      font-size: 16px;
+    }
+  }
+
+  /* ===== SANATAN QUIZ CAROUSEL ===== */
+  .quiz-carousel-box {
+    overflow: hidden;
+  }
+
+  .quiz-carousel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .quiz-carousel-header .quiz-box-title {
+    margin-bottom: 0;
+  }
+
+  .quiz-carousel-progress {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--saffron-dark);
+    background-color: #ffffff;
+    border: 1.5px solid var(--border-soft);
+    padding: 3px 10px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
+
+  .quiz-carousel-track-wrap {
+    overflow: hidden;
+    border-radius: 12px;
+  }
+
+  .quiz-carousel-track {
+    display: flex;
+    transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+  }
+
+  .quiz-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 2px;
+  }
+
+  .quiz-slide-question {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--text-dark);
+    margin-bottom: 12px;
+    min-height: 40px;
+  }
+
+  .quiz-carousel-dots {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 12px;
+  }
+
+  .quiz-carousel-dots .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--border-soft);
+    transition: background-color 0.2s ease, width 0.2s ease;
+  }
+
+  .quiz-carousel-dots .dot.current {
+    background-color: var(--saffron);
+    width: 18px;
+    border-radius: 4px;
+  }
+
+  .quiz-carousel-dots .dot.answered-correct {
+    background-color: #2e7d32;
+  }
+
+  .quiz-carousel-dots .dot.answered-wrong {
+    background-color: #c62828;
+  }
+
+  /* Result screen */
+  .quiz-result-screen {
+    display: none;
+    text-align: center;
+    padding: 20px 10px 6px;
+  }
+
+  .quiz-result-screen.show {
+    display: block;
+  }
+
+  .quiz-result-emoji {
+    font-size: 42px;
+    margin-bottom: 8px;
+  }
+
+  .quiz-result-title {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+  }
+
+  .quiz-result-score {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--saffron-dark);
+    margin-bottom: 18px;
+  }
+
+  .quiz-locked-msg {
+    border: 1.5px dashed var(--saffron);
+    border-radius: 10px;
+    padding: 11px 18px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--saffron-dark);
+    background-color: rgba(255, 102, 0, 0.06);
+    cursor: default;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 600px) {
+    .quiz-carousel-header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  /* ===== QUIZ HIGH SCORE BADGE ===== */
+  .quiz-highscore-row {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--saffron-dark);
+    background-color: #ffffff;
+    border: 1.5px solid var(--border-soft);
+    border-radius: 999px;
+    padding: 7px 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-bottom: 14px;
+  }
+
+  /* ===== QUIZ TIMER ===== */
+  .quiz-timer-bar-wrap {
+    width: 100%;
+    height: 7px;
+    background-color: var(--border-soft);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+
+  .quiz-timer-bar {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #2e7d32, var(--saffron));
+    border-radius: 999px;
+    transition: width 1s linear, background 0.3s ease;
+  }
+
+  .quiz-timer-bar.urgent {
+    background: linear-gradient(90deg, #c62828, #e53935);
+  }
+
+  .quiz-timer-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-align: right;
+    margin-bottom: 14px;
+  }
+
+  .quiz-timer-label.urgent {
+    color: #c62828;
+  }
+
+  /* Points feedback badge that briefly appears after answering */
+  .quiz-points-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-left: 8px;
+  }
+
+  .quiz-points-badge.positive {
+    background-color: #e8f5e9;
+    color: #1b5e20;
+  }
+
+  .quiz-points-badge.negative {
+    background-color: #ffebee;
+    color: #b71c1c;
+  }
+
+  .quiz-points-badge.neutral {
+    background-color: var(--border-soft);
+    color: var(--text-muted);
+  }
+
+  /* ===== RESULT SCREEN: SUMMARY STATS ===== */
+  .quiz-result-summary {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .quiz-result-stat {
+    flex: 1;
+    max-width: 90px;
+    background-color: var(--card-bg);
+    border: 1.5px solid var(--border-soft);
+    border-radius: 10px;
+    padding: 10px 6px;
+  }
+
+  .quiz-result-stat-num {
+    display: block;
+    font-size: 20px;
+    font-weight: 800;
+  }
+
+  .quiz-result-stat.correct .quiz-result-stat-num { color: #2e7d32; }
+  .quiz-result-stat.wrong .quiz-result-stat-num { color: #c62828; }
+  .quiz-result-stat.skipped .quiz-result-stat-num { color: var(--text-muted); }
+
+  .quiz-result-stat-label {
+    display: block;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .quiz-result-highscore-msg {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--saffron-dark);
+    min-height: 18px;
+    margin-bottom: 16px;
+  }
+
+  .quiz-result-milestone-msg {
+    font-size: 13px;
+    font-weight: 700;
+    color: #2e7d32;
+    min-height: 16px;
+    margin-bottom: 14px;
+  }
+
+  /* ===== QUIZ START GATE (55% blur overlay) ===== */
+  .quiz-carousel-box {
+    position: relative;
+  }
+
+  .quiz-content-wrap {
+    transition: filter 0.4s ease;
+  }
+
+  .quiz-content-wrap.gated {
+    filter: blur(5.5px); /* visual ~55% blur strength */
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .quiz-start-gate {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .quiz-start-gate.active {
+    display: flex;
+  }
+
+  .quiz-name-step,
+  .quiz-start-step,
+  .quiz-locked-step {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background-color: rgba(255, 248, 239, 0.96);
+    border: 1.5px solid var(--saffron);
+    border-radius: 16px;
+    padding: 26px 22px;
+    max-width: 300px;
+    width: 100%;
+    box-shadow: 0 12px 32px rgba(204, 82, 0, 0.25);
+  }
+
+  .quiz-name-step.active,
+  .quiz-start-step.active,
+  .quiz-locked-step.active {
+    display: flex;
+  }
+
+  .quiz-locked-score {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--saffron-dark);
+    background-color: #ffffff;
+    border: 1.5px solid var(--border-soft);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+    line-height: 1.6;
+  }
+
+  .quiz-gate-subtext {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .quiz-gate-icon {
+    font-size: 34px;
+    margin-bottom: 10px;
+  }
+
+  .quiz-gate-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+
+  .quiz-name-input {
+    width: 100%;
+    border: 1.5px solid var(--border-soft);
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text-dark);
+    margin-bottom: 14px;
+    outline: none;
+    text-align: center;
+    transition: border-color 0.2s ease;
+  }
+
+  .quiz-name-input:focus {
+    border-color: var(--saffron);
+  }
+
+  .quiz-gate-btn {
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 16px;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #ffffff;
+    cursor: pointer;
+    background: linear-gradient(145deg, var(--saffron), var(--saffron-dark));
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .quiz-gate-btn:hover,
+  .quiz-gate-btn:focus-visible {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(204, 82, 0, 0.35);
+  }
+
+  .quiz-start-btn {
+    font-size: 14.5px;
+    padding: 12px 16px;
+    box-shadow: 0 0 0 0 rgba(255, 102, 0, 0.5);
+    animation: quizStartPulse 2.2s ease-in-out infinite;
+  }
+
+  @keyframes quizStartPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 102, 0, 0.4); }
+    50% { box-shadow: 0 0 0 9px rgba(255, 102, 0, 0); }
+  }
+
+  /* ===== LEADERBOARD / MILESTONE PANEL ===== */
+  .quiz-leaderboard-box {
+    margin-top: 12px;
+    background: linear-gradient(165deg, #fff8ef, #fff0dc);
+    border: 1.5px solid var(--border-soft);
+    border-top: 4px solid var(--gold);
+    border-radius: 14px;
+    padding: 14px 16px;
+    text-align: center;
+  }
+
+  .quiz-leaderboard-title {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+  }
+
+  .quiz-leaderboard-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--saffron-dark);
+    margin-bottom: 14px;
+  }
+
+  .quiz-leaderboard-stats {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .quiz-leaderboard-stat {
+    background-color: var(--card-bg);
+    border: 1.5px solid var(--border-soft);
+    border-radius: 12px;
+    padding: 12px 16px;
+    min-width: 100px;
+  }
+
+  .quiz-leaderboard-stat-num {
+    display: block;
+    font-size: 24px;
+    font-weight: 800;
+  }
+
+  .quiz-leaderboard-stat.perfect .quiz-leaderboard-stat-num { color: var(--gold); }
+  .quiz-leaderboard-stat.high .quiz-leaderboard-stat-num { color: var(--saffron-dark); }
+  .quiz-leaderboard-stat.streak .quiz-leaderboard-stat-num { color: #cc3300; }
+  .quiz-leaderboard-stat.average .quiz-leaderboard-stat-num { color: #2e7d32; }
+
+  .quiz-leaderboard-rank {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+  }
+
+  .quiz-leaderboard-stat-label {
+    display: block;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+
+  .quiz-leaderboard-badge {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--saffron-dark);
+    background-color: #ffffff;
+    border: 1.5px solid var(--saffron);
+    padding: 6px 16px;
+    border-radius: 999px;
+  }
+
+  @media (max-width: 600px) {
+    .quiz-leaderboard-stats {
+      gap: 10px;
+    }
+
+    .quiz-leaderboard-stat {
+      min-width: 86px;
+      padding: 10px 12px;
+    }
+
+    .quiz-leaderboard-stat-num {
+      font-size: 20px;
+    }
+  }
+
+  /* ===== GLOBAL LEADERBOARD (Supabase) ===== */
+  .quiz-global-leaderboard-box {
+    margin-top: 14px;
+    background: linear-gradient(165deg, #fff8ef, #fff0dc);
+    border: 1.5px solid var(--border-soft);
+    border-top: 4px solid var(--saffron);
+    border-radius: 16px;
+    padding: 18px 20px;
+    text-align: center;
+  }
+
+  .quiz-global-rank {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--saffron-dark);
+    background-color: #ffffff;
+    border: 1.5px solid var(--border-soft);
+    border-radius: 999px;
+    display: inline-block;
+    padding: 6px 16px;
+    margin-bottom: 14px;
+  }
+
+  .quiz-global-list {
+    list-style: none;
+    margin: 0 0 10px 0;
+    padding: 0;
+    text-align: left;
+  }
+
+  .quiz-global-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    background-color: var(--card-bg);
+    border: 1.5px solid var(--border-soft);
+    border-radius: 10px;
+    margin-bottom: 6px;
+    font-size: 13px;
+  }
+
+  .quiz-global-list li.me {
+    border-color: var(--saffron);
+    background-color: rgba(255, 102, 0, 0.06);
+  }
+
+  .quiz-global-list .g-rank {
+    font-weight: 800;
+    color: var(--text-muted);
+    min-width: 26px;
+  }
+
+  .quiz-global-list .g-name {
+    flex: 1;
+    font-weight: 600;
+    color: var(--text-dark);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .quiz-global-list .g-streak {
+    font-weight: 700;
+    color: #cc3300;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+
+  .quiz-global-status {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* ===== QUIZ RESULT: WHATSAPP SHARE CHALLENGE BUTTON ===== */
+  .quiz-share-challenge-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border: none;
+    border-radius: 12px;
+    padding: 13px 16px;
+    margin-bottom: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+    cursor: pointer;
+    background: linear-gradient(145deg, #25d366, #1da851);
+    box-shadow: 0 6px 18px rgba(37, 211, 102, 0.3);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .quiz-share-challenge-btn:hover,
+  .quiz-share-challenge-btn:focus-visible {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(37, 211, 102, 0.4);
+  }
+
+  .quiz-share-challenge-btn svg {
+    width: 17px;
+    height: 17px;
+    fill: #ffffff;
+    flex-shrink: 0;
+  }
+
+  /* ===== SANATAN HERITAGE TOURISM — GRAND SHOWCASE BANNER ===== */
+  .heritage-banner-section {
+    padding: 4px 18px 44px;
+  }
+
+  .heritage-banner {
+    display: block;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    text-decoration: none;
+    padding: 48px 32px;
+    border-radius: 28px;
+    background: linear-gradient(150deg, #b8590a 0%, #d9711a 28%, #ff8c2e 55%, #ffab5c 100%);
+    box-shadow:
+      0 20px 50px rgba(140, 70, 10, 0.35),
+      0 4px 14px rgba(140, 70, 10, 0.25),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1),
+                box-shadow 0.35s ease;
+  }
+
+  /* Soft decorative glow blobs for premium depth */
+  .heritage-banner::before,
+  .heritage-banner::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .heritage-banner::before {
+    width: 260px;
+    height: 260px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.18), transparent 70%);
+    top: -90px;
+    left: -70px;
+  }
+
+  .heritage-banner::after {
+    width: 220px;
+    height: 220px;
+    background: radial-gradient(circle, rgba(255, 215, 140, 0.25), transparent 70%);
+    bottom: -80px;
+    right: -60px;
+  }
+
+  .heritage-banner:hover,
+  .heritage-banner:focus-visible {
+    transform: scale(1.015) translateY(-2px);
+    box-shadow:
+      0 26px 60px rgba(140, 70, 10, 0.45),
+      0 0 0 4px rgba(255, 178, 92, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+
+  .heritage-banner-badge {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: #6b3500;
+    background: linear-gradient(145deg, #ffe9c7, #ffd699);
+    padding: 7px 18px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+  }
+
+  .heritage-banner-title {
+    position: relative;
+    z-index: 1;
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: clamp(22px, 4.2vw, 32px);
+    font-weight: 700;
+    line-height: 1.3;
+    color: #fffaf2;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+    margin-bottom: 14px;
+  }
+
+  .heritage-banner-desc {
+    position: relative;
+    z-index: 1;
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(255, 250, 242, 0.92);
+    max-width: 640px;
+    margin: 0 auto 28px;
+  }
+
+  .heritage-banner-btn {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(145deg, #fffaf2, #ffe9c7);
+    color: #8c4600;
+    font-family: inherit;
+    font-size: 15.5px;
+    font-weight: 800;
+    padding: 15px 32px;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .heritage-banner:hover .heritage-banner-btn,
+  .heritage-banner:focus-visible .heritage-banner-btn {
+    transform: scale(1.05);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22), 0 0 22px rgba(255, 214, 153, 0.6);
+  }
+
+
+  /* ---- Night mode: swap the saffron gradient for a rising star field ---- */
+  .banner-stars {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.9s var(--ease-premium);
+  }
+
+  body.green-mode .banner-stars {
+    opacity: 1;
+  }
+
+  .banner-stars::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -200px;
+    height: calc(100% + 400px);
+    background-image:
+      radial-gradient(circle, rgba(255,255,255,0.54) 0%, rgba(255,255,255,0) 70%) 33.1% 34.4px / 2.1px 2.1px no-repeat,
+      radial-gradient(circle, rgba(255,255,255,0.75) 0%, rgba(255,255,255,0) 70%) 53.4% 74.7px / 1.3px 1.3px no-repeat,
+      radial-gradient(circle, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 70%) 5.6% 87.5px / 1.3px 1.3px no-repeat,
+      radial-gradient(circle, rgba(255,255,255,0.61) 0%, rgba(255,255,255,0) 70%) 42.8% 161.4px / 1.4px 1.4px no-repeat,
+      radial-gradient(circle, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0) 70%) 62.2% 184.2px / 2.0px 2.0px no-repeat,
+      radial-gradient(circle, rgba(255,255,255,0.64) 0%, rgba(255,255,255,0) 70%) 95.7% 14.8px / 2.4px 2.4px no-repeat,
+      radial-gradient(circle, rgba(255,255,255,0.91) 0%, rgba(255,255,255,0) 70%) 15.8% 28.1px / 1.6px 1.6px no-repeat,
+      radial-gradient(circle, rgba(255,255,255,0.69) 0%, rgba(255,255,255,0) 70%) 19.3% 115.3px / 2.1px 2.1px no-repeat,
+      radial-gradient(circle, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 70%) 54.6% 17.8px / 1.3px 1.3px no-repeat,
+      radial-gradient(circle, rgba(255,255,255,0.79) 0%, rgba(255,255,255,0) 70%) 67.3% 86.4px / 1.6px 1.6px no-repeat,
+      radial-gradient(circle, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 70%) 45.5% 62.4px / 2.3px 2.3px no-repeat,
+      radial-gradient(circle, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0) 70%) 25.4% 114.0px / 1.9px 1.9px no-repeat,
+      radial-gradient(circle, rgba(255,255,255,0.56) 0%, rgba(255,255,255,0) 70%) 72.0% 60.1px / 2.6px 2.6px no-repeat,
+      radial-gradient(circle, rgba(255,255,255,0.74) 0%, rgba(255,255,255,0) 70%) 42.1% 148.3px / 1.4px 1.4px no-repeat,
+      radial-gradient(circle, rgba(255,255,255,0.79) 0%, rgba(255,255,255,0) 70%) 5.8% 131.6px / 2.3px 2.3px no-repeat,
+      radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%) 86.0% 65.0px / 2.2px 2.2px no-repeat,
+      radial-gradient(circle, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0) 70%) 57.7% 91.8px / 2.4px 2.4px no-repeat,
+      radial-gradient(circle, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0) 70%) 47.5% 130.9px / 1.3px 1.3px no-repeat,
+      radial-gradient(circle, rgba(255,255,255,0.64) 0%, rgba(255,255,255,0) 70%) 64.1% 192.7px / 2.4px 2.4px no-repeat,
+      radial-gradient(circle, rgba(255,255,255,0.73) 0%, rgba(255,255,255,0) 70%) 39.0% 131.7px / 1.2px 1.2px no-repeat,
+      radial-gradient(circle, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0) 70%) 18.1% 28.0px / 1.3px 1.3px no-repeat,
+      radial-gradient(circle, rgba(255,255,255,0.94) 0%, rgba(255,255,255,0) 70%) 14.4% 52.6px / 1.7px 1.7px no-repeat;
+    background-repeat: repeat-y;
+    background-size: 100% 200px;
+    animation: riseStars 16s linear infinite;
+    will-change: transform;
+  }
+
+  @keyframes riseStars {
+    from { transform: translateY(0); }
+    to { transform: translateY(-200px); }
+  }
+
+  body.green-mode .heritage-banner {
+    background: linear-gradient(160deg, #060a1a 0%, #0a1128 45%, #121c40 100%);
+    box-shadow:
+      0 20px 50px rgba(0, 0, 0, 0.5),
+      0 4px 14px rgba(0, 0, 0, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  body.green-mode .heritage-banner:hover,
+  body.green-mode .heritage-banner:focus-visible {
+    box-shadow:
+      0 26px 60px rgba(0, 0, 0, 0.55),
+      0 0 0 4px rgba(79, 195, 232, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+
+  body.green-mode .heritage-banner::before {
+    background: radial-gradient(circle, rgba(79, 195, 232, 0.18), transparent 70%);
+  }
+
+  body.green-mode .heritage-banner::after {
+    background: radial-gradient(circle, rgba(143, 216, 240, 0.16), transparent 70%);
+  }
+
+  @media (max-width: 600px) {
+    .heritage-banner {
+      padding: 36px 22px;
+      border-radius: 22px;
+    }
+
+    .heritage-banner-desc {
+      font-size: 13px;
+    }
+
+    .heritage-banner-btn {
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 14.5px;
+    }
+  }
+
+  /* Dual-button variant: same banner look, but two CTAs (used for the
+     Research + Articles showcase box) instead of the whole card being a
+     single link. */
+  .heritage-banner-dual-btns {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .heritage-banner-btn-secondary {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fffaf2;
+    font-family: inherit;
+    font-size: 15.5px;
+    font-weight: 800;
+    padding: 15px 32px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(255, 250, 242, 0.65);
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+  }
+
+  .heritage-banner-btn-secondary:hover,
+  .heritage-banner-btn-secondary:focus-visible {
+    transform: scale(1.05);
+    background-color: rgba(255, 255, 255, 0.22);
+  }
+
+  @media (max-width: 600px) {
+    .heritage-banner-dual-btns {
+      flex-direction: column;
+      width: 100%;
+    }
+
+    .heritage-banner-btn-secondary {
+      width: 100%;
+      padding: 14px 20px;
+      font-size: 14.5px;
+    }
+  }
+
+  /* ===== AYURVEDA RESEARCH BANNER — saffron & white, compact variant ===== */
+  .ayurveda-banner-section {
+    padding: 4px 18px 32px;
+  }
+
+  .ayurveda-banner {
+    display: block;
+    max-width: 640px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    text-decoration: none;
+    padding: 16px 22px;
+    border-radius: 18px;
+    background-color: var(--card-bg);
+    border: 2.5px solid var(--saffron);
+    box-shadow:
+      0 10px 24px rgba(255, 102, 0, 0.12),
+      0 2px 8px rgba(255, 102, 0, 0.08);
+    transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1),
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
+  }
+
+  .ayurveda-banner:hover,
+  .ayurveda-banner:focus-visible {
+    transform: scale(1.015) translateY(-2px);
+    border-color: var(--saffron-dark);
+    box-shadow:
+      0 16px 34px rgba(255, 102, 0, 0.18),
+      0 0 0 4px rgba(255, 102, 0, 0.1);
+  }
+
+  .ayurveda-banner-badge {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: var(--saffron-dark);
+    background: #fff1e0;
+    border: 1px solid #ffd9ad;
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .ayurveda-banner-title {
+    font-family: 'Tiro Devanagari Hindi', serif;
+    font-size: clamp(17px, 3vw, 21px);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--saffron);
+    margin-bottom: 6px;
+  }
+
+  .ayurveda-banner-desc {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--text-muted);
+    max-width: 520px;
+    margin: 0 auto 12px;
+  }
+
+  .ayurveda-banner-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(145deg, var(--saffron), var(--gold));
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 9px 22px;
+    border-radius: 10px;
+    box-shadow: 0 6px 16px rgba(255, 102, 0, 0.25);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .ayurveda-banner:hover .ayurveda-banner-btn,
+  .ayurveda-banner:focus-visible .ayurveda-banner-btn {
+    transform: scale(1.05);
+    box-shadow: 0 10px 22px rgba(255, 102, 0, 0.35);
+  }
+
+  @media (max-width: 600px) {
+    .ayurveda-banner {
+      max-width: 100%;
+      padding: 14px 16px;
+      border-radius: 16px;
+    }
+
+    .ayurveda-banner-desc {
+      font-size: 12px;
+    }
+
+    .ayurveda-banner-btn {
+      width: 100%;
+      padding: 10px 18px;
+      font-size: 13px;
+    }
+  }
+
+  /* ===== "SEE MORE" STORY CIRCLE (links to scientists.html) ===== */
+  .see-more-ring {
+    background: linear-gradient(135deg, #8c8378, #c9bfae);
+  }
+
+  .see-more-avatar {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--saffron-dark);
+  }
+
+  a.story-item {
+    text-decoration: none;
+  }
+
+  .story-item.story-item[href] .story-name {
+    /* Slightly tighter line-height since "See More" wraps to two lines */
+    line-height: 1.2;
+  }
+
+  /* =====================================================================
+     PREMIUM POLISH LAYER — pattern-based refinements applied across the
+     whole site by matching existing class-name conventions, so every
+     component below picks these up without any HTML/JS being touched.
+     ===================================================================== */
+
+  /* Softer, more generous corners + resting elevation on every card-like
+     surface already in the markup. */
+  [class$="-card"], [class*="-card-"],
+  .facts-card, .panchang-card,
+  [class$="-box"], [class*="-box-"],
+  [class$="-widget"], [class$="-modal"],
+  [class$="-banner"] {
+    border-radius: var(--radius-lg);
+    transition: transform 0.45s var(--ease-premium), box-shadow 0.45s var(--ease-premium), background-color 0.9s var(--ease-premium), border-color 0.9s var(--ease-premium);
+  }
+
+  a[class$="-card"]:hover, a[class*="-card-"]:hover,
+  .ebook-card:hover, .result-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* Unified, tasteful lift on every button / pill CTA in the site,
+     layered underneath each component's own hover rule (which still
+     wins on identical properties, so no existing effect is overridden —
+     this only adds a consistent elevation + smoother easing). */
+  [class$="-btn"], [class*="-btn-"], [class*="-btn "],
+  [class$="-cta-btn"], .theme-toggle, .search-clear-btn,
+  .nav-toggle, .quiz-start-btn, .quiz-option {
+    transition: transform 0.35s var(--ease-premium), box-shadow 0.35s var(--ease-premium), filter 0.35s var(--ease-premium);
+  }
+
+  [class$="-btn"]:hover, [class*="-cta-btn"]:hover {
+    filter: brightness(1.04);
+  }
+
+  [class$="-btn"]:active, [class*="-cta-btn"]:active {
+    transform: scale(0.97);
+  }
+
+  /* ---- Night-mode touch-ups for the handful of components that use a
+     literal white/tinted background instead of var(--card-bg), so the
+     deep-navy theme reaches every corner of the page. ---- */
+  body.green-mode .facts-arrow,
+  body.green-mode .ask-rishi-link,
+  body.green-mode .personality-card,
+  body.green-mode .quiz-carousel-progress,
+  body.green-mode .quiz-highscore-row,
+  body.green-mode .quiz-locked-score,
+  body.green-mode .quiz-leaderboard-badge,
+  body.green-mode .quiz-global-rank,
+  body.green-mode .ayurveda-banner-badge,
+  body.green-mode .rishi-chat-msg.assistant {
+    background-color: var(--card-bg) !important;
+    color: var(--text-dark);
+  }
+
+  body.green-mode [class$="-card"],
+  body.green-mode [class$="-box"],
+  body.green-mode [class$="-modal"],
+  body.green-mode [class$="-widget"],
+  body.green-mode [class$="-banner"],
+  body.green-mode .facts-card,
+  body.green-mode .panchang-card {
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+    border: 1px solid var(--border-soft);
+  }
+
+  /* A handful of cards paint their own light cream/white gradient
+     instead of using var(--card-bg), which left their text unreadable
+     once night mode makes that same text light-colored. Swap those
+     specific gradients for the night surface so text stays legible. */
+  body.green-mode .swastika-badge,
+  body.green-mode .facts-card,
+  body.green-mode .quiz-box,
+  body.green-mode .panchang-card,
+  body.green-mode .ebook-card,
+  body.green-mode .quiz-leaderboard-box,
+  body.green-mode .quiz-global-leaderboard-box {
+    background: var(--card-bg);
+  }

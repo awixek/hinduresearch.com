@@ -1,0 +1,20 @@
+/* Rectangular UI.
+   Every rounded shape becomes a rectangle. Kept round on purpose:
+   - profile photos (scientists, philosophers, chat persona, account avatar)
+   - the Jap Mala beads and tap bead
+   - tiny status / calendar dots and the typing indicator */
+*, *::before, *::after { border-radius: 0 !important; }
+
+html body .story-ring,
+html body .story-avatar,
+html body .card-avatar,
+html body .avatar,
+html body .scientist-photo,
+html body .chat-avatar,
+html body .profile-photo,
+html body .account-avatar-btn,
+html body .jap-bead,
+html body .jap-tap-btn,
+html body .status-dot,
+html body .cal-dot,
+html body .typing-indicator span { border-radius: 50% !important; }

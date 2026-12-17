@@ -1,0 +1,67 @@
+/* Layout for the focused homepage, Panchang and Quiz pages. Loads after site.css. */
+[hidden] { display: none !important; }
+.skip-link { position: absolute; left: -999px; }
+.skip-link:focus { left: 8px; top: 8px; z-index: 200; background: var(--card-bg); padding: 8px 12px; border-radius: 8px; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 18px; }
+.hero { text-align: center; padding: 40px 0 8px; }
+.hero h1 { font-size: clamp(28px, 6vw, 42px); line-height: 1.2; margin-bottom: 10px; }
+.hero p { color: var(--text-muted); margin-bottom: 22px; }
+.hero .search-bar-wrap, .hero .search-results { max-width: 640px; margin-left: auto; margin-right: auto; text-align: left; }
+.hero-actions { display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 16px; }
+.hero-hint { font-size: 13px; color: var(--text-muted); }
+
+.block { padding: 30px 0 0; }
+.block-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.block-head h2 { font-size: 22px; }
+.block-head a, .text-link { color: var(--saffron-dark); text-decoration: none; font-weight: 600; font-size: 14px; }
+body.green-mode .block-head a, body.green-mode .text-link { color: var(--saffron); }
+
+.card-grid { display: grid; gap: 14px; grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 760px) { .card-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 360px) { .card-grid { grid-template-columns: 1fr; } }
+.tile { display: block; background: var(--card-bg); border: 1px solid var(--border-soft); border-radius: var(--radius-md); padding: 18px 16px; text-decoration: none; color: var(--text-dark); box-shadow: var(--shadow-sm); transition: transform .25s var(--ease-premium), box-shadow .25s var(--ease-premium); }
+.tile:hover, .tile:focus-visible { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.tile-icon { width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; color: var(--saffron-dark); background: rgba(232, 119, 34, 0.10); border: 1px solid var(--border-soft); }
+.tile-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+body.green-mode .tile-icon { color: var(--saffron); background: rgba(255, 255, 255, 0.06); }
+.tile h3 { font-size: 17px; margin-bottom: 4px; }
+.tile p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+.people-grid { display: grid; gap: 16px 8px; grid-template-columns: repeat(5, 1fr); justify-items: center; }
+@media (max-width: 640px) { .people-grid { grid-template-columns: repeat(3, 1fr); } }
+.people-grid .story-item, .results-grid .story-item { width: 100%; }
+.people-grid .story-name { white-space: normal; max-width: 120px; }
+.profile-body { text-align: center; padding-top: 4px; }
+.profile-photo { display: block; width: 140px; height: 140px; border-radius: 50%; margin: 28px auto 0; object-fit: cover; }
+.profile-field { font-size: 13px; color: var(--text-muted); margin: 4px 0 14px; }
+
+.page-footer { text-align: center; padding: 28px 18px 110px; margin-top: 44px; border-top: 1px solid var(--border-soft); font-size: 14px; }
+.page-footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; margin-top: 10px; }
+.page-footer a { color: var(--saffron-dark); text-decoration: none; font-weight: 500; }
+.page-footer .footer-legal { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border-soft); font-size: 13px; }
+.page-footer .footer-legal a { color: var(--text-muted); font-weight: 400; }
+body.green-mode .page-footer a { color: var(--saffron); }
+
+.page-title { text-align: center; font-size: clamp(24px, 5vw, 34px); padding: 30px 0 4px; }
+.page-sub { text-align: center; color: var(--text-muted); margin-bottom: 8px; }
+.location-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
+.location-row select, .location-row button { font: inherit; font-size: 14px; padding: 9px 14px; border-radius: var(--radius-pill); border: 1px solid var(--border-soft); background: var(--card-bg); color: var(--text-dark); cursor: pointer; }
+.location-status { text-align: center; font-size: 13px; color: var(--text-muted); min-height: 1.4em; }
+
+.quiz-panel { background: var(--card-bg); border: 1px solid var(--border-soft); border-radius: var(--radius-lg); padding: 26px 20px; box-shadow: var(--shadow-md); text-align: center; max-width: 620px; margin: 18px auto 0; }
+.quiz-panel .quiz-gate-btn { margin-top: 14px; }
+.quiz-panel .quiz-name-input { display: block; margin: 14px auto 0; }
+.quiz-panel .quiz-slide-question { text-align: left; margin-top: 14px; }
+.quiz-panel .quiz-options { text-align: left; }
+.quiz-panel .quiz-result-screen { display: block; padding: 0; }
+.quiz-achievements { max-width: 620px; margin: 18px auto 0; }
+
+.rishi-guest-note { text-align: center; font-size: 12px; color: var(--text-muted); padding: 4px 12px; }
+
+/* The sign-in popup must sit above the open chat. */
+.rishi-modal-overlay { z-index: 1100; }
+@media (max-width: 420px) { .brand-text { font-size: 15px; } .header-inner { padding-left: 12px; padding-right: 12px; gap: 8px; } }
+
+/* Line icons (replace emoji in panchang rows and the chat send button) */
+.panchang-icon svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.rishi-chat-send-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }

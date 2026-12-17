@@ -1,1412 +1,284 @@
+// Daily quiz question bank. Each entry: correct option index + English and Hindi text.
 const sanatanQuestionBank = [
-  {
-    question: "Ramayana ke rachiyata kaun hain?",
-    options: ["A) Maharishi Vyas", "B) Maharishi Valmiki", "C) Maharishi Vashishtha", "D) Maharishi Vishwamitra"],
-    answer: 1
-  },
-  {
-    question: "Bhagwan Ram ke pita ka naam kya tha?",
-    options: ["A) Janak", "B) Dashrath", "C) Dilip", "D) Raghu"],
-    answer: 1
-  },
-  {
-    question: "Ram ki mata ka naam kya tha?",
-    options: ["A) Kaikeyi", "B) Sumitra", "C) Kaushalya", "D) Mandavi"],
-    answer: 2
-  },
-  {
-    question: "Sita ji ka swayamvar kis dhanush ko tod kar jeeta gaya tha?",
-    options: ["A) Vishnu Dhanush", "B) Shiv Dhanush", "C) Indra Dhanush", "D) Brahma Dhanush"],
-    answer: 1
-  },
-  {
-    question: "Lakshman ji kis bhagwan ke avatar mane jaate hain?",
-    options: ["A) Shiv", "B) Shesh Naag", "C) Indra", "D) Varun"],
-    answer: 1
-  },
-  {
-    question: "Ravan ki behan ka naam kya tha?",
-    options: ["A) Tadaka", "B) Shurpanakha", "C) Mandodari", "D) Kaikeyi"],
-    answer: 1
-  },
-  {
-    question: "Hanuman ji ki mata ka naam kya tha?",
-    options: ["A) Anjana", "B) Sumitra", "C) Tara", "D) Mandodari"],
-    answer: 0
-  },
-  {
-    question: "Ramayana mein Lanka dahan kisne kiya tha?",
-    options: ["A) Sugriva", "B) Angad", "C) Hanuman", "D) Vibhishan"],
-    answer: 2
-  },
-  {
-    question: "Ravan ka bhai jo Ram ki sena mein shamil hua, uska naam kya tha?",
-    options: ["A) Kumbhakarna", "B) Vibhishan", "C) Meghnad", "D) Akampan"],
-    answer: 1
-  },
-  {
-    question: "Mahabharata ke rachiyata kaun hain?",
-    options: ["A) Maharishi Valmiki", "B) Maharishi Vyas", "C) Maharishi Bharadwaj", "D) Maharishi Kanva"],
-    answer: 1
-  },
-  {
-    question: "Mahabharata mein Pandavon ki sankhya kitni thi?",
-    options: ["A) 4", "B) 5", "C) 6", "D) 7"],
-    answer: 1
-  },
-  {
-    question: "Bhagavad Gita ka updesh Shri Krishna ne kisko diya tha?",
-    options: ["A) Yudhishthira", "B) Arjuna", "C) Bhima", "D) Karna"],
-    answer: 1
-  },
-  {
-    question: "Kurukshetra yuddh kitne dinon tak chala tha?",
-    options: ["A) 15 din", "B) 16 din", "C) 18 din", "D) 20 din"],
-    answer: 2
-  },
-  {
-    question: "Karna ki mata ka naam kya tha?",
-    options: ["A) Gandhari", "B) Kunti", "C) Madri", "D) Draupadi"],
-    answer: 1
-  },
-  {
-    question: "Draupadi ka swayamvar kis raja ki putri ke roop mein hua tha?",
-    options: ["A) Drupad", "B) Drona", "C) Shalya", "D) Virat"],
-    answer: 0
-  },
-  {
-    question: "Bhishma Pitamah ka pratigya ke karan kya naam pada tha?",
-    options: ["A) Devavrata", "B) Bhishma", "C) Shantanu", "D) Gangaputra"],
-    answer: 1
-  },
-  {
-    question: "Mahabharata mein Abhimanyu kis chakravyuh ko bhedna jaante the lekin nikalna nahi jaante the?",
-    options: ["A) Garud Vyuh", "B) Chakra Vyuh", "C) Padma Vyuh", "D) Sagar Vyuh"],
-    answer: 1
-  },
-  {
-    question: "Bhagavad Gita mein kul kitne adhyay (chapters) hain?",
-    options: ["A) 16", "B) 17", "C) 18", "D) 19"],
-    answer: 2
-  },
-  {
-    question: "Bhagavad Gita ka updesh kahan diya gaya tha?",
-    options: ["A) Hastinapur", "B) Kurukshetra", "C) Indraprastha", "D) Dwarka"],
-    answer: 1
-  },
-  {
-    question: "Upanishadon ki sankhya paramparagat roop se kitni mani jaati hai?",
-    options: ["A) 51", "B) 101", "C) 108", "D) 121"],
-    answer: 2
-  },
-  {
-    question: "'Tat Tvam Asi' mahavakya kis Upanishad se liya gaya hai?",
-    options: ["A) Katha Upanishad", "B) Chandogya Upanishad", "C) Mundaka Upanishad", "D) Ish Upanishad"],
-    answer: 1
-  },
-  {
-    question: "Puranon ki kul sankhya kitni mani jaati hai (Maha Puranas)?",
-    options: ["A) 16", "B) 18", "C) 20", "D) 24"],
-    answer: 1
-  },
-  {
-    question: "Bhagwan Vishnu ke kitne avatar (Dashavatar) mukhya roop se mane jaate hain?",
-    options: ["A) 8", "B) 9", "C) 10", "D) 12"],
-    answer: 2
-  },
-  {
-    question: "Dashavatar mein Vishnu ka pehla avatar kaunsa tha?",
-    options: ["A) Varaha", "B) Matsya", "C) Kurma", "D) Narasimha"],
-    answer: 1
-  },
-  {
-    question: "Vishnu ke kis avatar ne Hiranyakashyap ka vadh kiya tha?",
-    options: ["A) Vaman", "B) Narasimha", "C) Parashuram", "D) Kalki"],
-    answer: 1
-  },
-  {
-    question: "Vishnu ka konsa avatar adha sher aur adha manushya tha?",
-    options: ["A) Varaha", "B) Kurma", "C) Narasimha", "D) Matsya"],
-    answer: 2
-  },
-  {
-    question: "Vaman avatar mein Vishnu ne kis raja se teen paag bhoomi maangi thi?",
-    options: ["A) Hiranyakashyap", "B) Bali", "C) Ravan", "D) Mahishasura"],
-    answer: 1
-  },
-  {
-    question: "Dashavatar mein satvaan avatar kaunsa hai?",
-    options: ["A) Krishna", "B) Ram", "C) Parashuram", "D) Buddha"],
-    answer: 1
-  },
-  {
-    question: "Vishnu ka antim (dasvaan) avatar kaunsa mana jaata hai jo abhi prakat nahi hua?",
-    options: ["A) Buddha", "B) Kalki", "C) Narasimha", "D) Matsya"],
-    answer: 1
-  },
-  {
-    question: "Samudra Manthan mein Vishnu ne kis avatar ka roop dharan kiya tha?",
-    options: ["A) Matsya", "B) Kurma", "C) Varaha", "D) Vaman"],
-    answer: 1
-  },
-  {
-    question: "Samudra Manthan se nikla amrit kalash kisne sambhala tha?",
-    options: ["A) Brahma", "B) Shiv", "C) Dhanvantari", "D) Indra"],
-    answer: 2
-  },
-  {
-    question: "Shiv Purana ke anusar Shiv-Parvati ke vivah sthal kahan mana jaata hai?",
-    options: ["A) Kedarnath", "B) Triyuginarayan", "C) Amarnath", "D) Pashupatinath"],
-    answer: 1
-  },
-  {
-    question: "Ganesh ji ka vahan kya hai?",
-    options: ["A) Singh", "B) Mooshak (Chuha)", "C) Mor", "D) Hans"],
-    answer: 1
-  },
-  {
-    question: "Kartikeya ka vahan kaunsa pakshi hai?",
-    options: ["A) Hans", "B) Mor", "C) Garud", "D) Uluk"],
-    answer: 1
-  },
-  {
-    question: "Devi Durga ka vahan kya hai?",
-    options: ["A) Hathi", "B) Singh (Sher)", "C) Bail", "D) Hans"],
-    answer: 1
-  },
-  {
-    question: "Bhagwan Vishnu ka vahan kaunsa hai?",
-    options: ["A) Nandi", "B) Garud", "C) Mooshak", "D) Singh"],
-    answer: 1
-  },
-  {
-    question: "Bhagwan Shiv ka vahan kya hai?",
-    options: ["A) Garud", "B) Nandi (Bail)", "C) Hans", "D) Mor"],
-    answer: 1
-  },
-  {
-    question: "Brahma ji ka vahan kaunsa hai?",
-    options: ["A) Hans", "B) Mor", "C) Garud", "D) Singh"],
-    answer: 0
-  },
-  {
-    question: "Saraswati Devi ka vahan kya hai?",
-    options: ["A) Hans", "B) Uluk", "C) Mor", "D) Mooshak"],
-    answer: 0
-  },
-  {
-    question: "Lakshmi Devi ka vahan kaunsa hai?",
-    options: ["A) Hans", "B) Uluk (Ullu)", "C) Garud", "D) Singh"],
-    answer: 1
-  },
-  {
-    question: "Bhagavad Gita mein 'Karm Yoga' ka mukhya updesh kya hai?",
-    options: ["A) Phal ki chinta kiye bina karm karna", "B) Sirf dhyan karna", "C) Sansar tyagna", "D) Yuddh na karna"],
-    answer: 0
-  },
-  {
-    question: "Mahabharata mein Eklavya ne kisko apna guru maana tha?",
-    options: ["A) Dronacharya", "B) Dronacharya ki murti", "C) Kripacharya", "D) Bhishma"],
-    answer: 1
-  },
-  {
-    question: "Ramayana mein Sita ji ko kisne haran kiya tha?",
-    options: ["A) Kumbhakarna", "B) Ravan", "C) Meghnad", "D) Maricha"],
-    answer: 1
-  },
-  {
-    question: "Sone ka hiran (Maya Mrig) bankar kisne Sita haran mein madad ki thi?",
-    options: ["A) Maricha", "B) Subahu", "C) Khar", "D) Dushan"],
-    answer: 0
-  },
-  {
-    question: "Ramayana mein Sugriva kis vanar rajya ke raja the?",
-    options: ["A) Lanka", "B) Kishkindha", "C) Ayodhya", "D) Mithila"],
-    answer: 1
-  },
-  {
-    question: "Bali ka vadh Ram ne kis prakar kiya tha?",
-    options: ["A) Yuddh mein samne se", "B) Chhup kar peeche se baan maar kar", "C) Gada se", "D) Talwar se"],
-    answer: 1
-  },
-  {
-    question: "Geeta mein Krishna ne khud ko kis roop mein 'Vishwaroop' dikhaya tha?",
-    options: ["A) Yuddh ke pehle", "B) Yuddh ke baad", "C) Arjuna ke vishad ke samay", "D) Hastinapur mein"],
-    answer: 2
-  },
-  {
-    question: "Mahabharata ke anusar Ved Vyas ne Mahabharata likhne mein kis devta ki madad li thi?",
-    options: ["A) Brahma", "B) Ganesh", "C) Indra", "D) Saraswati"],
-    answer: 1
-  },
-  {
-    question: "Krishna Janmashtami kis avatar ke janm ka utsav hai?",
-    options: ["A) Vaman", "B) Krishna", "C) Ram", "D) Narasimha"],
-    answer: 1
-  },
-  {
-    question: "Bhagwan Krishna ka janm sthal kaunsa hai?",
-    options: ["A) Mathura", "B) Dwarka", "C) Vrindavan", "D) Gokul"],
-    answer: 0
-  },
-  {
-    question: "Mahabharata mein Karna kis daan ke liye prasiddh the?",
-    options: ["A) Anna daan", "B) Kawach-Kundal daan", "C) Vidya daan", "D) Gau daan"],
-    answer: 1
-  },
-  {
-    question: "Ramayana mein Ahilya ko shaap se mukti kisne di thi?",
-    options: ["A) Lakshman", "B) Ram", "C) Bharat", "D) Vishwamitra"],
-    answer: 1
-  },
-  {
-    question: "Bhagavad Gita ke pratham adhyay ka naam kya hai?",
-    options: ["A) Sankhya Yoga", "B) Arjuna Vishad Yoga", "C) Karm Yoga", "D) Bhakti Yoga"],
-    answer: 1
-  },
-  {
-    question: "Mahabharata mein Shakuni kis rajya ke mama the?",
-    options: ["A) Hastinapur", "B) Gandhar", "C) Panchal", "D) Matsya"],
-    answer: 0
-  },
-  {
-    question: "Dronacharya kis vidya ke guru the?",
-    options: ["A) Sangeet", "B) Dhanurvidya (Astra-Shastra)", "C) Vyakaran", "D) Ganit"],
-    answer: 1
-  },
-  {
-    question: "Ramayana mein Kaikeyi ne Dashrath se kitne vardan maange the?",
-    options: ["A) Ek", "B) Do", "C) Teen", "D) Char"],
-    answer: 1
-  },
-  {
-    question: "Vishnu Purana mukhyatah kis vishay par kendrit hai?",
-    options: ["A) Shiv mahima", "B) Vishnu mahima aur unke avatar", "C) Surya mahima", "D) Brahma mahima"],
-    answer: 1
-  },
-  {
-    question: "Bhagwat Purana mein mukhya roop se kis avatar ki katha hai?",
-    options: ["A) Ram", "B) Krishna", "C) Parashuram", "D) Vaman"],
-    answer: 1
-  },
-  {
-    question: "Garud Purana mein mukhyatah kis vishay ka varnan hai?",
-    options: ["A) Yuddh kala", "B) Mrityu ke baad ki gati aur karm phal", "C) Sangeet kala", "D) Rajneeti"],
-    answer: 1
-  },
-  {
-    question: "Mahabharata mein Bhishma ne apne pran kab tyage the?",
-    options: ["A) Yuddh shuru hote hi", "B) Uttarayan aane par", "C) Karna ki mrityu ke baad", "D) Yuddh ke pehle din"],
-    answer: 1
-  },
-  {
-    question: "Maharishi Kanad ko kis siddhant ka janak mana jaata hai?",
-    options: ["A) Gurutvakarshan Siddhant", "B) Parmanu (Atom) Siddhant", "C) Sapekshta Siddhant", "D) Jeev Vigyan"],
-    answer: 1
-  },
-  {
-    question: "Maharishi Kanad ne parmanu ke liye kaunsa shabd istemal kiya tha?",
-    options: ["A) Anu", "B) Parmanu", "C) Kan", "D) Tatva"],
-    answer: 1
-  },
-  {
-    question: "Acharya Sushruta ko kis chikitsa shastra ka janak mana jaata hai?",
-    options: ["A) Ayurveda", "B) Plastic Surgery (Shalya Chikitsa)", "C) Homeopathy", "D) Yoga Chikitsa"],
-    answer: 1
-  },
-  {
-    question: "Sushruta Samhita mein kitne prakar ki shalya chikitsa (surgery) ka varnan hai?",
-    options: ["A) 100 se kam", "B) 200 se adhik", "C) 300 se adhik", "D) 50"],
-    answer: 2
-  },
-  {
-    question: "Aryabhata ne kis grah ko surya ke charo or ghoomne wala bataya tha (Surya kendrit siddhant)?",
-    options: ["A) Chandrama", "B) Prithvi", "C) Mangal", "D) Shukra"],
-    answer: 1
-  },
-  {
-    question: "Aryabhata ne pi (π) ka maan kis sankhya ke paas batlaya tha?",
-    options: ["A) 3.41", "B) 3.1416", "C) 3.00", "D) 3.25"],
-    answer: 1
-  },
-  {
-    question: "Aryabhata ki prasiddh rachna ka naam kya hai?",
-    options: ["A) Surya Siddhant", "B) Aryabhatiya", "C) Brahmasphuta Siddhanta", "D) Panchsiddhantika"],
-    answer: 1
-  },
-  {
-    question: "Bhaskaracharya ne kis ganitiya avdharna par mahatvapurn kaary kiya tha jo aage 'Calculus' ka aadhar bani?",
-    options: ["A) Beejganit", "B) Tatkalik Gati (Differential Calculus jaisi avdharna)", "C) Rekhaganit", "D) Sankhya Siddhant"],
-    answer: 1
-  },
-  {
-    question: "Bhaskaracharya ki prasiddh granth jo ganit par aadharit hai, uska naam kya hai?",
-    options: ["A) Leelavati", "B) Charak Samhita", "C) Sushruta Samhita", "D) Arthashastra"],
-    answer: 0
-  },
-  {
-    question: "'Shunya' (Zero) ki avdharna ka prachin bhartiya itihas mein kisse sambandh joda jaata hai?",
-    options: ["A) Aryabhata", "B) Brahmagupta", "C) Charak", "D) Patanjali"],
-    answer: 1
-  },
-  {
-    question: "Vedic Mathematics ke aadhunik punarjivan ka shrey kisse diya jaata hai?",
-    options: ["A) Bhaskaracharya", "B) Bharati Krishna Tirthaji", "C) Aryabhata", "D) Varahamihira"],
-    answer: 1
-  },
-  {
-    question: "Charak ko kis chikitsa shastra ki shakha ka janak mana jaata hai?",
-    options: ["A) Shalya Chikitsa", "B) Ayurveda (Aushadh/Medicine)", "C) Jyotish", "D) Khagol Vidya"],
-    answer: 1
-  },
-  {
-    question: "Charak Samhita mukhyatah kis vishay par aadharit hai?",
-    options: ["A) Surgery", "B) Rog aur unka upchar (Internal Medicine)", "C) Khagol Shastra", "D) Ganit"],
-    answer: 1
-  },
-  {
-    question: "Patanjali Rishi ko kis shastra ka pravartak mana jaata hai?",
-    options: ["A) Ayurveda", "B) Yoga Sutra", "C) Vyakaran Shastra", "D) Dono B aur C"],
-    answer: 3
-  },
-  {
-    question: "Varahamihira kis vishay ke prakhyat vidwan the?",
-    options: ["A) Khagol Shastra aur Jyotish", "B) Shalya Chikitsa", "C) Sangeet", "D) Yoga"],
-    answer: 0
-  },
-  {
-    question: "Vedic kaal mein 'Sulba Sutra' kis vishay se sambandhit the?",
-    options: ["A) Khagol Vidya", "B) Rekhaganit (Geometry) aur Yagya vedi nirman", "C) Ayurveda", "D) Sangeet"],
-    answer: 1
-  },
-  {
-    question: "Nagarjuna ko prachin Bharat mein kis vidya ka mahaan vigyanik mana jaata hai?",
-    options: ["A) Khagol Vidya", "B) Rasayan Shastra (Chemistry)", "C) Ganit", "D) Bhugol"],
-    answer: 1
-  },
-  {
-    question: "Aryabhata ke anusar surya grahan aur chandra grahan kis prakar hote hain?",
-    options: ["A) Rahu-Ketu ke dwara", "B) Prithvi aur Chandrama ki chhaya ke karan", "C) Devataon ke prakop se", "D) Surya ki gati se"],
-    answer: 1
-  },
-  {
-    question: "Brahmagupta ne kis vishay par 'Brahmasphuta Siddhanta' likha tha?",
-    options: ["A) Sangeet", "B) Ganit aur Khagol Shastra", "C) Yoga", "D) Ayurveda"],
-    answer: 1
-  },
-  {
-    question: "Kanad Rishi kis darshan (philosophy) ke pravartak the?",
-    options: ["A) Sankhya Darshan", "B) Vaisheshik Darshan", "C) Nyaya Darshan", "D) Mimansa Darshan"],
-    answer: 1
-  },
-  {
-    question: "Sushruta ko 'Rhinoplasty' yani kis ang ki plastic surgery ka pratham varnankarta mana jaata hai?",
-    options: ["A) Kaan", "B) Naak (Nose)", "C) Aankh", "D) Haath"],
-    answer: 1
-  },
-  {
-    question: "Acharya Sushruta ke anusar shalya chikitsa mein upyog hone wale upkaranon ki sankhya kitni batayi gayi hai?",
-    options: ["A) 50 se kam", "B) 120 se adhik", "C) 200", "D) 300"],
-    answer: 1
-  },
-  {
-    question: "Aryabhata ka janm kis sthan se sambandhit mana jaata hai?",
-    options: ["A) Ujjain", "B) Pataliputra/Kusumpur", "C) Kashi", "D) Prayagraj"],
-    answer: 1
-  }
-  ,
-  {
-    question: "Rigveda charon Vedon mein kis roop mein jaana jaata hai?",
-    options: ["A) Sabse naya Ved", "B) Sabse prachin Ved", "C) Sirf Yajna ka Ved", "D) Ayurveda ka Ved"],
-    answer: 1
-  },
-  {
-    question: "Rigveda mein mukhyatah kya sammilit hai?",
-    options: ["A) Bhakti Geet", "B) Devataon ki stuti ke sukta", "C) Rajneeti", "D) Natak"],
-    answer: 1
-  },
-  {
-    question: "Yajurveda ka mukhya sambandh kis se hai?",
-    options: ["A) Yajna Vidhi", "B) Ayurveda", "C) Sangeet", "D) Jyotish"],
-    answer: 0
-  },
-  {
-    question: "Samaveda ko kis kala ka mool mana jaata hai?",
-    options: ["A) Nritya", "B) Sangeet", "C) Chitrakala", "D) Natya"],
-    answer: 1
-  },
-  {
-    question: "Atharvaveda mein mukhyatah kis prakar ka gyaan milta hai?",
-    options: ["A) Rajneeti", "B) Jeevan, chikitsa aur mantra", "C) Keval Darshan", "D) Vyakaran"],
-    answer: 1
-  },
-  {
-    question: "Vedon ko kis naam se bhi jana jaata hai?",
-    options: ["A) Shruti", "B) Smriti", "C) Purana", "D) Itihasa"],
-    answer: 0
-  },
-  {
-    question: "Ramayana aur Mahabharata kis shreni mein rakhe jaate hain?",
-    options: ["A) Shruti", "B) Itihasa", "C) Vedanga", "D) Agama"],
-    answer: 1
-  },
-  {
-    question: "Manusmriti kis varg ka granth hai?",
-    options: ["A) Shruti", "B) Smriti", "C) Ved", "D) Upanishad"],
-    answer: 1
-  },
-  {
-    question: "Paramparagat roop se Vedangon ki sankhya kitni hai?",
-    options: ["A) 4", "B) 5", "C) 6", "D) 8"],
-    answer: 2
-  },
-  {
-    question: "Shiksha Vedanga ka sambandh kis se hai?",
-    options: ["A) Uchcharan", "B) Ganit", "C) Chikitsa", "D) Rajneeti"],
-    answer: 0
-  },
-  {
-    question: "Vyakaran Vedanga ka uddeshya kya hai?",
-    options: ["A) Sharirik Shiksha", "B) Sanskrit Bhasha ke niyam", "C) Yuddh Kala", "D) Sangeet"],
-    answer: 1
-  },
-  {
-    question: "Nirukta Vedanga kis vishay se sambandhit hai?",
-    options: ["A) Shabdon ke arth", "B) Grahon ki gati", "C) Ayurveda", "D) Mandir Nirman"],
-    answer: 0
-  },
-  {
-    question: "Kalpa Vedanga mukhyatah kis se sambandhit hai?",
-    options: ["A) Yajna aur Sanskar Vidhi", "B) Nritya", "C) Sangeet", "D) Rasayan"],
-    answer: 0
-  },
-  {
-    question: "Jyotisha Vedanga ka mukhya prayojan kya tha?",
-    options: ["A) Yajna ka uchit samay nirdharit karna", "B) Rajya chalana", "C) Ayurveda", "D) Shiksha"],
-    answer: 0
-  },
-  {
-    question: "Vedanta ko anya kis naam se bhi jana jaata hai?",
-    options: ["A) Uttara Mimansa", "B) Purva Mimansa", "C) Nyaya", "D) Yoga"],
-    answer: 0
-  },
-  {
-    question: "Sankhya Darshan ke pravartak kaun mane jaate hain?",
-    options: ["A) Kapil Muni", "B) Patanjali", "C) Gautam", "D) Kanada"],
-    answer: 0
-  },
-  {
-    question: "Yoga Darshan ke pravartak kaun mane jaate hain?",
-    options: ["A) Patanjali", "B) Kapil", "C) Jaimini", "D) Badarayana"],
-    answer: 0
-  },
-  {
-    question: "Nyaya Darshan ke pravartak kaun mane jaate hain?",
-    options: ["A) Gautam", "B) Kanada", "C) Vyasa", "D) Valmiki"],
-    answer: 0
-  },
-  {
-    question: "Purva Mimansa Darshan ke pravartak kaun mane jaate hain?",
-    options: ["A) Jaimini", "B) Patanjali", "C) Kapil", "D) Charak"],
-    answer: 0
-  },
-  {
-    question: "Brahma Sutra ke rachayita kaun mane jaate hain?",
-    options: ["A) Badarayana Ved Vyas", "B) Valmiki", "C) Patanjali", "D) Panini"],
-    answer: 0
-  },
-  {
-    question: "Adi Shankaracharya kis darshan ke mahan acharya the?",
-    options: ["A) Advaita Vedanta", "B) Dvaita", "C) Vishishtadvaita", "D) Sankhya"],
-    answer: 0
-  },
-  {
-    question: "Ramanujacharya kis siddhant ke liye prasiddh hain?",
-    options: ["A) Advaita", "B) Vishishtadvaita", "C) Dvaita", "D) Charvaka"],
-    answer: 1
-  },
-  {
-    question: "Madhvacharya ne kis darshan ka prachar kiya?",
-    options: ["A) Advaita", "B) Vishishtadvaita", "C) Dvaita", "D) Sankhya"],
-    answer: 2
-  },
-  {
-    question: "Bhagavad Gita ke anusar manushya ka param lakshya kya mana gaya hai?",
-    options: ["A) Keval Dhan", "B) Moksha aur Ishwar Prapti", "C) Rajya", "D) Yash"],
-    answer: 1
-  },
-  {
-    question: "Sanatan Dharma ke char Purusharth kaun se hain?",
-    options: ["A) Dharma, Artha, Kama, Moksha", "B) Dharma, Bhakti, Yoga, Daan", "C) Karma, Jnana, Bhakti, Dhyana", "D) Satya, Ahimsa, Daya, Tap"],
-    answer: 0
-  }
-  ,
-{
-  question: "Bauddh Dharma ke sansthapak kaun the?",
-  options: ["A) Mahavira", "B) Gautam Buddha", "C) Adi Shankaracharya", "D) Ashoka"],
-  answer: 1
-},
-{
-  question: "Jain Dharma ke 24ve Tirthankar kaun the?",
-  options: ["A) Rishabhdev", "B) Parshvanath", "C) Mahavira", "D) Neminath"],
-  answer: 2
-},
-{
-  question: "Bauddh Dharma mein 'Tripitaka' kis ka sangrah hai?",
-  options: ["A) Ved", "B) Bauddh Granth", "C) Purana", "D) Upanishad"],
-  answer: 1
-},
-{
-  question: "Jain Dharma ka pratham Tirthankar kaun mana jata hai?",
-  options: ["A) Mahavira", "B) Rishabhdev", "C) Parshvanath", "D) Bahubali"],
-  answer: 1
-},
-{
-  question: "Adi Shankaracharya ne Bharat ke kitne mukhya Math sthapit kiye?",
-  options: ["A) 2", "B) 3", "C) 4", "D) 5"],
-  answer: 2
-},
-{
-  question: "Shringeri Math Bharat ke kis disha mein sthit hai?",
-  options: ["A) Uttar", "B) Dakshin", "C) Poorv", "D) Paschim"],
-  answer: 1
-},
-{
-  question: "Jyotir Math kis rajya mein sthit hai?",
-  options: ["A) Uttarakhand", "B) Gujarat", "C) Odisha", "D) Karnataka"],
-  answer: 0
-},
-{
-  question: "Govardhan Math kis nagar mein sthit hai?",
-  options: ["A) Kashi", "B) Puri", "C) Dwarka", "D) Ujjain"],
-  answer: 1
-},
-{
-  question: "Sharada Math kis nagar mein sthit hai?",
-  options: ["A) Dwarka", "B) Prayagraj", "C) Ayodhya", "D) Nashik"],
-  answer: 0
-},
-{
-  question: "Sanatan Dharma ke anusaar jeevan ke kitne Ashram hote hain?",
-  options: ["A) 2", "B) 3", "C) 4", "D) 5"],
-  answer: 2
-},
-{
-  question: "Brahmacharya Ashram ke baad kaunsa Ashram aata hai?",
-  options: ["A) Vanaprastha", "B) Sannyasa", "C) Grihastha", "D) Tapasya"],
-  answer: 2
-},
-{
-  question: "Vanaprastha ke baad kaunsa Ashram mana gaya hai?",
-  options: ["A) Grihastha", "B) Sannyasa", "C) Brahmacharya", "D) Yoga"],
-  answer: 1
-},
-{
-  question: "Sanatan parampara mein kul kitne Purusharth bataye gaye hain?",
-  options: ["A) 2", "B) 3", "C) 4", "D) 5"],
-  answer: 2
-},
-{
-  question: "Moksha ka arth kya hai?",
-  options: ["A) Rajya prapti", "B) Janm-mrityu ke chakra se mukti", "C) Swarg prapti", "D) Dhan prapti"],
-  answer: 1
-},
-{
-  question: "Karma Siddhant ke anusaar vyakti kya prapt karta hai?",
-  options: ["A) Keval Bhagya", "B) Apne karmon ka phal", "C) Keval Dhan", "D) Keval Yash"],
-  answer: 1
-},
-{
-  question: "Bhagavad Gita ke anusaar Nishkama Karma ka arth kya hai?",
-  options: ["A) Karm na karna", "B) Phal ki ichchha ke bina karm karna", "C) Sirf Dhyan karna", "D) Sansar chhod dena"],
-  answer: 1
-},
-{
-  question: "Shaiva Sampradaya mukhyatah kis Devata ki upasana karta hai?",
-  options: ["A) Vishnu", "B) Shiva", "C) Surya", "D) Ganesha"],
-  answer: 1
-},
-{
-  question: "Vaishnava Sampradaya mukhyatah kis Devata ki upasana karta hai?",
-  options: ["A) Shiva", "B) Vishnu", "C) Agni", "D) Surya"],
-  answer: 1
-},
-{
-  question: "Shakta Parampara mein mukhyatah kiski upasana hoti hai?",
-  options: ["A) Devi Shakti", "B) Surya", "C) Ganesha", "D) Hanuman"],
-  answer: 0
-},
-{
-  question: "Linga ka pramukh sambandh kis Devata se hai?",
-  options: ["A) Vishnu", "B) Shiva", "C) Brahma", "D) Kartikeya"],
-  answer: 1
-},
-{
-  question: "Tulsi ka paudha mukhyatah kis Devata se sambandhit mana jata hai?",
-  options: ["A) Shiva", "B) Vishnu", "C) Ganesha", "D) Surya"],
-  answer: 1
-},
-{
-  question: "Bilva (Bel) patra mukhyatah kis Devata ko arpit kiya jata hai?",
-  options: ["A) Shiva", "B) Vishnu", "C) Lakshmi", "D) Saraswati"],
-  answer: 0
-},
-{
-  question: "Gayatri Mantra kis Ved mein milta hai?",
-  options: ["A) Rigveda", "B) Samaveda", "C) Yajurveda", "D) Atharvaveda"],
-  answer: 0
-},
-{
-  question: "Om ko Sanatan parampara mein kya mana gaya hai?",
-  options: ["A) Beej Mantra", "B) Pranava", "C) Dono A aur B", "D) Inmein se koi nahi"],
-  answer: 2
-},
-{
-  question: "Kumbh Mela paramparagat roop se kitne sthalon par aayojit hota hai?",
-  options: ["A) 2", "B) 3", "C) 4", "D) 5"],
-  answer: 2
-},
-,
-{
-  question: "Chaar Vedo mein sabse chhota Ved kaunsa mana jata hai?",
-  options: ["A) Rigveda", "B) Yajurveda", "C) Samaveda", "D) Atharvaveda"],
-  answer: 2
-},
-{
-  question: "Vedon ka antim bhaag kis naam se jana jata hai?",
-  options: ["A) Brahmana", "B) Aranyaka", "C) Upanishad", "D) Sutra"],
-  answer: 2
-},
-{
-  question: "Isha Upanishad kis Ved se sambandhit hai?",
-  options: ["A) Rigveda", "B) Shukla Yajurveda", "C) Samaveda", "D) Atharvaveda"],
-  answer: 1
-},
-{
-  question: "'Aham Brahmasmi' Mahavakya kis Upanishad se liya gaya hai?",
-  options: ["A) Brihadaranyaka Upanishad", "B) Chandogya Upanishad", "C) Katha Upanishad", "D) Mundaka Upanishad"],
-  answer: 0
-},
-{
-  question: "'Prajnanam Brahma' Mahavakya kis Upanishad se sambandhit hai?",
-  options: ["A) Aitareya Upanishad", "B) Isha Upanishad", "C) Kena Upanishad", "D) Taittiriya Upanishad"],
-  answer: 0
-},
-{
-  question: "'Ayam Atma Brahma' Mahavakya kis Upanishad mein milta hai?",
-  options: ["A) Mandukya Upanishad", "B) Chandogya Upanishad", "C) Katha Upanishad", "D) Mundaka Upanishad"],
-  answer: 0
-},
-{
-  question: "Panini kis granth ke rachayita mane jate hain?",
-  options: ["A) Mahabhashya", "B) Ashtadhyayi", "C) Nirukta", "D) Leelavati"],
-  answer: 1
-},
-{
-  question: "Patanjali ka Mahabhashya mukhyatah kis vishay par hai?",
-  options: ["A) Ayurveda", "B) Sanskrit Vyakaran", "C) Jyotish", "D) Darshan"],
-  answer: 1
-},
-{
-  question: "Yaska kis granth ke rachayita mane jate hain?",
-  options: ["A) Nirukta", "B) Arthashastra", "C) Yoga Sutra", "D) Charak Samhita"],
-  answer: 0
-},
-{
-  question: "Chanakya ka anya prasiddh naam kya tha?",
-  options: ["A) Vishnugupta", "B) Kalhana", "C) Banabhatta", "D) Bharavi"],
-  answer: 0
-},
-{
-  question: "Arthashastra kisne likha tha?",
-  options: ["A) Kalidasa", "B) Chanakya", "C) Banabhatta", "D) Panini"],
-  answer: 1
-},
-{
-  question: "Maurya Samrajya ke sansthapak kaun the?",
-  options: ["A) Ashoka", "B) Chandragupta Maurya", "C) Bindusara", "D) Samudragupta"],
-  answer: 1
-},
-{
-  question: "Samrat Ashoka kis vansh se sambandhit the?",
-  options: ["A) Gupta", "B) Maurya", "C) Chola", "D) Pallava"],
-  answer: 1
-},
-{
-  question: "Gupta Vansh ko kis naam se bhi jana jata hai?",
-  options: ["A) Bharat ka Swarn Yug", "B) Lauh Yug", "C) Vaidik Yug", "D) Shunga Yug"],
-  answer: 0
-},
-{
-  question: "Samudragupta kis vansh ke mahan shasak the?",
-  options: ["A) Maurya", "B) Gupta", "C) Kushan", "D) Satavahana"],
-  answer: 1
-},
-{
-  question: "Vikramaditya ke darbar ke prasiddh kavi kaun the?",
-  options: ["A) Kalidasa", "B) Tulsidas", "C) Surdas", "D) Bhasa"],
-  answer: 0
-},
-{
-  question: "Kalidasa ki prasiddh rachna kaunsi hai?",
-  options: ["A) Abhijnanashakuntalam", "B) Arthashastra", "C) Raghuvamsha Purana", "D) Yoga Sutra"],
-  answer: 0
-},
-{
-  question: "Harshacharita kisne likhi thi?",
-  options: ["A) Banabhatta", "B) Kalhana", "C) Panini", "D) Bharavi"],
-  answer: 0
-},
-{
-  question: "Rajatarangini kisne likhi thi?",
-  options: ["A) Kalhana", "B) Banabhatta", "C) Chanakya", "D) Bhaskaracharya"],
-  answer: 0
-},
-{
-  question: "Chola Samrajya mukhyatah Bharat ke kis bhaag mein tha?",
-  options: ["A) Uttar Bharat", "B) Dakshin Bharat", "C) Poorvi Bharat", "D) Paschimi Bharat"],
-  answer: 1
-},
-{
-  question: "Brihadeeswara Mandir kis Chola raja ne banwaya tha?",
-  options: ["A) Rajaraja Chola I", "B) Rajendra Chola I", "C) Karikala Chola", "D) Kulottunga Chola"],
-  answer: 0
-},
-{
-  question: "Vijayanagara Samrajya ki sthapana kisne ki thi?",
-  options: ["A) Harihara aur Bukka", "B) Krishnadevaraya", "C) Shivaji", "D) Pulakeshin II"],
-  answer: 0
-},
-{
-  question: "Krishnadevaraya kis samrajya ke mahan shasak the?",
-  options: ["A) Gupta", "B) Vijayanagara", "C) Maurya", "D) Chalukya"],
-  answer: 1
-},
-{
-  question: "Konark Surya Mandir kis rajya mein sthit hai?",
-  options: ["A) Tamil Nadu", "B) Odisha", "C) Gujarat", "D) Rajasthan"],
-  answer: 1
-},
-{
-  question: "Jagannath Mandir kis nagar mein sthit hai?",
-  options: ["A) Ayodhya", "B) Puri", "C) Kashi", "D) Ujjain"],
-  answer: 1
-},
-{
-  question: "Somnath Mandir kis rajya mein sthit hai?",
-  options: ["A) Gujarat", "B) Rajasthan", "C) Madhya Pradesh", "D) Maharashtra"],
-  answer: 0
-},
-{
-  question: "Kashi Vishwanath Mandir kis nagar mein sthit hai?",
-  options: ["A) Prayagraj", "B) Varanasi", "C) Ujjain", "D) Haridwar"],
-  answer: 1
-},
-{
-  question: "Kedarnath Dham kis Devata ko samarpit hai?",
-  options: ["A) Vishnu", "B) Shiva", "C) Durga", "D) Surya"],
-  answer: 1
-},
-{
-  question: "Badrinath Dham mukhyatah kis Bhagwan ko samarpit hai?",
-  options: ["A) Shiva", "B) Vishnu", "C) Brahma", "D) Hanuman"],
-  answer: 1
-},
-{
-  question: "Dwarkadhish Mandir kis Bhagwan ko samarpit hai?",
-  options: ["A) Rama", "B) Krishna", "C) Shiva", "D) Ganesha"],
-  answer: 1
-},
-{
-  question: "Rameshwaram Jyotirlinga kis rajya mein sthit hai?",
-  options: ["A) Karnataka", "B) Tamil Nadu", "C) Kerala", "D) Andhra Pradesh"],
-  answer: 1
-},
-{
-  question: "12 Jyotirlingon ka sambandh kis Devata se hai?",
-  options: ["A) Vishnu", "B) Shiva", "C) Surya", "D) Brahma"],
-  answer: 1
-},
-{
-  question: "Char Dham Yatra mein kaunsa dham Himalaya mein sthit hai?",
-  options: ["A) Dwarka", "B) Jagannath Puri", "C) Badrinath", "D) Rameshwaram"],
-  answer: 2
-},
-{
-  question: "Hanuman Chalisa ke rachayita kaun hain?",
-  options: ["A) Surdas", "B) Tulsidas", "C) Kabir", "D) Valmiki"],
-  answer: 1
-},
-{
-  question: "Ramcharitmanas kis bhasha mein likhi gayi thi?",
-  options: ["A) Sanskrit", "B) Awadhi", "C) Hindi", "D) Brajbhasha"],
-  answer: 1
-},
-{
-  question: "Surdas mukhyatah kis Bhagwan ki bhakti ke liye prasiddh hain?",
-  options: ["A) Shiva", "B) Krishna", "C) Rama", "D) Ganesha"],
-  answer: 1
-},
-{
-  question: "Meerabai kis Bhagwan ki ananya bhakt thi?",
-  options: ["A) Rama", "B) Krishna", "C) Shiva", "D) Vishnu"],
-  answer: 1
-},
-{
-  question: "Kabir ka sandesh mukhyatah kis par zor deta tha?",
-  options: ["A) Bahya Aadambar", "B) Antarik Bhakti aur Sadachar", "C) Rajneeti", "D) Yuddh"],
-  answer: 1
-},
-{
-  question: "Chaitanya Mahaprabhu kis bhakti parampara se sambandhit the?",
-  options: ["A) Krishna Bhakti", "B) Shaiva", "C) Shakta", "D) Ganapatya"],
-  answer: 0
-},
-{
-  question: "Nimbarka Sampradaya mukhyatah kis Bhagwan ki upasana karta hai?",
-  options: ["A) Shiva", "B) Radha-Krishna", "C) Surya", "D) Ganesha"],
-  answer: 1
-},
-{
-  question: "Vallabhacharya kis darshan ke pravartak mane jate hain?",
-  options: ["A) Shuddhadvaita", "B) Advaita", "C) Dvaita", "D) Sankhya"],
-  answer: 0
-},
-{
-  question: "Ramananda kis Bhakti Parampara ke pramukh sant the?",
-  options: ["A) Rama Bhakti", "B) Shaiva", "C) Shakta", "D) Smarta"],
-  answer: 0
-},
-{
-  question: "Bhakti Andolan ka ek mukhya uddeshya kya tha?",
-  options: ["A) Keval Rajneeti", "B) Saral Bhakti ka prachar", "C) Vyapar", "D) Yuddh Kala"],
-  answer: 1
-},
-{
-  question: "Hindu Panchang ke anusaar ek varsh mein kitne maas hote hain?",
-  options: ["A) 10", "B) 11", "C) 12", "D) 13"],
-  answer: 2
-},
-{
-  question: "Makar Sankranti mukhyatah kis grah ki rashi parivartan se judi hai?",
-  options: ["A) Chandra", "B) Surya", "C) Brihaspati", "D) Shukra"],
-  answer: 1
-},
-{
-  question: "Navratri mein mukhyatah kis Devi ki upasana ki jati hai?",
-  options: ["A) Durga", "B) Saraswati", "C) Lakshmi", "D) Ganga"],
-  answer: 0
-},
-{
-  question: "Raksha Bandhan ka paramparagat pratik kya hai?",
-  options: ["A) Deep", "B) Rakhi", "C) Kalash", "D) Trishul"],
-  answer: 1
-},
-{
-  question: "Diwali ka sambandh paramparagat roop se kis ghatna se mana jata hai?",
-  options: ["A) Krishna Janm", "B) Ram ke Ayodhya wapsi", "C) Mahabharat Yuddh", "D) Samudra Manthan"],
-  answer: 1
-},
-{
-  question: "Holi ka sambandh kis bhakt ki katha se juda hai?",
-  options: ["A) Prahlad", "B) Dhruva", "C) Markandeya", "D) Nachiketa"],
-  answer: 0
-},
-{
-  question: "Guru Purnima paramparagat roop se kis Maharishi ko samarpit mani jati hai?",
-  options: ["A) Ved Vyas", "B) Valmiki", "C) Vishwamitra", "D) Bharadwaj"],
-  answer: 0
-},
-,
-{
-  question: "Sankhya Darshan ke anusar kul kitne tattva bataye gaye hain?",
-  options: ["A) 24", "B) 25", "C) 26", "D) 27"],
-  answer: 1
-},
-{
-  question: "Yoga Sutra ke kitne pada (chapters) hain?",
-  options: ["A) 2", "B) 3", "C) 4", "D) 5"],
-  answer: 2
-},
-{
-  question: "Patanjali Yoga Sutra ka pratham pada kaunsa hai?",
-  options: ["A) Kaivalya", "B) Sadhana", "C) Samadhi", "D) Vibhuti"],
-  answer: 2
-},
-{
-  question: "Ashtanga Yoga ka pehla ang kya hai?",
-  options: ["A) Asana", "B) Pranayama", "C) Yama", "D) Dharana"],
-  answer: 2
-},
-{
-  question: "Ashtanga Yoga ka doosra ang kya hai?",
-  options: ["A) Niyama", "B) Asana", "C) Pratyahara", "D) Dhyana"],
-  answer: 0
-},
-{
-  question: "Ashtanga Yoga ka antim ang kya hai?",
-  options: ["A) Dharana", "B) Dhyana", "C) Samadhi", "D) Pranayama"],
-  answer: 2
-},
-{
-  question: "Nyaya Darshan mein kitne pramana sweekar kiye gaye hain?",
-  options: ["A) 2", "B) 3", "C) 4", "D) 6"],
-  answer: 2
-},
-{
-  question: "Vaisheshika Darshan ke pravartak kaun the?",
-  options: ["A) Kanada", "B) Kapila", "C) Jaimini", "D) Gautama"],
-  answer: 0
-},
-{
-  question: "Mimansa Darshan mukhyatah kis par zor deta hai?",
-  options: ["A) Vedik Karmakand", "B) Bhakti", "C) Dhyana", "D) Tantra"],
-  answer: 0
-},
-{
-  question: "Advaita Vedanta ke anusar Brahman kaisa hai?",
-  options: ["A) Dvaita", "B) Nirguna aur Advitiya", "C) Sirf Saguna", "D) Anitya"],
-  answer: 1
-},
-{
-  question: "Dvaita Darshan ke pravartak kaun the?",
-  options: ["A) Ramanuja", "B) Madhvacharya", "C) Vallabhacharya", "D) Nimbarka"],
-  answer: 1
-},
-{
-  question: "Vishishtadvaita Darshan ke pravartak kaun the?",
-  options: ["A) Ramanujacharya", "B) Madhvacharya", "C) Shankaracharya", "D) Patanjali"],
-  answer: 0
-},
-{
-  question: "Narada Bhakti Sutra kis vishay se sambandhit hai?",
-  options: ["A) Ganit", "B) Bhakti", "C) Ayurveda", "D) Rajneeti"],
-  answer: 1
-},
-{
-  question: "Bhagavata Purana ko kitne Skandhon mein vibhajit kiya gaya hai?",
-  options: ["A) 10", "B) 12", "C) 16", "D) 18"],
-  answer: 1
-},
-{
-  question: "Shiva Purana mukhyatah kis Devata ki mahima batata hai?",
-  options: ["A) Vishnu", "B) Shiva", "C) Surya", "D) Brahma"],
-  answer: 1
-},
-{
-  question: "Markandeya Purana mein kis Devi ka prasiddh varnan milta hai?",
-  options: ["A) Durga Saptashati", "B) Vishnu Sahasranama", "C) Shiva Tandava", "D) Ram Raksha"],
-  answer: 0
-},
-{
-  question: "Vishnu Sahasranama Mahabharata ke kis Parva mein milta hai?",
-  options: ["A) Sabha Parva", "B) Shanti Parva", "C) Vana Parva", "D) Adi Parva"],
-  answer: 1
-},
-{
-  question: "Hanuman ji kis Vanar Raja ke mantri the?",
-  options: ["A) Bali", "B) Sugriva", "C) Angad", "D) Nala"],
-  answer: 1
-},
-{
-  question: "Jambavan kis prajati ke the?",
-  options: ["A) Vanar", "B) Riksha (Bhalu)", "C) Gandharva", "D) Yaksha"],
-  answer: 1
-},
-{
-  question: "Ram Setu ka nirmaan mukhyatah kisne nirdeshit kiya tha?",
-  options: ["A) Hanuman", "B) Nala aur Neela", "C) Sugriva", "D) Angad"],
-  answer: 1
-},
-{
-  question: "Lakshman ji ne Meghnad ka vadh kis astra se kiya tha?",
-  options: ["A) Brahmastra", "B) Indrastra", "C) Shakti", "D) Agneyastra"],
-  answer: 1
-},
-{
-  question: "Mahabharata mein Bhima ke putra ka naam kya tha?",
-  options: ["A) Iravan", "B) Ghatotkacha", "C) Babruvahana", "D) Vrishaketu"],
-  answer: 1
-},
-{
-  question: "Arjuna ke putra Abhimanyu ki mata kaun thi?",
-  options: ["A) Draupadi", "B) Subhadra", "C) Ulupi", "D) Chitrangada"],
-  answer: 1
-},
-{
-  question: "Bhishma Pitamah ka asli naam kya tha?",
-  options: ["A) Devavrata", "B) Chitrangada", "C) Shantanu", "D) Vichitravirya"],
-  answer: 0
-},
-{
-  question: "Mahabharata ke anusar Dronacharya ke putra ka naam kya tha?",
-  options: ["A) Ashwatthama", "B) Kripacharya", "C) Shalya", "D) Kritavarma"],
-  answer: 0
-},
-{
-  question: "Kripacharya kis yuddh ke baad bhi jeevit rahe?",
-  options: ["A) Lanka Yuddh", "B) Kurukshetra Yuddh", "C) Dasharajna Yuddh", "D) Devasur Sangram"],
-  answer: 1
-},
-{
-  question: "Parashurama kis Rishi ke putra the?",
-  options: ["A) Jamadagni", "B) Vashishtha", "C) Kashyapa", "D) Bharadwaja"],
-  answer: 0
-},
-{
-  question: "Rishi Vishwamitra pehle kya the?",
-  options: ["A) Raja", "B) Brahmachari", "C) Vaishya", "D) Senapati"],
-  answer: 0
-},
-{
-  question: "Saptarishi mein se kaun Ram ji ke kulguru the?",
-  options: ["A) Vashishtha", "B) Atri", "C) Gautama", "D) Kashyapa"],
-  answer: 0
-},
-{
-  question: "Rishi Valmiki ka prarambhik naam parampara ke anusar kya mana jata hai?",
-  options: ["A) Ratnakar", "B) Bharadwaja", "C) Agastya", "D) Shaunaka"],
-  answer: 0
-},
-{
-  question: "Agastya Rishi se sambandhit prasiddh parvat kaunsa hai?",
-  options: ["A) Vindhya", "B) Himalaya", "C) Aravali", "D) Satpura"],
-  answer: 0
-},
-{
-  question: "Bhagwan Shiva ke gale mein kaunsa sarp darshaya jata hai?",
-  options: ["A) Vasuki", "B) Takshaka", "C) Kaliya", "D) Shesha"],
-  answer: 0
-},
-{
-  question: "Shiva ji ke mastak par kaunsi nadi virajmaan hai?",
-  options: ["A) Yamuna", "B) Saraswati", "C) Ganga", "D) Godavari"],
-  answer: 2
-},
-{
-  question: "Nataraja roop kis Bhagwan ka hai?",
-  options: ["A) Vishnu", "B) Shiva", "C) Brahma", "D) Surya"],
-  answer: 1
-},
-{
-  question: "Damru kis Devata ka pramukh pratik hai?",
-  options: ["A) Ganesha", "B) Shiva", "C) Kartikeya", "D) Indra"],
-  answer: 1
-},
-{
-  question: "Trishul mukhyatah kis Devata ka ayudh hai?",
-  options: ["A) Vishnu", "B) Shiva", "C) Hanuman", "D) Kartikeya"],
-  answer: 1
-},
-{
-  question: "Sudarshan Chakra kis Bhagwan ka pramukh ayudh hai?",
-  options: ["A) Rama", "B) Vishnu", "C) Shiva", "D) Indra"],
-  answer: 1
-},
-{
-  question: "Kaumodaki kis Bhagwan ki gada ka naam hai?",
-  options: ["A) Hanuman", "B) Vishnu", "C) Bhima", "D) Balarama"],
-  answer: 1
-},
-{
-  question: "Panchajanya kis Bhagwan ka shankh hai?",
-  options: ["A) Krishna", "B) Rama", "C) Shiva", "D) Indra"],
-  answer: 0
-},
-{
-  question: "Mahabharata mein Arjuna ke shankh ka naam kya tha?",
-  options: ["A) Devadatta", "B) Panchajanya", "C) Paundra", "D) Sughosha"],
-  answer: 0
-},
-{
-  question: "Bhima ke shankh ka naam kya tha?",
-  options: ["A) Anantavijaya", "B) Paundra", "C) Devadatta", "D) Manipushpaka"],
-  answer: 1
-},
-{
-  question: "Yudhishthira ke shankh ka naam kya tha?",
-  options: ["A) Paundra", "B) Devadatta", "C) Anantavijaya", "D) Sughosha"],
-  answer: 2
-},
-{
-  question: "Nakula ke shankh ka naam kya tha?",
-  options: ["A) Sughosha", "B) Manipushpaka", "C) Devadatta", "D) Panchajanya"],
-  answer: 0
-},
-{
-  question: "Sahadeva ke shankh ka naam kya tha?",
-  options: ["A) Sughosha", "B) Manipushpaka", "C) Paundra", "D) Anantavijaya"],
-  answer: 1
-},
-{
-  question: "Sanatan parampara mein 'Dharma' ka mool arth kya hai?",
-  options: ["A) Keval Pooja", "B) Jo dharan kare aur jeevan ko sthir rakhe", "C) Keval Mandir", "D) Keval Karmakand"],
-  answer: 1
-},
-{
-  question: "Bhagavad Gita ke anusaar Atma kaisi hai?",
-  options: ["A) Nashvar", "B) Amar", "C) Janm leti hai", "D) Badalti rehti hai"],
-  answer: 1
-},
-{
-  question: "Bhagavad Gita ke anusaar sharir ka kya swaroop hai?",
-  options: ["A) Nitya", "B) Anitya", "C) Amar", "D) Avinashi"],
-  answer: 1
-},
-{
-  question: "Sanatan Dharma mein punarjanma ka sambandh kis siddhant se hai?",
-  options: ["A) Karma Siddhant", "B) Rajneeti", "C) Arthashastra", "D) Jyotish"],
-  answer: 0
-},
-{
-  question: "Bhagavad Gita ke anusaar sabse uchch yogon mein se ek kaunsa hai?",
-  options: ["A) Bhakti Yoga", "B) Keval Hatha Yoga", "C) Rajneeti Yoga", "D) Yuddha Yoga"],
-  answer: 0
-  }
-  ,
-{
-  question: "Bharat mein paramparagat roop se kitne Jyotirlinga mane jate hain?",
-  options: ["A) 8", "B) 10", "C) 12", "D) 18"],
-  answer: 2
-},
-{
-  question: "Mahakaleshwar Jyotirlinga kis nagar mein sthit hai?",
-  options: ["A) Varanasi", "B) Ujjain", "C) Nashik", "D) Somnath"],
-  answer: 1
-},
-{
-  question: "Omkareshwar Jyotirlinga kis nadi ke tat par sthit hai?",
-  options: ["A) Ganga", "B) Yamuna", "C) Narmada", "D) Godavari"],
-  answer: 2
-},
-{
-  question: "Bhimashankar Jyotirlinga kis rajya mein sthit hai?",
-  options: ["A) Gujarat", "B) Maharashtra", "C) Karnataka", "D) Madhya Pradesh"],
-  answer: 1
-},
-{
-  question: "Trimbakeshwar Jyotirlinga kis nadi ke udgam se sambandhit hai?",
-  options: ["A) Krishna", "B) Godavari", "C) Kaveri", "D) Narmada"],
-  answer: 1
-},
-{
-  question: "Vaidyanath Jyotirlinga paramparagat roop se kis rajya se sambandhit mana jata hai?",
-  options: ["A) Jharkhand", "B) Gujarat", "C) Rajasthan", "D) Punjab"],
-  answer: 0
-},
-{
-  question: "Nageshwar Jyotirlinga kis rajya mein sthit hai?",
-  options: ["A) Gujarat", "B) Uttar Pradesh", "C) Bihar", "D) Kerala"],
-  answer: 0
-},
-{
-  question: "Ramanathaswamy Jyotirlinga kis dweep se sambandhit hai?",
-  options: ["A) Majuli", "B) Rameswaram", "C) Diu", "D) Elephanta"],
-  answer: 1
-},
-{
-  question: "Kamakhya Shakti Peeth kis rajya mein sthit hai?",
-  options: ["A) Assam", "B) Odisha", "C) Bihar", "D) Sikkim"],
-  answer: 0
-},
-{
-  question: "Vaishno Devi Mandir kis kendra shasit pradesh mein sthit hai?",
-  options: ["A) Ladakh", "B) Jammu and Kashmir", "C) Chandigarh", "D) Delhi"],
-  answer: 1
-},
-{
-  question: "Kalidasa ki 'Meghaduta' kis prakar ka kavya hai?",
-  options: ["A) Mahakavya", "B) Doot Kavya", "C) Natak", "D) Purana"],
-  answer: 1
-},
-{
-  question: "Raghuvamsha kis kavi ki rachna hai?",
-  options: ["A) Kalidasa", "B) Magha", "C) Bharavi", "D) Banabhatta"],
-  answer: 0
-},
-{
-  question: "Kiratarjuniya ke rachayita kaun hain?",
-  options: ["A) Kalidasa", "B) Bharavi", "C) Magha", "D) Bhavabhuti"],
-  answer: 1
-},
-{
-  question: "Shishupalavadha kisne likha tha?",
-  options: ["A) Magha", "B) Kalhana", "C) Panini", "D) Dandin"],
-  answer: 0
-},
-{
-  question: "Bharata Muni kis granth ke rachayita mane jate hain?",
-  options: ["A) Natyashastra", "B) Arthashastra", "C) Yoga Sutra", "D) Ashtadhyayi"],
-  answer: 0
-},
-{
-  question: "Natyashastra ka sambandh kis se hai?",
-  options: ["A) Natya aur Nritya", "B) Ayurveda", "C) Jyotish", "D) Ganit"],
-  answer: 0
-},
-{
-  question: "Surya Siddhanta kis vishay se sambandhit granth hai?",
-  options: ["A) Khagol Vigyan", "B) Ayurveda", "C) Vyakaran", "D) Rajneeti"],
-  answer: 0
-},
-{
-  question: "Varahamihira ki prasiddh rachna kaunsi hai?",
-  options: ["A) Brihat Samhita", "B) Leelavati", "C) Nirukta", "D) Manusmriti"],
-  answer: 0
-},
-{
-  question: "Panchasiddhantika kisne likhi thi?",
-  options: ["A) Aryabhata", "B) Varahamihira", "C) Brahmagupta", "D) Bhaskaracharya"],
-  answer: 1
-},
-{
-  question: "Brahmagupta kis nagar ki vedhshala se sambandhit the?",
-  options: ["A) Ujjain", "B) Kashi", "C) Mathura", "D) Takshashila"],
-  answer: 0
-},
-{
-  question: "Nalanda Vishwavidyalaya mukhyatah kis rajya mein sthit tha?",
-  options: ["A) Uttar Pradesh", "B) Bihar", "C) Madhya Pradesh", "D) Odisha"],
-  answer: 1
-},
-{
-  question: "Takshashila prachin kaal mein kis vidya ke liye prasiddh thi?",
-  options: ["A) Keval Ayurveda", "B) Vividh Vishayon ki Uchch Shiksha", "C) Keval Jyotish", "D) Keval Darshan"],
-  answer: 1
-},
-{
-  question: "Sanskrit ko paramparagat roop se kis Devata ki bhasha bhi kaha jata hai?",
-  options: ["A) Deva Bhasha", "B) Raja Bhasha", "C) Lok Bhasha", "D) Gramya Bhasha"],
-  answer: 0
-},
-{
-  question: "Gayatri Mantra ke Rishi kaun mane jate hain?",
-  options: ["A) Vishwamitra", "B) Vashishtha", "C) Bharadwaja", "D) Atri"],
-  answer: 0
-},
-{
-  question: "Maharishi Atri ki patni ka naam kya tha?",
-  options: ["A) Arundhati", "B) Anasuya", "C) Lopamudra", "D) Gargi"],
-  answer: 1
-},
-{
-  question: "Arundhati kis Maharishi ki patni thi?",
-  options: ["A) Kashyapa", "B) Vashishtha", "C) Gautama", "D) Agastya"],
-  answer: 1
-},
-{
-  question: "Lopamudra kis Maharishi se sambandhit hain?",
-  options: ["A) Agastya", "B) Bharadwaja", "C) Kanva", "D) Jamadagni"],
-  answer: 0
-},
-{
-  question: "Rishi Dadhichi kis tyag ke liye prasiddh hain?",
-  options: ["A) Asthi Daan", "B) Rajya Tyag", "C) Tapasya", "D) Vanvas"],
-  answer: 0
-},
-{
-  question: "Indra ka Vajra kis Rishi ki asthiyon se bana tha?",
-  options: ["A) Agastya", "B) Dadhichi", "C) Kashyapa", "D) Gautama"],
-  answer: 1
-},
-{
-  question: "Saraswati ko mukhyatah kiski Devi mana jata hai?",
-  options: ["A) Dhan", "B) Vidya", "C) Shakti", "D) Krishi"],
-  answer: 1
-},
-{
-  question: "Lakshmi ji ka sambandh mukhyatah kis se hai?",
-  options: ["A) Gyaan", "B) Sampatti aur Samriddhi", "C) Yuddh", "D) Tapasya"],
-  answer: 1
-},
-{
-  question: "Maa Annapurna kis cheez ki Devi mani jati hain?",
-  options: ["A) Vidya", "B) Anna aur Poshan", "C) Shakti", "D) Sangeet"],
-  answer: 1
-},
-{
-  question: "Bhagwan Ganesha ka ek anya prasiddh naam kya hai?",
-  options: ["A) Vighnaharta", "B) Chakradhari", "C) Nilkantha", "D) Madhava"],
-  answer: 0
-},
-{
-  question: "Skanda ka anya prasiddh naam kya hai?",
-  options: ["A) Kartikeya", "B) Narayana", "C) Bhairava", "D) Rudra"],
-  answer: 0
-},
-{
-  question: "Nandi kis Bhagwan ke param bhakt mane jate hain?",
-  options: ["A) Vishnu", "B) Shiva", "C) Rama", "D) Krishna"],
-  answer: 1
-},
-{
-  question: "Garuda kis Bhagwan ke vahan hain?",
-  options: ["A) Shiva", "B) Vishnu", "C) Brahma", "D) Surya"],
-  answer: 1
-},
-{
-  question: "Uchchaihshravas ghoda kis ghatna se prakat hua tha?",
-  options: ["A) Samudra Manthan", "B) Kurukshetra Yuddh", "C) Ashwamedha", "D) Rajasuya"],
-  answer: 0
-},
-{
-  question: "Kamadhenu ka sambandh kis se hai?",
-  options: ["A) Divya Gau", "B) Divya Ashwa", "C) Divya Hathi", "D) Divya Pakshi"],
-  answer: 0
-},
-{
-  question: "Airavata kis Devata ka vahan hai?",
-  options: ["A) Agni", "B) Indra", "C) Varuna", "D) Kubera"],
-  answer: 1
-},
-{
-  question: "Kubera ko kis cheez ka Devata mana jata hai?",
-  options: ["A) Dhan", "B) Agni", "C) Jal", "D) Vayu"],
-  answer: 0
-},
-{
-  question: "Yama ko kis lok ka adhipati mana jata hai?",
-  options: ["A) Swarga", "B) Yamaloka", "C) Vaikuntha", "D) Kailasa"],
-  answer: 1
-},
-{
-  question: "Agni Dev ka mukhya sambandh kis se hai?",
-  options: ["A) Jal", "B) Agni aur Yajna", "C) Vayu", "D) Prithvi"],
-  answer: 1
-},
-{
-  question: "Varuna Dev mukhyatah kis tatva se sambandhit hain?",
-  options: ["A) Agni", "B) Jal", "C) Vayu", "D) Prithvi"],
-  answer: 1
-},
-{
-  question: "Vayu Dev kis tatva ke Devata hain?",
-  options: ["A) Jal", "B) Agni", "C) Vayu", "D) Akash"],
-  answer: 2
-},
-{
-  question: "Indra Dev ka mukhya astra kya hai?",
-  options: ["A) Trishul", "B) Vajra", "C) Chakra", "D) Dhanush"],
-  answer: 1
-},
-{
-  question: "Bhagwan Surya ke saarathi ka naam kya hai?",
-  options: ["A) Arun", "B) Garuda", "C) Nandi", "D) Matali"],
-  answer: 0
-},
-{
-  question: "Chandra Dev ka sambandh kis grah se hai?",
-  options: ["A) Moon", "B) Mars", "C) Venus", "D) Mercury"],
-  answer: 0
-},
-{
-  question: "Navagraha mein kul kitne graha mane jate hain?",
-  options: ["A) 7", "B) 8", "C) 9", "D) 10"],
-  answer: 2
-},
-{
-  question: "Rahu aur Ketu ko paramparagat roop se kya mana jata hai?",
-  options: ["A) Upagraha", "B) Chhaya Graha", "C) Nakshatra", "D) Tara"],
-  answer: 1
-  }
+{"answer":1,"en":{"q":"Who composed the Ramayana?","o":["Maharishi Vyasa","Maharishi Valmiki","Maharishi Vashishtha","Maharishi Vishwamitra"]},"hi":{"q":"रामायण के रचयिता कौन हैं?","o":["महर्षि व्यास","महर्षि वाल्मीकि","महर्षि वशिष्ठ","महर्षि विश्वामित्र"]}},
+{"answer":1,"en":{"q":"What was the name of Lord Rama's father?","o":["Janaka","Dasharatha","Dilipa","Raghu"]},"hi":{"q":"भगवान राम के पिता का नाम क्या था?","o":["जनक","दशरथ","दिलीप","रघु"]}},
+{"answer":2,"en":{"q":"What was the name of Rama's mother?","o":["Kaikeyi","Sumitra","Kaushalya","Mandavi"]},"hi":{"q":"राम की माता का नाम क्या था?","o":["कैकेयी","सुमित्रा","कौशल्या","माण्डवी"]}},
+{"answer":1,"en":{"q":"Which bow was broken to win Sita's swayamvara?","o":["Vishnu's bow","Shiva's bow","Indra's bow","Brahma's bow"]},"hi":{"q":"सीता स्वयंवर किस धनुष को तोड़कर जीता गया था?","o":["विष्णु धनुष","शिव धनुष","इन्द्र धनुष","ब्रह्म धनुष"]}},
+{"answer":1,"en":{"q":"Lakshmana is considered an incarnation of whom?","o":["Shiva","Shesha Naga","Indra","Varuna"]},"hi":{"q":"लक्ष्मण जी किसके अवतार माने जाते हैं?","o":["शिव","शेषनाग","इन्द्र","वरुण"]}},
+{"answer":1,"en":{"q":"What was the name of Ravana's sister?","o":["Tadaka","Shurpanakha","Mandodari","Kaikeyi"]},"hi":{"q":"रावण की बहन का नाम क्या था?","o":["ताड़का","शूर्पणखा","मन्दोदरी","कैकेयी"]}},
+{"answer":0,"en":{"q":"What was the name of Hanuman's mother?","o":["Anjana","Sumitra","Tara","Mandodari"]},"hi":{"q":"हनुमान जी की माता का नाम क्या था?","o":["अंजना","सुमित्रा","तारा","मन्दोदरी"]}},
+{"answer":2,"en":{"q":"Who set Lanka on fire in the Ramayana?","o":["Sugriva","Angada","Hanuman","Vibhishana"]},"hi":{"q":"रामायण में लंका दहन किसने किया था?","o":["सुग्रीव","अंगद","हनुमान","विभीषण"]}},
+{"answer":1,"en":{"q":"Which brother of Ravana joined Rama's side?","o":["Kumbhakarna","Vibhishana","Meghnada","Akampana"]},"hi":{"q":"रावण का कौन-सा भाई राम की सेना में शामिल हुआ?","o":["कुम्भकर्ण","विभीषण","मेघनाद","अकम्पन"]}},
+{"answer":1,"en":{"q":"Who composed the Mahabharata?","o":["Maharishi Valmiki","Maharishi Vyasa","Maharishi Bharadwaja","Maharishi Kanva"]},"hi":{"q":"महाभारत के रचयिता कौन हैं?","o":["महर्षि वाल्मीकि","महर्षि व्यास","महर्षि भरद्वाज","महर्षि कण्व"]}},
+{"answer":1,"en":{"q":"How many Pandavas were there in the Mahabharata?","o":["4","5","6","7"]},"hi":{"q":"महाभारत में पाण्डवों की संख्या कितनी थी?","o":["4","5","6","7"]}},
+{"answer":1,"en":{"q":"To whom did Shri Krishna teach the Bhagavad Gita?","o":["Yudhishthira","Arjuna","Bhima","Karna"]},"hi":{"q":"श्रीकृष्ण ने भगवद्गीता का उपदेश किसे दिया था?","o":["युधिष्ठिर","अर्जुन","भीम","कर्ण"]}},
+{"answer":2,"en":{"q":"For how many days did the Kurukshetra war last?","o":["15 days","16 days","18 days","20 days"]},"hi":{"q":"कुरुक्षेत्र युद्ध कितने दिनों तक चला था?","o":["15 दिन","16 दिन","18 दिन","20 दिन"]}},
+{"answer":1,"en":{"q":"What was the name of Karna's mother?","o":["Gandhari","Kunti","Madri","Draupadi"]},"hi":{"q":"कर्ण की माता का नाम क्या था?","o":["गांधारी","कुन्ती","माद्री","द्रौपदी"]}},
+{"answer":0,"en":{"q":"Draupadi's swayamvara was held as the daughter of which king?","o":["Drupada","Drona","Shalya","Virata"]},"hi":{"q":"द्रौपदी का स्वयंवर किस राजा की पुत्री के रूप में हुआ था?","o":["द्रुपद","द्रोण","शल्य","विराट"]}},
+{"answer":1,"en":{"q":"Which name did Bhishma earn because of his vow?","o":["Devavrata","Bhishma","Shantanu","Gangaputra"]},"hi":{"q":"प्रतिज्ञा के कारण भीष्म पितामह का क्या नाम पड़ा?","o":["देवव्रत","भीष्म","शान्तनु","गंगापुत्र"]}},
+{"answer":1,"en":{"q":"Which formation did Abhimanyu know how to break into but not out of?","o":["Garuda Vyuha","Chakravyuha","Padma Vyuha","Sagara Vyuha"]},"hi":{"q":"अभिमन्यु किस व्यूह को भेदना जानते थे, पर निकलना नहीं?","o":["गरुड़ व्यूह","चक्रव्यूह","पद्म व्यूह","सागर व्यूह"]}},
+{"answer":2,"en":{"q":"How many chapters does the Bhagavad Gita have?","o":["16","17","18","19"]},"hi":{"q":"भगवद्गीता में कुल कितने अध्याय हैं?","o":["16","17","18","19"]}},
+{"answer":1,"en":{"q":"Where was the Bhagavad Gita taught?","o":["Hastinapura","Kurukshetra","Indraprastha","Dwarka"]},"hi":{"q":"भगवद्गीता का उपदेश कहाँ दिया गया था?","o":["हस्तिनापुर","कुरुक्षेत्र","इन्द्रप्रस्थ","द्वारका"]}},
+{"answer":2,"en":{"q":"How many Upanishads are traditionally counted?","o":["51","101","108","121"]},"hi":{"q":"परम्परा के अनुसार उपनिषदों की संख्या कितनी मानी जाती है?","o":["51","101","108","121"]}},
+{"answer":1,"en":{"q":"The great saying 'Tat Tvam Asi' comes from which Upanishad?","o":["Katha Upanishad","Chandogya Upanishad","Mundaka Upanishad","Isha Upanishad"]},"hi":{"q":"'तत् त्वम् असि' महावाक्य किस उपनिषद से लिया गया है?","o":["कठ उपनिषद","छान्दोग्य उपनिषद","मुण्डक उपनिषद","ईश उपनिषद"]}},
+{"answer":1,"en":{"q":"How many Maha Puranas are traditionally counted?","o":["16","18","20","24"]},"hi":{"q":"महापुराणों की कुल संख्या कितनी मानी जाती है?","o":["16","18","20","24"]}},
+{"answer":2,"en":{"q":"How many principal avatars of Vishnu make up the Dashavatara?","o":["8","9","10","12"]},"hi":{"q":"भगवान विष्णु के मुख्य अवतार (दशावतार) कितने माने जाते हैं?","o":["8","9","10","12"]}},
+{"answer":1,"en":{"q":"Which is the first avatar in the Dashavatara?","o":["Varaha","Matsya","Kurma","Narasimha"]},"hi":{"q":"दशावतार में विष्णु का पहला अवतार कौन-सा था?","o":["वराह","मत्स्य","कूर्म","नरसिंह"]}},
+{"answer":1,"en":{"q":"Which avatar of Vishnu slew Hiranyakashipu?","o":["Vamana","Narasimha","Parashurama","Kalki"]},"hi":{"q":"विष्णु के किस अवतार ने हिरण्यकशिपु का वध किया था?","o":["वामन","नरसिंह","परशुराम","कल्कि"]}},
+{"answer":2,"en":{"q":"Which avatar of Vishnu was half lion and half man?","o":["Varaha","Kurma","Narasimha","Matsya"]},"hi":{"q":"विष्णु का कौन-सा अवतार आधा सिंह और आधा मनुष्य था?","o":["वराह","कूर्म","नरसिंह","मत्स्य"]}},
+{"answer":1,"en":{"q":"As Vamana, Vishnu asked which king for three paces of land?","o":["Hiranyakashipu","Bali","Ravana","Mahishasura"]},"hi":{"q":"वामन अवतार में विष्णु ने किस राजा से तीन पग भूमि माँगी थी?","o":["हिरण्यकशिपु","बलि","रावण","महिषासुर"]}},
+{"answer":1,"en":{"q":"Which is the seventh avatar in the Dashavatara?","o":["Krishna","Rama","Parashurama","Buddha"]},"hi":{"q":"दशावतार में सातवाँ अवतार कौन-सा है?","o":["कृष्ण","राम","परशुराम","बुद्ध"]}},
+{"answer":1,"en":{"q":"Which tenth avatar of Vishnu is yet to appear?","o":["Buddha","Kalki","Narasimha","Matsya"]},"hi":{"q":"विष्णु का कौन-सा दसवाँ अवतार अभी प्रकट होना बाकी है?","o":["बुद्ध","कल्कि","नरसिंह","मत्स्य"]}},
+{"answer":1,"en":{"q":"Which form did Vishnu take during the churning of the ocean?","o":["Matsya","Kurma","Varaha","Vamana"]},"hi":{"q":"समुद्र मंथन में विष्णु ने कौन-सा अवतार धारण किया था?","o":["मत्स्य","कूर्म","वराह","वामन"]}},
+{"answer":2,"en":{"q":"Who emerged from the ocean carrying the pot of amrita?","o":["Brahma","Shiva","Dhanvantari","Indra"]},"hi":{"q":"समुद्र मंथन से अमृत कलश लेकर कौन प्रकट हुए थे?","o":["ब्रह्मा","शिव","धन्वन्तरि","इन्द्र"]}},
+{"answer":1,"en":{"q":"Where is the wedding of Shiva and Parvati traditionally said to have taken place?","o":["Kedarnath","Triyuginarayan","Amarnath","Pashupatinath"]},"hi":{"q":"शिव-पार्वती का विवाह स्थल कहाँ माना जाता है?","o":["केदारनाथ","त्रियुगीनारायण","अमरनाथ","पशुपतिनाथ"]}},
+{"answer":1,"en":{"q":"What is Ganesha's mount?","o":["Lion","Mouse","Peacock","Swan"]},"hi":{"q":"गणेश जी का वाहन क्या है?","o":["सिंह","मूषक","मोर","हंस"]}},
+{"answer":1,"en":{"q":"Which bird is Kartikeya's mount?","o":["Swan","Peacock","Garuda","Owl"]},"hi":{"q":"कार्तिकेय का वाहन कौन-सा पक्षी है?","o":["हंस","मोर","गरुड़","उलूक"]}},
+{"answer":1,"en":{"q":"What is Goddess Durga's mount?","o":["Elephant","Lion","Bull","Swan"]},"hi":{"q":"देवी दुर्गा का वाहन क्या है?","o":["हाथी","सिंह","बैल","हंस"]}},
+{"answer":1,"en":{"q":"What is Lord Vishnu's mount?","o":["Nandi","Garuda","Mouse","Lion"]},"hi":{"q":"भगवान विष्णु का वाहन कौन-सा है?","o":["नन्दी","गरुड़","मूषक","सिंह"]}},
+{"answer":1,"en":{"q":"What is Lord Shiva's mount?","o":["Garuda","Nandi the bull","Swan","Peacock"]},"hi":{"q":"भगवान शिव का वाहन क्या है?","o":["गरुड़","नन्दी (बैल)","हंस","मोर"]}},
+{"answer":0,"en":{"q":"What is Lord Brahma's mount?","o":["Swan","Peacock","Garuda","Lion"]},"hi":{"q":"ब्रह्मा जी का वाहन कौन-सा है?","o":["हंस","मोर","गरुड़","सिंह"]}},
+{"answer":0,"en":{"q":"What is Goddess Saraswati's mount?","o":["Swan","Owl","Peacock","Mouse"]},"hi":{"q":"सरस्वती देवी का वाहन क्या है?","o":["हंस","उलूक","मोर","मूषक"]}},
+{"answer":1,"en":{"q":"What is Goddess Lakshmi's mount?","o":["Swan","Owl","Garuda","Lion"]},"hi":{"q":"लक्ष्मी देवी का वाहन कौन-सा है?","o":["हंस","उलूक","गरुड़","सिंह"]}},
+{"answer":0,"en":{"q":"What is the main teaching of 'Karma Yoga' in the Bhagavad Gita?","o":["Act without attachment to results","Only meditate","Renounce the world","Do not fight"]},"hi":{"q":"भगवद्गीता में 'कर्म योग' का मुख्य उपदेश क्या है?","o":["फल की चिन्ता किए बिना कर्म करना","केवल ध्यान करना","संसार त्यागना","युद्ध न करना"]}},
+{"answer":1,"en":{"q":"Whom did Eklavya accept as his guru?","o":["Dronacharya in person","A clay image of Dronacharya","Kripacharya","Bhishma"]},"hi":{"q":"एकलव्य ने किसे अपना गुरु माना था?","o":["साक्षात् द्रोणाचार्य","द्रोणाचार्य की मूर्ति","कृपाचार्य","भीष्म"]}},
+{"answer":1,"en":{"q":"Who abducted Sita in the Ramayana?","o":["Kumbhakarna","Ravana","Meghnada","Maricha"]},"hi":{"q":"रामायण में सीता जी का हरण किसने किया था?","o":["कुम्भकर्ण","रावण","मेघनाद","मारीच"]}},
+{"answer":0,"en":{"q":"Who became the golden deer to help abduct Sita?","o":["Maricha","Subahu","Khara","Dushana"]},"hi":{"q":"स्वर्ण मृग बनकर सीता हरण में किसने सहायता की थी?","o":["मारीच","सुबाहु","खर","दूषण"]}},
+{"answer":1,"en":{"q":"Sugriva was king of which vanara kingdom?","o":["Lanka","Kishkindha","Ayodhya","Mithila"]},"hi":{"q":"सुग्रीव किस वानर राज्य के राजा थे?","o":["लंका","किष्किन्धा","अयोध्या","मिथिला"]}},
+{"answer":1,"en":{"q":"How did Rama slay Vali?","o":["In a face-to-face duel","With an arrow from concealment","With a mace","With a sword"]},"hi":{"q":"राम ने बालि का वध किस प्रकार किया था?","o":["आमने-सामने युद्ध में","छिपकर बाण मारकर","गदा से","तलवार से"]}},
+{"answer":2,"en":{"q":"When did Krishna reveal his Vishwarupa to Arjuna in the Gita?","o":["During the forest exile","After the war","At the time of Arjuna's crisis of despair","At the Rajasuya"]},"hi":{"q":"गीता में कृष्ण ने अर्जुन को विश्वरूप कब दिखाया था?","o":["वनवास के समय","युद्ध के बाद","अर्जुन के विषाद के समय","राजसूय यज्ञ में"]}},
+{"answer":1,"en":{"q":"Which deity helped Veda Vyasa by writing down the Mahabharata?","o":["Brahma","Ganesha","Indra","Saraswati"]},"hi":{"q":"वेदव्यास ने महाभारत लिखने में किस देवता की सहायता ली थी?","o":["ब्रह्मा","गणेश","इन्द्र","सरस्वती"]}},
+{"answer":1,"en":{"q":"Krishna Janmashtami celebrates the birth of which avatar?","o":["Vamana","Krishna","Rama","Narasimha"]},"hi":{"q":"कृष्ण जन्माष्टमी किस अवतार के जन्म का उत्सव है?","o":["वामन","कृष्ण","राम","नरसिंह"]}},
+{"answer":0,"en":{"q":"Where was Lord Krishna born?","o":["Mathura","Dwarka","Vrindavan","Gokul"]},"hi":{"q":"भगवान कृष्ण का जन्म स्थान कौन-सा है?","o":["मथुरा","द्वारका","वृन्दावन","गोकुल"]}},
+{"answer":1,"en":{"q":"Karna was famous for giving away what?","o":["Food","His armour and earrings","Knowledge","Cows"]},"hi":{"q":"कर्ण किस दान के लिए प्रसिद्ध थे?","o":["अन्न दान","कवच-कुण्डल दान","विद्या दान","गौ दान"]}},
+{"answer":1,"en":{"q":"Who freed Ahalya from her curse in the Ramayana?","o":["Lakshmana","Rama","Bharata","Vishwamitra"]},"hi":{"q":"रामायण में अहिल्या को शाप से मुक्ति किसने दी थी?","o":["लक्ष्मण","राम","भरत","विश्वामित्र"]}},
+{"answer":1,"en":{"q":"What is the name of the first chapter of the Bhagavad Gita?","o":["Sankhya Yoga","Arjuna Vishada Yoga","Karma Yoga","Bhakti Yoga"]},"hi":{"q":"भगवद्गीता के पहले अध्याय का नाम क्या है?","o":["सांख्य योग","अर्जुन विषाद योग","कर्म योग","भक्ति योग"]}},
+{"answer":0,"en":{"q":"Shakuni was the maternal uncle of the princes of which kingdom?","o":["Hastinapura","Gandhara","Panchala","Matsya"]},"hi":{"q":"शकुनि किस राज्य के राजकुमारों के मामा थे?","o":["हस्तिनापुर","गांधार","पांचाल","मत्स्य"]}},
+{"answer":1,"en":{"q":"Dronacharya was a teacher of which discipline?","o":["Music","Archery and weaponry","Grammar","Mathematics"]},"hi":{"q":"द्रोणाचार्य किस विद्या के गुरु थे?","o":["संगीत","धनुर्विद्या (अस्त्र-शस्त्र)","व्याकरण","गणित"]}},
+{"answer":1,"en":{"q":"How many boons did Kaikeyi ask of Dasharatha?","o":["One","Two","Three","Four"]},"hi":{"q":"कैकेयी ने दशरथ से कितने वरदान माँगे थे?","o":["एक","दो","तीन","चार"]}},
+{"answer":1,"en":{"q":"What is the central subject of the Vishnu Purana?","o":["The glory of Shiva","The glory and avatars of Vishnu","The glory of Surya","The glory of Brahma"]},"hi":{"q":"विष्णु पुराण मुख्यतः किस विषय पर केन्द्रित है?","o":["शिव महिमा","विष्णु महिमा और उनके अवतार","सूर्य महिमा","ब्रह्मा महिमा"]}},
+{"answer":1,"en":{"q":"The Bhagavata Purana mainly tells the story of which avatar?","o":["Rama","Krishna","Parashurama","Vamana"]},"hi":{"q":"भागवत पुराण में मुख्य रूप से किस अवतार की कथा है?","o":["राम","कृष्ण","परशुराम","वामन"]}},
+{"answer":1,"en":{"q":"What does the Garuda Purana mainly describe?","o":["The art of war","The afterlife and the fruits of karma","The art of music","Statecraft"]},"hi":{"q":"गरुड़ पुराण में मुख्यतः किस विषय का वर्णन है?","o":["युद्ध कला","मृत्यु के बाद की गति और कर्म फल","संगीत कला","राजनीति"]}},
+{"answer":1,"en":{"q":"When did Bhishma give up his life?","o":["As the war began","When the sun turned north (Uttarayana)","After Karna's death","On the first day of the war"]},"hi":{"q":"भीष्म ने अपने प्राण कब त्यागे थे?","o":["युद्ध शुरू होते ही","उत्तरायण आने पर","कर्ण की मृत्यु के बाद","युद्ध के पहले दिन"]}},
+{"answer":1,"en":{"q":"Maharishi Kanada is known as the originator of which theory?","o":["Theory of gravitation","Atomic theory","Theory of relativity","Biology"]},"hi":{"q":"महर्षि कणाद किस सिद्धान्त के जनक माने जाते हैं?","o":["गुरुत्वाकर्षण सिद्धान्त","परमाणु सिद्धान्त","सापेक्षता सिद्धान्त","जीव विज्ञान"]}},
+{"answer":1,"en":{"q":"Which term did Kanada's school use for the smallest indivisible particle?","o":["Bindu","Paramanu","Kana","Tattva"]},"hi":{"q":"कणाद के दर्शन में सबसे सूक्ष्म अविभाज्य कण को क्या कहा गया?","o":["बिन्दु","परमाणु","कण","तत्व"]}},
+{"answer":1,"en":{"q":"Acharya Sushruta is regarded as the father of which field?","o":["Ayurveda","Surgery, including plastic surgery","Homeopathy","Yoga therapy"]},"hi":{"q":"आचार्य सुश्रुत किस चिकित्सा शाखा के जनक माने जाते हैं?","o":["आयुर्वेद","शल्य चिकित्सा (प्लास्टिक सर्जरी सहित)","होम्योपैथी","योग चिकित्सा"]}},
+{"answer":2,"en":{"q":"About how many surgical procedures does the Sushruta Samhita describe?","o":["About 50","About 100","About 300","About 1000"]},"hi":{"q":"सुश्रुत संहिता में लगभग कितनी शल्य क्रियाओं का वर्णन है?","o":["लगभग 50","लगभग 100","लगभग 300","लगभग 1000"]}},
+{"answer":1,"en":{"q":"How did Aryabhata explain day and night?","o":["The Sun circles the Earth","The Earth rotates on its axis","The Moon's motion","Rahu and Ketu"]},"hi":{"q":"आर्यभट ने दिन और रात का क्या कारण बताया था?","o":["सूर्य का पृथ्वी के चारों ओर घूमना","पृथ्वी का अपनी धुरी पर घूमना","चन्द्रमा की गति","राहु-केतु"]}},
+{"answer":1,"en":{"q":"Which value of pi (π) did Aryabhata give, approximately?","o":["3.41","3.1416","3.00","3.25"]},"hi":{"q":"आर्यभट ने पाई (π) का मान लगभग कितना बताया था?","o":["3.41","3.1416","3.00","3.25"]}},
+{"answer":1,"en":{"q":"What is the name of Aryabhata's famous work?","o":["Surya Siddhanta","Aryabhatiya","Brahmasphutasiddhanta","Panchasiddhantika"]},"hi":{"q":"आर्यभट की प्रसिद्ध रचना का नाम क्या है?","o":["सूर्य सिद्धान्त","आर्यभटीय","ब्रह्मस्फुटसिद्धान्त","पंचसिद्धान्तिका"]}},
+{"answer":1,"en":{"q":"Which idea of Bhaskaracharya foreshadowed calculus?","o":["Algebra","Instantaneous motion, akin to differentials","Geometry","Number theory"]},"hi":{"q":"भास्कराचार्य की किस अवधारणा को कलन (Calculus) का पूर्वरूप माना जाता है?","o":["बीजगणित","तात्कालिक गति (अवकलन जैसी अवधारणा)","रेखागणित","संख्या सिद्धान्त"]}},
+{"answer":0,"en":{"q":"What is Bhaskaracharya's famous mathematics text?","o":["Lilavati","Charaka Samhita","Sushruta Samhita","Arthashastra"]},"hi":{"q":"भास्कराचार्य का प्रसिद्ध गणित ग्रंथ कौन-सा है?","o":["लीलावती","चरक संहिता","सुश्रुत संहिता","अर्थशास्त्र"]}},
+{"answer":1,"en":{"q":"Who is linked with the first formal rules for zero in ancient India?","o":["Aryabhata","Brahmagupta","Charaka","Patanjali"]},"hi":{"q":"प्राचीन भारत में शून्य के पहले औपचारिक नियम किससे जोड़े जाते हैं?","o":["आर्यभट","ब्रह्मगुप्त","चरक","पतंजलि"]}},
+{"answer":1,"en":{"q":"Who is credited with the modern revival of 'Vedic Mathematics'?","o":["Bhaskaracharya","Bharati Krishna Tirtha","Aryabhata","Varahamihira"]},"hi":{"q":"'वैदिक गणित' के आधुनिक पुनर्जीवन का श्रेय किसे दिया जाता है?","o":["भास्कराचार्य","भारती कृष्ण तीर्थ","आर्यभट","वराहमिहिर"]}},
+{"answer":1,"en":{"q":"Charaka is regarded as the father of which branch?","o":["Surgery","Ayurvedic medicine","Astrology","Astronomy"]},"hi":{"q":"चरक किस शाखा के जनक माने जाते हैं?","o":["शल्य चिकित्सा","आयुर्वेद (औषधि चिकित्सा)","ज्योतिष","खगोल विद्या"]}},
+{"answer":1,"en":{"q":"What is the Charaka Samhita mainly about?","o":["Surgery","Diseases and their treatment (internal medicine)","Astronomy","Mathematics"]},"hi":{"q":"चरक संहिता मुख्यतः किस विषय पर आधारित है?","o":["शल्य चिकित्सा","रोग और उनका उपचार (काय चिकित्सा)","खगोल शास्त्र","गणित"]}},
+{"answer":3,"en":{"q":"Sage Patanjali is traditionally credited with works on what?","o":["Ayurveda","The Yoga Sutras only","Grammar only","Both yoga and grammar"]},"hi":{"q":"पतंजलि को परम्परा से किस विषय के ग्रंथों का श्रेय दिया जाता है?","o":["आयुर्वेद","केवल योग सूत्र","केवल व्याकरण","योग और व्याकरण दोनों"]}},
+{"answer":0,"en":{"q":"Varahamihira was a renowned scholar of what?","o":["Astronomy and astrology","Surgery","Music","Yoga"]},"hi":{"q":"वराहमिहिर किस विषय के प्रख्यात विद्वान थे?","o":["खगोल शास्त्र और ज्योतिष","शल्य चिकित्सा","संगीत","योग"]}},
+{"answer":1,"en":{"q":"What did the Vedic 'Shulba Sutras' deal with?","o":["Astronomy","Geometry and altar construction","Ayurveda","Music"]},"hi":{"q":"वैदिक काल के 'शुल्ब सूत्र' किस विषय से सम्बन्धित थे?","o":["खगोल विद्या","रेखागणित और यज्ञ वेदी निर्माण","आयुर्वेद","संगीत"]}},
+{"answer":1,"en":{"q":"Nagarjuna is celebrated as a great scholar of which science?","o":["Astronomy","Chemistry (Rasashastra)","Mathematics","Geography"]},"hi":{"q":"नागार्जुन को किस विद्या का महान विद्वान माना जाता है?","o":["खगोल विद्या","रसायन शास्त्र","गणित","भूगोल"]}},
+{"answer":1,"en":{"q":"According to Aryabhata, what causes solar and lunar eclipses?","o":["Rahu and Ketu","The shadows of the Earth and Moon","The anger of the gods","The speed of the Sun"]},"hi":{"q":"आर्यभट के अनुसार सूर्य ग्रहण और चन्द्र ग्रहण कैसे होते हैं?","o":["राहु-केतु के द्वारा","पृथ्वी और चन्द्रमा की छाया के कारण","देवताओं के प्रकोप से","सूर्य की गति से"]}},
+{"answer":1,"en":{"q":"Brahmagupta's 'Brahmasphutasiddhanta' is about what?","o":["Music","Mathematics and astronomy","Yoga","Ayurveda"]},"hi":{"q":"ब्रह्मगुप्त का 'ब्रह्मस्फुटसिद्धान्त' किस विषय पर है?","o":["संगीत","गणित और खगोल शास्त्र","योग","आयुर्वेद"]}},
+{"answer":1,"en":{"q":"Sage Kanada founded which school of philosophy?","o":["Sankhya","Vaisheshika","Nyaya","Mimamsa"]},"hi":{"q":"कणाद ऋषि किस दर्शन के प्रवर्तक थे?","o":["सांख्य दर्शन","वैशेषिक दर्शन","न्याय दर्शन","मीमांसा दर्शन"]}},
+{"answer":1,"en":{"q":"Sushruta is known for an early description of plastic surgery on which part?","o":["Ear","Nose","Eye","Hand"]},"hi":{"q":"सुश्रुत को किस अंग की प्लास्टिक सर्जरी का आरम्भिक वर्णन करने वाला माना जाता है?","o":["कान","नाक","आँख","हाथ"]}},
+{"answer":1,"en":{"q":"How many surgical instruments does Sushruta describe?","o":["Fewer than 50","More than 120","200","300"]},"hi":{"q":"सुश्रुत के अनुसार शल्य चिकित्सा के उपकरणों की संख्या कितनी बताई गई है?","o":["50 से कम","120 से अधिक","200","300"]}},
+{"answer":1,"en":{"q":"Aryabhata is associated with which place?","o":["Ujjain","Pataliputra (Kusumapura)","Kashi","Prayagraj"]},"hi":{"q":"आर्यभट का सम्बन्ध किस स्थान से माना जाता है?","o":["उज्जैन","पाटलिपुत्र (कुसुमपुर)","काशी","प्रयागराज"]}},
+{"answer":1,"en":{"q":"How is the Rigveda known among the four Vedas?","o":["The newest Veda","The oldest Veda","Only a ritual Veda","The Veda of medicine"]},"hi":{"q":"चारों वेदों में ऋग्वेद किस रूप में जाना जाता है?","o":["सबसे नया वेद","सबसे प्राचीन वेद","केवल यज्ञ का वेद","आयुर्वेद का वेद"]}},
+{"answer":1,"en":{"q":"What does the Rigveda mainly contain?","o":["Devotional songs","Hymns in praise of the deities","Politics","Drama"]},"hi":{"q":"ऋग्वेद में मुख्यतः क्या संकलित है?","o":["भक्ति गीत","देवताओं की स्तुति के सूक्त","राजनीति","नाटक"]}},
+{"answer":0,"en":{"q":"The Yajurveda is mainly concerned with what?","o":["Ritual procedure","Ayurveda","Music","Astrology"]},"hi":{"q":"यजुर्वेद का मुख्य सम्बन्ध किससे है?","o":["यज्ञ विधि","आयुर्वेद","संगीत","ज्योतिष"]}},
+{"answer":1,"en":{"q":"The Samaveda is considered the root of which art?","o":["Dance","Music","Painting","Theatre"]},"hi":{"q":"सामवेद को किस कला का मूल माना जाता है?","o":["नृत्य","संगीत","चित्रकला","नाट्य"]}},
+{"answer":1,"en":{"q":"What kind of knowledge is found mainly in the Atharvaveda?","o":["Politics","Daily life, healing and mantras","Only philosophy","Grammar"]},"hi":{"q":"अथर्ववेद में मुख्यतः किस प्रकार का ज्ञान मिलता है?","o":["राजनीति","जीवन, चिकित्सा और मंत्र","केवल दर्शन","व्याकरण"]}},
+{"answer":0,"en":{"q":"The Vedas are also known by which name?","o":["Shruti","Smriti","Purana","Itihasa"]},"hi":{"q":"वेदों को और किस नाम से जाना जाता है?","o":["श्रुति","स्मृति","पुराण","इतिहास"]}},
+{"answer":1,"en":{"q":"In which category are the Ramayana and Mahabharata placed?","o":["Shruti","Itihasa","Vedanga","Agama"]},"hi":{"q":"रामायण और महाभारत किस श्रेणी में रखे जाते हैं?","o":["श्रुति","इतिहास","वेदांग","आगम"]}},
+{"answer":1,"en":{"q":"To which class of texts does the Manusmriti belong?","o":["Shruti","Smriti","Veda","Upanishad"]},"hi":{"q":"मनुस्मृति किस वर्ग का ग्रंथ है?","o":["श्रुति","स्मृति","वेद","उपनिषद"]}},
+{"answer":2,"en":{"q":"How many Vedangas are there traditionally?","o":["4","5","6","8"]},"hi":{"q":"परम्परा के अनुसार वेदांगों की संख्या कितनी है?","o":["4","5","6","8"]}},
+{"answer":0,"en":{"q":"The Shiksha Vedanga relates to what?","o":["Pronunciation","Mathematics","Medicine","Politics"]},"hi":{"q":"शिक्षा वेदांग का सम्बन्ध किससे है?","o":["उच्चारण","गणित","चिकित्सा","राजनीति"]}},
+{"answer":1,"en":{"q":"What is the purpose of the Vyakarana Vedanga?","o":["Physical education","Rules of the Sanskrit language","The art of war","Music"]},"hi":{"q":"व्याकरण वेदांग का उद्देश्य क्या है?","o":["शारीरिक शिक्षा","संस्कृत भाषा के नियम","युद्ध कला","संगीत"]}},
+{"answer":0,"en":{"q":"The Nirukta Vedanga deals with what?","o":["Meanings of words","Planetary motion","Ayurveda","Temple building"]},"hi":{"q":"निरुक्त वेदांग किस विषय से सम्बन्धित है?","o":["शब्दों के अर्थ","ग्रहों की गति","आयुर्वेद","मन्दिर निर्माण"]}},
+{"answer":0,"en":{"q":"The Kalpa Vedanga mainly relates to what?","o":["Rules for rituals and rites of passage","Dance","Music","Chemistry"]},"hi":{"q":"कल्प वेदांग मुख्यतः किससे सम्बन्धित है?","o":["यज्ञ और संस्कार विधि","नृत्य","संगीत","रसायन"]}},
+{"answer":0,"en":{"q":"What was the main purpose of the Jyotisha Vedanga?","o":["Fixing the right time for rituals","Running a kingdom","Ayurveda","Education"]},"hi":{"q":"ज्योतिष वेदांग का मुख्य प्रयोजन क्या था?","o":["यज्ञ का उचित समय निर्धारित करना","राज्य चलाना","आयुर्वेद","शिक्षा"]}},
+{"answer":0,"en":{"q":"Vedanta is also known by which name?","o":["Uttara Mimamsa","Purva Mimamsa","Nyaya","Yoga"]},"hi":{"q":"वेदान्त को और किस नाम से जाना जाता है?","o":["उत्तर मीमांसा","पूर्व मीमांसा","न्याय","योग"]}},
+{"answer":0,"en":{"q":"Who is considered the founder of Sankhya philosophy?","o":["Sage Kapila","Patanjali","Gautama","Kanada"]},"hi":{"q":"सांख्य दर्शन के प्रवर्तक कौन माने जाते हैं?","o":["कपिल मुनि","पतंजलि","गौतम","कणाद"]}},
+{"answer":0,"en":{"q":"Who is considered the founder of Yoga philosophy?","o":["Patanjali","Kapila","Jaimini","Badarayana"]},"hi":{"q":"योग दर्शन के प्रवर्तक कौन माने जाते हैं?","o":["पतंजलि","कपिल","जैमिनि","बादरायण"]}},
+{"answer":0,"en":{"q":"Who is considered the founder of Nyaya philosophy?","o":["Gautama","Kanada","Vyasa","Valmiki"]},"hi":{"q":"न्याय दर्शन के प्रवर्तक कौन माने जाते हैं?","o":["गौतम","कणाद","व्यास","वाल्मीकि"]}},
+{"answer":0,"en":{"q":"Who is considered the founder of Purva Mimamsa?","o":["Jaimini","Patanjali","Kapila","Charaka"]},"hi":{"q":"पूर्व मीमांसा दर्शन के प्रवर्तक कौन माने जाते हैं?","o":["जैमिनि","पतंजलि","कपिल","चरक"]}},
+{"answer":0,"en":{"q":"Who is considered the author of the Brahma Sutras?","o":["Badarayana Veda Vyasa","Valmiki","Patanjali","Panini"]},"hi":{"q":"ब्रह्मसूत्र के रचयिता कौन माने जाते हैं?","o":["बादरायण वेदव्यास","वाल्मीकि","पतंजलि","पाणिनि"]}},
+{"answer":0,"en":{"q":"Adi Shankaracharya was the great teacher of which philosophy?","o":["Advaita Vedanta","Dvaita","Vishishtadvaita","Sankhya"]},"hi":{"q":"आदि शंकराचार्य किस दर्शन के महान आचार्य थे?","o":["अद्वैत वेदान्त","द्वैत","विशिष्टाद्वैत","सांख्य"]}},
+{"answer":1,"en":{"q":"Ramanujacharya is famous for which doctrine?","o":["Advaita","Vishishtadvaita","Dvaita","Charvaka"]},"hi":{"q":"रामानुजाचार्य किस सिद्धान्त के लिए प्रसिद्ध हैं?","o":["अद्वैत","विशिष्टाद्वैत","द्वैत","चार्वाक"]}},
+{"answer":2,"en":{"q":"Which philosophy did Madhvacharya teach?","o":["Advaita","Vishishtadvaita","Dvaita","Sankhya"]},"hi":{"q":"मध्वाचार्य ने किस दर्शन का प्रचार किया?","o":["अद्वैत","विशिष्टाद्वैत","द्वैत","सांख्य"]}},
+{"answer":1,"en":{"q":"According to the Bhagavad Gita, what is the highest goal of human life?","o":["Wealth alone","Liberation and attaining God","A kingdom","Fame"]},"hi":{"q":"भगवद्गीता के अनुसार मनुष्य का परम लक्ष्य क्या माना गया है?","o":["केवल धन","मोक्ष और ईश्वर प्राप्ति","राज्य","यश"]}},
+{"answer":0,"en":{"q":"What are the four Purusharthas of Sanatan Dharma?","o":["Dharma, Artha, Kama, Moksha","Dharma, Bhakti, Yoga, Daana","Karma, Jnana, Bhakti, Dhyana","Satya, Ahimsa, Daya, Tapa"]},"hi":{"q":"सनातन धर्म के चार पुरुषार्थ कौन-से हैं?","o":["धर्म, अर्थ, काम, मोक्ष","धर्म, भक्ति, योग, दान","कर्म, ज्ञान, भक्ति, ध्यान","सत्य, अहिंसा, दया, तप"]}},
+{"answer":1,"en":{"q":"Who founded Buddhism?","o":["Mahavira","Gautama Buddha","Adi Shankaracharya","Ashoka"]},"hi":{"q":"बौद्ध धर्म के संस्थापक कौन थे?","o":["महावीर","गौतम बुद्ध","आदि शंकराचार्य","अशोक"]}},
+{"answer":2,"en":{"q":"Who was the 24th Tirthankara of Jainism?","o":["Rishabhadeva","Parshvanatha","Mahavira","Neminatha"]},"hi":{"q":"जैन धर्म के 24वें तीर्थंकर कौन थे?","o":["ऋषभदेव","पार्श्वनाथ","महावीर","नेमिनाथ"]}},
+{"answer":1,"en":{"q":"In Buddhism, the 'Tripitaka' is a collection of what?","o":["Vedas","Buddhist scriptures","Puranas","Upanishads"]},"hi":{"q":"बौद्ध धर्म में 'त्रिपिटक' किसका संग्रह है?","o":["वेद","बौद्ध ग्रंथ","पुराण","उपनिषद"]}},
+{"answer":1,"en":{"q":"Who is considered the first Tirthankara of Jainism?","o":["Mahavira","Rishabhadeva","Parshvanatha","Bahubali"]},"hi":{"q":"जैन धर्म के प्रथम तीर्थंकर कौन माने जाते हैं?","o":["महावीर","ऋषभदेव","पार्श्वनाथ","बाहुबली"]}},
+{"answer":2,"en":{"q":"How many principal mathas did Adi Shankaracharya establish?","o":["2","3","4","5"]},"hi":{"q":"आदि शंकराचार्य ने कितने मुख्य मठ स्थापित किए?","o":["2","3","4","5"]}},
+{"answer":1,"en":{"q":"In which direction of India is the Sringeri Matha?","o":["North","South","East","West"]},"hi":{"q":"शृंगेरी मठ भारत की किस दिशा में स्थित है?","o":["उत्तर","दक्षिण","पूर्व","पश्चिम"]}},
+{"answer":0,"en":{"q":"In which state is the Jyotir Matha?","o":["Uttarakhand","Gujarat","Odisha","Karnataka"]},"hi":{"q":"ज्योतिर्मठ किस राज्य में स्थित है?","o":["उत्तराखण्ड","गुजरात","ओडिशा","कर्नाटक"]}},
+{"answer":1,"en":{"q":"In which city is the Govardhan Matha?","o":["Kashi","Puri","Dwarka","Ujjain"]},"hi":{"q":"गोवर्धन मठ किस नगर में स्थित है?","o":["काशी","पुरी","द्वारका","उज्जैन"]}},
+{"answer":0,"en":{"q":"In which city is the Sharada Matha?","o":["Dwarka","Prayagraj","Ayodhya","Nashik"]},"hi":{"q":"शारदा मठ किस नगर में स्थित है?","o":["द्वारका","प्रयागराज","अयोध्या","नासिक"]}},
+{"answer":2,"en":{"q":"How many ashramas (stages of life) are there in Sanatan Dharma?","o":["2","3","4","5"]},"hi":{"q":"सनातन धर्म के अनुसार जीवन के कितने आश्रम होते हैं?","o":["2","3","4","5"]}},
+{"answer":2,"en":{"q":"Which ashrama follows Brahmacharya?","o":["Vanaprastha","Sannyasa","Grihastha","Tapasya"]},"hi":{"q":"ब्रह्मचर्य आश्रम के बाद कौन-सा आश्रम आता है?","o":["वानप्रस्थ","संन्यास","गृहस्थ","तपस्या"]}},
+{"answer":1,"en":{"q":"Which ashrama follows Vanaprastha?","o":["Grihastha","Sannyasa","Brahmacharya","Yoga"]},"hi":{"q":"वानप्रस्थ के बाद कौन-सा आश्रम माना गया है?","o":["गृहस्थ","संन्यास","ब्रह्मचर्य","योग"]}},
+{"answer":2,"en":{"q":"How many Purusharthas are described in the Sanatan tradition?","o":["2","3","4","5"]},"hi":{"q":"सनातन परम्परा में कुल कितने पुरुषार्थ बताए गए हैं?","o":["2","3","4","5"]}},
+{"answer":1,"en":{"q":"What does Moksha mean?","o":["Gaining a kingdom","Freedom from the cycle of birth and death","Attaining heaven","Gaining wealth"]},"hi":{"q":"मोक्ष का अर्थ क्या है?","o":["राज्य प्राप्ति","जन्म-मृत्यु के चक्र से मुक्ति","स्वर्ग प्राप्ति","धन प्राप्ति"]}},
+{"answer":1,"en":{"q":"According to the doctrine of karma, what does a person receive?","o":["Only fate","The fruits of their own actions","Only wealth","Only fame"]},"hi":{"q":"कर्म सिद्धान्त के अनुसार व्यक्ति क्या प्राप्त करता है?","o":["केवल भाग्य","अपने कर्मों का फल","केवल धन","केवल यश"]}},
+{"answer":1,"en":{"q":"What does 'Nishkama Karma' mean in the Bhagavad Gita?","o":["Not acting at all","Acting without desire for reward","Only meditating","Leaving the world"]},"hi":{"q":"भगवद्गीता के अनुसार निष्काम कर्म का अर्थ क्या है?","o":["कर्म न करना","फल की इच्छा के बिना कर्म करना","केवल ध्यान करना","संसार छोड़ देना"]}},
+{"answer":1,"en":{"q":"The Shaiva tradition mainly worships which deity?","o":["Vishnu","Shiva","Surya","Ganesha"]},"hi":{"q":"शैव सम्प्रदाय मुख्यतः किस देवता की उपासना करता है?","o":["विष्णु","शिव","सूर्य","गणेश"]}},
+{"answer":1,"en":{"q":"The Vaishnava tradition mainly worships which deity?","o":["Shiva","Vishnu","Agni","Surya"]},"hi":{"q":"वैष्णव सम्प्रदाय मुख्यतः किस देवता की उपासना करता है?","o":["शिव","विष्णु","अग्नि","सूर्य"]}},
+{"answer":0,"en":{"q":"Whom does the Shakta tradition mainly worship?","o":["Devi Shakti","Surya","Ganesha","Hanuman"]},"hi":{"q":"शाक्त परम्परा में मुख्यतः किसकी उपासना होती है?","o":["देवी शक्ति","सूर्य","गणेश","हनुमान"]}},
+{"answer":1,"en":{"q":"The Linga is chiefly associated with which deity?","o":["Vishnu","Shiva","Brahma","Kartikeya"]},"hi":{"q":"लिंग का प्रमुख सम्बन्ध किस देवता से है?","o":["विष्णु","शिव","ब्रह्मा","कार्तिकेय"]}},
+{"answer":1,"en":{"q":"The Tulsi plant is mainly associated with which deity?","o":["Shiva","Vishnu","Ganesha","Surya"]},"hi":{"q":"तुलसी का पौधा मुख्यतः किस देवता से सम्बन्धित माना जाता है?","o":["शिव","विष्णु","गणेश","सूर्य"]}},
+{"answer":0,"en":{"q":"Bilva (Bel) leaves are mainly offered to which deity?","o":["Shiva","Vishnu","Lakshmi","Saraswati"]},"hi":{"q":"बिल्व (बेल) पत्र मुख्यतः किस देवता को अर्पित किया जाता है?","o":["शिव","विष्णु","लक्ष्मी","सरस्वती"]}},
+{"answer":0,"en":{"q":"In which Veda is the Gayatri Mantra found?","o":["Rigveda","Samaveda","Yajurveda","Atharvaveda"]},"hi":{"q":"गायत्री मंत्र किस वेद में मिलता है?","o":["ऋग्वेद","सामवेद","यजुर्वेद","अथर्ववेद"]}},
+{"answer":2,"en":{"q":"What is Om considered in the Sanatan tradition?","o":["Only a seed mantra","Only the Pranava","Both a seed mantra and the Pranava","Neither of these"]},"hi":{"q":"सनातन परम्परा में ॐ को क्या माना गया है?","o":["केवल बीज मंत्र","केवल प्रणव","बीज मंत्र और प्रणव दोनों","इनमें से कोई नहीं"]}},
+{"answer":2,"en":{"q":"At how many places is the Kumbh Mela traditionally held?","o":["2","3","4","5"]},"hi":{"q":"कुम्भ मेला परम्परागत रूप से कितने स्थानों पर आयोजित होता है?","o":["2","3","4","5"]}},
+{"answer":2,"en":{"q":"Which is considered the shortest of the four Vedas?","o":["Rigveda","Yajurveda","Samaveda","Atharvaveda"]},"hi":{"q":"चारों वेदों में सबसे छोटा वेद कौन-सा माना जाता है?","o":["ऋग्वेद","यजुर्वेद","सामवेद","अथर्ववेद"]}},
+{"answer":2,"en":{"q":"By what name is the concluding part of the Vedas known?","o":["Brahmana","Aranyaka","Upanishad","Sutra"]},"hi":{"q":"वेदों का अन्तिम भाग किस नाम से जाना जाता है?","o":["ब्राह्मण","आरण्यक","उपनिषद","सूत्र"]}},
+{"answer":1,"en":{"q":"The Isha Upanishad belongs to which Veda?","o":["Rigveda","Shukla Yajurveda","Samaveda","Atharvaveda"]},"hi":{"q":"ईश उपनिषद किस वेद से सम्बन्धित है?","o":["ऋग्वेद","शुक्ल यजुर्वेद","सामवेद","अथर्ववेद"]}},
+{"answer":0,"en":{"q":"'Aham Brahmasmi' comes from which Upanishad?","o":["Brihadaranyaka","Chandogya","Katha","Mundaka"]},"hi":{"q":"'अहं ब्रह्मास्मि' महावाक्य किस उपनिषद से लिया गया है?","o":["बृहदारण्यक","छान्दोग्य","कठ","मुण्डक"]}},
+{"answer":0,"en":{"q":"'Prajnanam Brahma' belongs to which Upanishad?","o":["Aitareya","Isha","Kena","Taittiriya"]},"hi":{"q":"'प्रज्ञानं ब्रह्म' महावाक्य किस उपनिषद से सम्बन्धित है?","o":["ऐतरेय","ईश","केन","तैत्तिरीय"]}},
+{"answer":0,"en":{"q":"'Ayam Atma Brahma' is found in which Upanishad?","o":["Mandukya","Chandogya","Katha","Mundaka"]},"hi":{"q":"'अयम् आत्मा ब्रह्म' महावाक्य किस उपनिषद में मिलता है?","o":["माण्डूक्य","छान्दोग्य","कठ","मुण्डक"]}},
+{"answer":1,"en":{"q":"Panini is the author of which work?","o":["Mahabhashya","Ashtadhyayi","Nirukta","Lilavati"]},"hi":{"q":"पाणिनि किस ग्रंथ के रचयिता माने जाते हैं?","o":["महाभाष्य","अष्टाध्यायी","निरुक्त","लीलावती"]}},
+{"answer":1,"en":{"q":"Patanjali's Mahabhashya is mainly about what?","o":["Ayurveda","Sanskrit grammar","Astrology","Philosophy"]},"hi":{"q":"पतंजलि का महाभाष्य मुख्यतः किस विषय पर है?","o":["आयुर्वेद","संस्कृत व्याकरण","ज्योतिष","दर्शन"]}},
+{"answer":0,"en":{"q":"Yaska is the author of which work?","o":["Nirukta","Arthashastra","Yoga Sutras","Charaka Samhita"]},"hi":{"q":"यास्क किस ग्रंथ के रचयिता माने जाते हैं?","o":["निरुक्त","अर्थशास्त्र","योग सूत्र","चरक संहिता"]}},
+{"answer":0,"en":{"q":"By what other famous name was Chanakya known?","o":["Vishnugupta","Kalhana","Banabhatta","Bharavi"]},"hi":{"q":"चाणक्य का दूसरा प्रसिद्ध नाम क्या था?","o":["विष्णुगुप्त","कल्हण","बाणभट्ट","भारवि"]}},
+{"answer":1,"en":{"q":"Who wrote the Arthashastra?","o":["Kalidasa","Chanakya","Banabhatta","Panini"]},"hi":{"q":"अर्थशास्त्र किसने लिखा था?","o":["कालिदास","चाणक्य","बाणभट्ट","पाणिनि"]}},
+{"answer":1,"en":{"q":"Who founded the Maurya Empire?","o":["Ashoka","Chandragupta Maurya","Bindusara","Samudragupta"]},"hi":{"q":"मौर्य साम्राज्य के संस्थापक कौन थे?","o":["अशोक","चन्द्रगुप्त मौर्य","बिन्दुसार","समुद्रगुप्त"]}},
+{"answer":1,"en":{"q":"Emperor Ashoka belonged to which dynasty?","o":["Gupta","Maurya","Chola","Pallava"]},"hi":{"q":"सम्राट अशोक किस वंश से सम्बन्धित थे?","o":["गुप्त","मौर्य","चोल","पल्लव"]}},
+{"answer":0,"en":{"q":"The Gupta period is often called what?","o":["India's Golden Age","The Iron Age","The Vedic Age","The Shunga Age"]},"hi":{"q":"गुप्त काल को प्रायः किस नाम से जाना जाता है?","o":["भारत का स्वर्ण युग","लौह युग","वैदिक युग","शुंग युग"]}},
+{"answer":1,"en":{"q":"Samudragupta was a great ruler of which dynasty?","o":["Maurya","Gupta","Kushan","Satavahana"]},"hi":{"q":"समुद्रगुप्त किस वंश के महान शासक थे?","o":["मौर्य","गुप्त","कुषाण","सातवाहन"]}},
+{"answer":0,"en":{"q":"Which famous poet graced Vikramaditya's court?","o":["Kalidasa","Tulsidas","Surdas","Bhasa"]},"hi":{"q":"विक्रमादित्य के दरबार के प्रसिद्ध कवि कौन थे?","o":["कालिदास","तुलसीदास","सूरदास","भास"]}},
+{"answer":0,"en":{"q":"Which is a famous work of Kalidasa?","o":["Abhijnanashakuntalam","Arthashastra","Raghuvamsha Purana","Yoga Sutras"]},"hi":{"q":"कालिदास की प्रसिद्ध रचना कौन-सी है?","o":["अभिज्ञानशाकुन्तलम्","अर्थशास्त्र","रघुवंश पुराण","योग सूत्र"]}},
+{"answer":0,"en":{"q":"Who wrote the Harshacharita?","o":["Banabhatta","Kalhana","Panini","Bharavi"]},"hi":{"q":"हर्षचरित किसने लिखा था?","o":["बाणभट्ट","कल्हण","पाणिनि","भारवि"]}},
+{"answer":0,"en":{"q":"Who wrote the Rajatarangini?","o":["Kalhana","Banabhatta","Chanakya","Bhaskaracharya"]},"hi":{"q":"राजतरंगिणी किसने लिखी थी?","o":["कल्हण","बाणभट्ट","चाणक्य","भास्कराचार्य"]}},
+{"answer":1,"en":{"q":"The Chola Empire was mainly in which part of India?","o":["North","South","East","West"]},"hi":{"q":"चोल साम्राज्य मुख्यतः भारत के किस भाग में था?","o":["उत्तर भारत","दक्षिण भारत","पूर्वी भारत","पश्चिमी भारत"]}},
+{"answer":0,"en":{"q":"Which Chola king built the Brihadeeswara Temple?","o":["Rajaraja Chola I","Rajendra Chola I","Karikala Chola","Kulottunga Chola"]},"hi":{"q":"बृहदीश्वर मन्दिर किस चोल राजा ने बनवाया था?","o":["राजराज चोल प्रथम","राजेन्द्र चोल प्रथम","करिकाल चोल","कुलोत्तुंग चोल"]}},
+{"answer":0,"en":{"q":"Who founded the Vijayanagara Empire?","o":["Harihara and Bukka","Krishnadevaraya","Shivaji","Pulakeshin II"]},"hi":{"q":"विजयनगर साम्राज्य की स्थापना किसने की थी?","o":["हरिहर और बुक्का","कृष्णदेवराय","शिवाजी","पुलकेशिन द्वितीय"]}},
+{"answer":1,"en":{"q":"Krishnadevaraya was a great ruler of which empire?","o":["Gupta","Vijayanagara","Maurya","Chalukya"]},"hi":{"q":"कृष्णदेवराय किस साम्राज्य के महान शासक थे?","o":["गुप्त","विजयनगर","मौर्य","चालुक्य"]}},
+{"answer":1,"en":{"q":"In which state is the Konark Sun Temple?","o":["Tamil Nadu","Odisha","Gujarat","Rajasthan"]},"hi":{"q":"कोणार्क सूर्य मन्दिर किस राज्य में स्थित है?","o":["तमिलनाडु","ओडिशा","गुजरात","राजस्थान"]}},
+{"answer":1,"en":{"q":"In which city is the Jagannath Temple?","o":["Ayodhya","Puri","Kashi","Ujjain"]},"hi":{"q":"जगन्नाथ मन्दिर किस नगर में स्थित है?","o":["अयोध्या","पुरी","काशी","उज्जैन"]}},
+{"answer":0,"en":{"q":"In which state is the Somnath Temple?","o":["Gujarat","Rajasthan","Madhya Pradesh","Maharashtra"]},"hi":{"q":"सोमनाथ मन्दिर किस राज्य में स्थित है?","o":["गुजरात","राजस्थान","मध्य प्रदेश","महाराष्ट्र"]}},
+{"answer":1,"en":{"q":"In which city is the Kashi Vishwanath Temple?","o":["Prayagraj","Varanasi","Ujjain","Haridwar"]},"hi":{"q":"काशी विश्वनाथ मन्दिर किस नगर में स्थित है?","o":["प्रयागराज","वाराणसी","उज्जैन","हरिद्वार"]}},
+{"answer":1,"en":{"q":"Kedarnath Dham is dedicated to which deity?","o":["Vishnu","Shiva","Durga","Surya"]},"hi":{"q":"केदारनाथ धाम किस देवता को समर्पित है?","o":["विष्णु","शिव","दुर्गा","सूर्य"]}},
+{"answer":1,"en":{"q":"Badrinath Dham is mainly dedicated to whom?","o":["Shiva","Vishnu","Brahma","Hanuman"]},"hi":{"q":"बद्रीनाथ धाम मुख्यतः किस भगवान को समर्पित है?","o":["शिव","विष्णु","ब्रह्मा","हनुमान"]}},
+{"answer":1,"en":{"q":"The Dwarkadhish Temple is dedicated to whom?","o":["Rama","Krishna","Shiva","Ganesha"]},"hi":{"q":"द्वारकाधीश मन्दिर किस भगवान को समर्पित है?","o":["राम","कृष्ण","शिव","गणेश"]}},
+{"answer":1,"en":{"q":"In which state is the Rameshwaram Jyotirlinga?","o":["Karnataka","Tamil Nadu","Kerala","Andhra Pradesh"]},"hi":{"q":"रामेश्वरम ज्योतिर्लिंग किस राज्य में स्थित है?","o":["कर्नाटक","तमिलनाडु","केरल","आन्ध्र प्रदेश"]}},
+{"answer":1,"en":{"q":"The 12 Jyotirlingas are associated with which deity?","o":["Vishnu","Shiva","Surya","Brahma"]},"hi":{"q":"12 ज्योतिर्लिंगों का सम्बन्ध किस देवता से है?","o":["विष्णु","शिव","सूर्य","ब्रह्मा"]}},
+{"answer":2,"en":{"q":"Which of the Char Dham sites lies in the Himalayas?","o":["Dwarka","Jagannath Puri","Badrinath","Rameshwaram"]},"hi":{"q":"चार धाम में से कौन-सा धाम हिमालय में स्थित है?","o":["द्वारका","जगन्नाथ पुरी","बद्रीनाथ","रामेश्वरम"]}},
+{"answer":1,"en":{"q":"Who composed the Hanuman Chalisa?","o":["Surdas","Tulsidas","Kabir","Valmiki"]},"hi":{"q":"हनुमान चालीसा के रचयिता कौन हैं?","o":["सूरदास","तुलसीदास","कबीर","वाल्मीकि"]}},
+{"answer":1,"en":{"q":"In which language was the Ramcharitmanas written?","o":["Sanskrit","Awadhi","Hindi","Braj Bhasha"]},"hi":{"q":"रामचरितमानस किस भाषा में लिखी गई थी?","o":["संस्कृत","अवधी","हिन्दी","ब्रजभाषा"]}},
+{"answer":1,"en":{"q":"Surdas is famous for devotion to which deity?","o":["Shiva","Krishna","Rama","Ganesha"]},"hi":{"q":"सूरदास मुख्यतः किस भगवान की भक्ति के लिए प्रसिद्ध हैं?","o":["शिव","कृष्ण","राम","गणेश"]}},
+{"answer":1,"en":{"q":"Meerabai was a devoted follower of whom?","o":["Rama","Krishna","Shiva","Vishnu"]},"hi":{"q":"मीराबाई किस भगवान की अनन्य भक्त थीं?","o":["राम","कृष्ण","शिव","विष्णु"]}},
+{"answer":1,"en":{"q":"What did Kabir's message mainly emphasise?","o":["Outward show","Inner devotion and good conduct","Politics","War"]},"hi":{"q":"कबीर का सन्देश मुख्यतः किस पर ज़ोर देता था?","o":["बाह्य आडम्बर","आन्तरिक भक्ति और सदाचार","राजनीति","युद्ध"]}},
+{"answer":0,"en":{"q":"Chaitanya Mahaprabhu belonged to which devotional tradition?","o":["Krishna Bhakti","Shaiva","Shakta","Ganapatya"]},"hi":{"q":"चैतन्य महाप्रभु किस भक्ति परम्परा से सम्बन्धित थे?","o":["कृष्ण भक्ति","शैव","शाक्त","गाणपत्य"]}},
+{"answer":1,"en":{"q":"The Nimbarka tradition mainly worships whom?","o":["Shiva","Radha-Krishna","Surya","Ganesha"]},"hi":{"q":"निम्बार्क सम्प्रदाय मुख्यतः किसकी उपासना करता है?","o":["शिव","राधा-कृष्ण","सूर्य","गणेश"]}},
+{"answer":0,"en":{"q":"Vallabhacharya is the founder of which philosophy?","o":["Shuddhadvaita","Advaita","Dvaita","Sankhya"]},"hi":{"q":"वल्लभाचार्य किस दर्शन के प्रवर्तक माने जाते हैं?","o":["शुद्धाद्वैत","अद्वैत","द्वैत","सांख्य"]}},
+{"answer":0,"en":{"q":"Ramananda was a leading saint of which devotional tradition?","o":["Rama Bhakti","Shaiva","Shakta","Smarta"]},"hi":{"q":"रामानन्द किस भक्ति परम्परा के प्रमुख सन्त थे?","o":["राम भक्ति","शैव","शाक्त","स्मार्त"]}},
+{"answer":1,"en":{"q":"What was a key aim of the Bhakti movement?","o":["Only politics","Spreading simple devotion","Trade","The art of war"]},"hi":{"q":"भक्ति आन्दोलन का एक मुख्य उद्देश्य क्या था?","o":["केवल राजनीति","सरल भक्ति का प्रचार","व्यापार","युद्ध कला"]}},
+{"answer":2,"en":{"q":"How many months are there in a normal Hindu calendar year?","o":["10","11","12","13"]},"hi":{"q":"हिन्दू पंचांग के अनुसार सामान्य वर्ष में कितने मास होते हैं?","o":["10","11","12","13"]}},
+{"answer":1,"en":{"q":"Makar Sankranti marks the change of zodiac sign of which body?","o":["Moon","Sun","Jupiter","Venus"]},"hi":{"q":"मकर संक्रान्ति किस ग्रह के राशि परिवर्तन से जुड़ी है?","o":["चन्द्र","सूर्य","बृहस्पति","शुक्र"]}},
+{"answer":0,"en":{"q":"Which goddess is mainly worshipped during Navratri?","o":["Durga","Saraswati","Lakshmi","Ganga"]},"hi":{"q":"नवरात्रि में मुख्यतः किस देवी की उपासना की जाती है?","o":["दुर्गा","सरस्वती","लक्ष्मी","गंगा"]}},
+{"answer":1,"en":{"q":"What is the traditional symbol of Raksha Bandhan?","o":["Lamp","Rakhi thread","Sacred pot","Trident"]},"hi":{"q":"रक्षा बन्धन का परम्परागत प्रतीक क्या है?","o":["दीप","राखी","कलश","त्रिशूल"]}},
+{"answer":1,"en":{"q":"Diwali is traditionally linked with which event?","o":["The birth of Krishna","Rama's return to Ayodhya","The Mahabharata war","The churning of the ocean"]},"hi":{"q":"दीवाली का सम्बन्ध परम्परागत रूप से किस घटना से माना जाता है?","o":["कृष्ण जन्म","राम की अयोध्या वापसी","महाभारत युद्ध","समुद्र मंथन"]}},
+{"answer":0,"en":{"q":"Holi is linked with the story of which devotee?","o":["Prahlada","Dhruva","Markandeya","Nachiketa"]},"hi":{"q":"होली किस भक्त की कथा से जुड़ी है?","o":["प्रह्लाद","ध्रुव","मार्कण्डेय","नचिकेता"]}},
+{"answer":0,"en":{"q":"Guru Purnima is traditionally dedicated to which sage?","o":["Veda Vyasa","Valmiki","Vishwamitra","Bharadwaja"]},"hi":{"q":"गुरु पूर्णिमा परम्परागत रूप से किस महर्षि को समर्पित मानी जाती है?","o":["वेदव्यास","वाल्मीकि","विश्वामित्र","भरद्वाज"]}},
+{"answer":1,"en":{"q":"How many tattvas (principles) does Sankhya philosophy describe?","o":["24","25","26","27"]},"hi":{"q":"सांख्य दर्शन के अनुसार कुल कितने तत्व बताए गए हैं?","o":["24","25","26","27"]}},
+{"answer":2,"en":{"q":"How many padas (chapters) do the Yoga Sutras have?","o":["2","3","4","5"]},"hi":{"q":"योग सूत्र के कितने पाद (अध्याय) हैं?","o":["2","3","4","5"]}},
+{"answer":2,"en":{"q":"What is the first pada of Patanjali's Yoga Sutras?","o":["Kaivalya","Sadhana","Samadhi","Vibhuti"]},"hi":{"q":"पतंजलि योग सूत्र का पहला पाद कौन-सा है?","o":["कैवल्य","साधन","समाधि","विभूति"]}},
+{"answer":2,"en":{"q":"What is the first limb of Ashtanga Yoga?","o":["Asana","Pranayama","Yama","Dharana"]},"hi":{"q":"अष्टांग योग का पहला अंग क्या है?","o":["आसन","प्राणायाम","यम","धारणा"]}},
+{"answer":0,"en":{"q":"What is the second limb of Ashtanga Yoga?","o":["Niyama","Asana","Pratyahara","Dhyana"]},"hi":{"q":"अष्टांग योग का दूसरा अंग क्या है?","o":["नियम","आसन","प्रत्याहार","ध्यान"]}},
+{"answer":2,"en":{"q":"What is the final limb of Ashtanga Yoga?","o":["Dharana","Dhyana","Samadhi","Pranayama"]},"hi":{"q":"अष्टांग योग का अन्तिम अंग क्या है?","o":["धारणा","ध्यान","समाधि","प्राणायाम"]}},
+{"answer":2,"en":{"q":"How many pramanas (means of knowledge) does Nyaya accept?","o":["2","3","4","6"]},"hi":{"q":"न्याय दर्शन में कितने प्रमाण स्वीकार किए गए हैं?","o":["2","3","4","6"]}},
+{"answer":0,"en":{"q":"Who founded Vaisheshika philosophy?","o":["Kanada","Kapila","Jaimini","Gautama"]},"hi":{"q":"वैशेषिक दर्शन के प्रवर्तक कौन थे?","o":["कणाद","कपिल","जैमिनि","गौतम"]}},
+{"answer":0,"en":{"q":"What does Mimamsa philosophy mainly emphasise?","o":["Vedic ritual","Devotion","Meditation","Tantra"]},"hi":{"q":"मीमांसा दर्शन मुख्यतः किस पर ज़ोर देता है?","o":["वैदिक कर्मकाण्ड","भक्ति","ध्यान","तंत्र"]}},
+{"answer":1,"en":{"q":"What is Brahman like according to Advaita Vedanta?","o":["Dual","Without attributes and without a second","Only with attributes","Impermanent"]},"hi":{"q":"अद्वैत वेदान्त के अनुसार ब्रह्म कैसा है?","o":["द्वैत","निर्गुण और अद्वितीय","केवल सगुण","अनित्य"]}},
+{"answer":1,"en":{"q":"Who founded Dvaita philosophy?","o":["Ramanuja","Madhvacharya","Vallabhacharya","Nimbarka"]},"hi":{"q":"द्वैत दर्शन के प्रवर्तक कौन थे?","o":["रामानुज","मध्वाचार्य","वल्लभाचार्य","निम्बार्क"]}},
+{"answer":0,"en":{"q":"Who expounded Vishishtadvaita philosophy?","o":["Ramanujacharya","Madhvacharya","Shankaracharya","Patanjali"]},"hi":{"q":"विशिष्टाद्वैत दर्शन के प्रवर्तक कौन थे?","o":["रामानुजाचार्य","मध्वाचार्य","शंकराचार्य","पतंजलि"]}},
+{"answer":1,"en":{"q":"The Narada Bhakti Sutras deal with what?","o":["Mathematics","Devotion","Ayurveda","Politics"]},"hi":{"q":"नारद भक्ति सूत्र किस विषय से सम्बन्धित है?","o":["गणित","भक्ति","आयुर्वेद","राजनीति"]}},
+{"answer":1,"en":{"q":"Into how many Skandhas (books) is the Bhagavata Purana divided?","o":["10","12","16","18"]},"hi":{"q":"भागवत पुराण कितने स्कन्धों में विभाजित है?","o":["10","12","16","18"]}},
+{"answer":1,"en":{"q":"The Shiva Purana mainly glorifies which deity?","o":["Vishnu","Shiva","Surya","Brahma"]},"hi":{"q":"शिव पुराण मुख्यतः किस देवता की महिमा बताता है?","o":["विष्णु","शिव","सूर्य","ब्रह्मा"]}},
+{"answer":0,"en":{"q":"Which famous text on the Goddess is found in the Markandeya Purana?","o":["Durga Saptashati","Vishnu Sahasranama","Shiva Tandava","Rama Raksha"]},"hi":{"q":"मार्कण्डेय पुराण में देवी का कौन-सा प्रसिद्ध वर्णन मिलता है?","o":["दुर्गा सप्तशती","विष्णु सहस्रनाम","शिव ताण्डव","राम रक्षा"]}},
+{"answer":1,"en":{"q":"In which Parva of the Mahabharata is the Vishnu Sahasranama found?","o":["Sabha Parva","Anushasana Parva","Vana Parva","Adi Parva"]},"hi":{"q":"विष्णु सहस्रनाम महाभारत के किस पर्व में मिलता है?","o":["सभा पर्व","अनुशासन पर्व","वन पर्व","आदि पर्व"]}},
+{"answer":1,"en":{"q":"Hanuman was the minister of which vanara king?","o":["Vali","Sugriva","Angada","Nala"]},"hi":{"q":"हनुमान जी किस वानर राजा के मंत्री थे?","o":["बालि","सुग्रीव","अंगद","नल"]}},
+{"answer":1,"en":{"q":"To which race did Jambavan belong?","o":["Vanara","Riksha (bear)","Gandharva","Yaksha"]},"hi":{"q":"जाम्बवान किस प्रजाति के थे?","o":["वानर","ऋक्ष (भालू)","गन्धर्व","यक्ष"]}},
+{"answer":1,"en":{"q":"Who chiefly directed the building of the Rama Setu?","o":["Hanuman","Nala and Neela","Sugriva","Angada"]},"hi":{"q":"राम सेतु का निर्माण मुख्यतः किसने निर्देशित किया था?","o":["हनुमान","नल और नील","सुग्रीव","अंगद"]}},
+{"answer":1,"en":{"q":"With which weapon did Lakshmana slay Meghnada?","o":["Brahmastra","Indrastra","Shakti","Agneyastra"]},"hi":{"q":"लक्ष्मण जी ने मेघनाद का वध किस अस्त्र से किया था?","o":["ब्रह्मास्त्र","इन्द्रास्त्र","शक्ति","आग्नेयास्त्र"]}},
+{"answer":1,"en":{"q":"What was the name of Bhima's son?","o":["Iravan","Ghatotkacha","Babruvahana","Vrishaketu"]},"hi":{"q":"महाभारत में भीम के पुत्र का नाम क्या था?","o":["इरावान","घटोत्कच","बभ्रुवाहन","वृषकेतु"]}},
+{"answer":1,"en":{"q":"Who was the mother of Arjuna's son Abhimanyu?","o":["Draupadi","Subhadra","Ulupi","Chitrangada"]},"hi":{"q":"अर्जुन के पुत्र अभिमन्यु की माता कौन थीं?","o":["द्रौपदी","सुभद्रा","उलूपी","चित्रांगदा"]}},
+{"answer":0,"en":{"q":"What was Bhishma's original name?","o":["Devavrata","Chitrangada","Shantanu","Vichitravirya"]},"hi":{"q":"भीष्म पितामह का मूल नाम क्या था?","o":["देवव्रत","चित्रांगद","शान्तनु","विचित्रवीर्य"]}},
+{"answer":0,"en":{"q":"What was the name of Dronacharya's son?","o":["Ashwatthama","Kripacharya","Shalya","Kritavarma"]},"hi":{"q":"द्रोणाचार्य के पुत्र का नाम क्या था?","o":["अश्वत्थामा","कृपाचार्य","शल्य","कृतवर्मा"]}},
+{"answer":1,"en":{"q":"Kripacharya survived which war?","o":["The war of Lanka","The Kurukshetra war","The Battle of Ten Kings","The war of gods and demons"]},"hi":{"q":"कृपाचार्य किस युद्ध के बाद भी जीवित रहे?","o":["लंका युद्ध","कुरुक्षेत्र युद्ध","दाशराज्ञ युद्ध","देवासुर संग्राम"]}},
+{"answer":0,"en":{"q":"Parashurama was the son of which sage?","o":["Jamadagni","Vashishtha","Kashyapa","Bharadwaja"]},"hi":{"q":"परशुराम किस ऋषि के पुत्र थे?","o":["जमदग्नि","वशिष्ठ","कश्यप","भरद्वाज"]}},
+{"answer":0,"en":{"q":"What was Vishwamitra before becoming a sage?","o":["A king","A celibate student","A merchant","An army commander"]},"hi":{"q":"ऋषि विश्वामित्र पहले क्या थे?","o":["राजा","ब्रह्मचारी","वैश्य","सेनापति"]}},
+{"answer":0,"en":{"q":"Which of the Saptarishis was Rama's family guru?","o":["Vashishtha","Atri","Gautama","Kashyapa"]},"hi":{"q":"सप्तर्षियों में से राम जी के कुलगुरु कौन थे?","o":["वशिष्ठ","अत्रि","गौतम","कश्यप"]}},
+{"answer":0,"en":{"q":"According to tradition, what was Valmiki's early name?","o":["Ratnakar","Bharadwaja","Agastya","Shaunaka"]},"hi":{"q":"परम्परा के अनुसार वाल्मीकि का प्रारम्भिक नाम क्या था?","o":["रत्नाकर","भरद्वाज","अगस्त्य","शौनक"]}},
+{"answer":0,"en":{"q":"Which mountain range is famously linked with Sage Agastya?","o":["Vindhya","Himalaya","Aravalli","Satpura"]},"hi":{"q":"अगस्त्य ऋषि से सम्बन्धित प्रसिद्ध पर्वत कौन-सा है?","o":["विन्ध्य","हिमालय","अरावली","सतपुड़ा"]}},
+{"answer":0,"en":{"q":"Which serpent is shown around Lord Shiva's neck?","o":["Vasuki","Takshaka","Kaliya","Shesha"]},"hi":{"q":"भगवान शिव के गले में कौन-सा सर्प दर्शाया जाता है?","o":["वासुकि","तक्षक","कालिय","शेष"]}},
+{"answer":2,"en":{"q":"Which river rests in Shiva's locks?","o":["Yamuna","Saraswati","Ganga","Godavari"]},"hi":{"q":"शिव जी के मस्तक पर कौन-सी नदी विराजमान है?","o":["यमुना","सरस्वती","गंगा","गोदावरी"]}},
+{"answer":1,"en":{"q":"Nataraja is a form of which deity?","o":["Vishnu","Shiva","Brahma","Surya"]},"hi":{"q":"नटराज रूप किस भगवान का है?","o":["विष्णु","शिव","ब्रह्मा","सूर्य"]}},
+{"answer":1,"en":{"q":"The damaru drum is chiefly a symbol of whom?","o":["Ganesha","Shiva","Kartikeya","Indra"]},"hi":{"q":"डमरू किस देवता का प्रमुख प्रतीक है?","o":["गणेश","शिव","कार्तिकेय","इन्द्र"]}},
+{"answer":1,"en":{"q":"The trident is mainly the weapon of which deity?","o":["Vishnu","Shiva","Hanuman","Kartikeya"]},"hi":{"q":"त्रिशूल मुख्यतः किस देवता का आयुध है?","o":["विष्णु","शिव","हनुमान","कार्तिकेय"]}},
+{"answer":1,"en":{"q":"The Sudarshana Chakra is the chief weapon of whom?","o":["Rama","Vishnu","Shiva","Indra"]},"hi":{"q":"सुदर्शन चक्र किस भगवान का प्रमुख आयुध है?","o":["राम","विष्णु","शिव","इन्द्र"]}},
+{"answer":1,"en":{"q":"Kaumodaki is the name of whose mace?","o":["Hanuman","Vishnu","Bhima","Balarama"]},"hi":{"q":"कौमोदकी किसकी गदा का नाम है?","o":["हनुमान","विष्णु","भीम","बलराम"]}},
+{"answer":0,"en":{"q":"Panchajanya is whose conch?","o":["Krishna","Rama","Shiva","Indra"]},"hi":{"q":"पांचजन्य किसका शंख है?","o":["कृष्ण","राम","शिव","इन्द्र"]}},
+{"answer":0,"en":{"q":"What was the name of Arjuna's conch?","o":["Devadatta","Panchajanya","Paundra","Sughosha"]},"hi":{"q":"अर्जुन के शंख का नाम क्या था?","o":["देवदत्त","पांचजन्य","पौण्ड्र","सुघोष"]}},
+{"answer":1,"en":{"q":"What was the name of Bhima's conch?","o":["Anantavijaya","Paundra","Devadatta","Manipushpaka"]},"hi":{"q":"भीम के शंख का नाम क्या था?","o":["अनन्तविजय","पौण्ड्र","देवदत्त","मणिपुष्पक"]}},
+{"answer":2,"en":{"q":"What was the name of Yudhishthira's conch?","o":["Paundra","Devadatta","Anantavijaya","Sughosha"]},"hi":{"q":"युधिष्ठिर के शंख का नाम क्या था?","o":["पौण्ड्र","देवदत्त","अनन्तविजय","सुघोष"]}},
+{"answer":0,"en":{"q":"What was the name of Nakula's conch?","o":["Sughosha","Manipushpaka","Devadatta","Panchajanya"]},"hi":{"q":"नकुल के शंख का नाम क्या था?","o":["सुघोष","मणिपुष्पक","देवदत्त","पांचजन्य"]}},
+{"answer":1,"en":{"q":"What was the name of Sahadeva's conch?","o":["Sughosha","Manipushpaka","Paundra","Anantavijaya"]},"hi":{"q":"सहदेव के शंख का नाम क्या था?","o":["सुघोष","मणिपुष्पक","पौण्ड्र","अनन्तविजय"]}},
+{"answer":1,"en":{"q":"What is the root meaning of 'Dharma'?","o":["Only worship","That which upholds and steadies life","Only the temple","Only ritual"]},"hi":{"q":"सनातन परम्परा में 'धर्म' का मूल अर्थ क्या है?","o":["केवल पूजा","जो धारण करे और जीवन को स्थिर रखे","केवल मन्दिर","केवल कर्मकाण्ड"]}},
+{"answer":1,"en":{"q":"What is the Atma like according to the Bhagavad Gita?","o":["Perishable","Immortal","It takes birth","Ever changing"]},"hi":{"q":"भगवद्गीता के अनुसार आत्मा कैसी है?","o":["नश्वर","अमर","जन्म लेती है","बदलती रहती है"]}},
+{"answer":1,"en":{"q":"What is the nature of the body according to the Bhagavad Gita?","o":["Eternal","Impermanent","Immortal","Indestructible"]},"hi":{"q":"भगवद्गीता के अनुसार शरीर का स्वरूप क्या है?","o":["नित्य","अनित्य","अमर","अविनाशी"]}},
+{"answer":0,"en":{"q":"Rebirth in Sanatan Dharma is connected with which doctrine?","o":["The doctrine of karma","Politics","Economics","Astrology"]},"hi":{"q":"सनातन धर्म में पुनर्जन्म का सम्बन्ध किस सिद्धान्त से है?","o":["कर्म सिद्धान्त","राजनीति","अर्थशास्त्र","ज्योतिष"]}},
+{"answer":0,"en":{"q":"Which of these is one of the highest yogas in the Bhagavad Gita?","o":["Bhakti Yoga","Hatha Yoga alone","A yoga of politics","A yoga of warfare"]},"hi":{"q":"भगवद्गीता के अनुसार इनमें से सबसे उच्च योगों में कौन-सा है?","o":["भक्ति योग","केवल हठ योग","राजनीति योग","युद्ध योग"]}},
+{"answer":2,"en":{"q":"How many Jyotirlingas are traditionally counted in India?","o":["8","10","12","18"]},"hi":{"q":"भारत में परम्परागत रूप से कितने ज्योतिर्लिंग माने जाते हैं?","o":["8","10","12","18"]}},
+{"answer":1,"en":{"q":"In which city is the Mahakaleshwar Jyotirlinga?","o":["Varanasi","Ujjain","Nashik","Somnath"]},"hi":{"q":"महाकालेश्वर ज्योतिर्लिंग किस नगर में स्थित है?","o":["वाराणसी","उज्जैन","नासिक","सोमनाथ"]}},
+{"answer":2,"en":{"q":"On the bank of which river is the Omkareshwar Jyotirlinga?","o":["Ganga","Yamuna","Narmada","Godavari"]},"hi":{"q":"ओंकारेश्वर ज्योतिर्लिंग किस नदी के तट पर स्थित है?","o":["गंगा","यमुना","नर्मदा","गोदावरी"]}},
+{"answer":1,"en":{"q":"In which state is the Bhimashankar Jyotirlinga?","o":["Gujarat","Maharashtra","Karnataka","Madhya Pradesh"]},"hi":{"q":"भीमाशंकर ज्योतिर्लिंग किस राज्य में स्थित है?","o":["गुजरात","महाराष्ट्र","कर्नाटक","मध्य प्रदेश"]}},
+{"answer":1,"en":{"q":"The Trimbakeshwar Jyotirlinga is linked with the source of which river?","o":["Krishna","Godavari","Kaveri","Narmada"]},"hi":{"q":"त्र्यम्बकेश्वर ज्योतिर्लिंग किस नदी के उद्गम से सम्बन्धित है?","o":["कृष्णा","गोदावरी","कावेरी","नर्मदा"]}},
+{"answer":0,"en":{"q":"The Vaidyanath Jyotirlinga is traditionally linked with which state?","o":["Jharkhand","Gujarat","Rajasthan","Punjab"]},"hi":{"q":"वैद्यनाथ ज्योतिर्लिंग परम्परागत रूप से किस राज्य से सम्बन्धित माना जाता है?","o":["झारखण्ड","गुजरात","राजस्थान","पंजाब"]}},
+{"answer":0,"en":{"q":"In which state is the Nageshwar Jyotirlinga?","o":["Gujarat","Uttar Pradesh","Bihar","Kerala"]},"hi":{"q":"नागेश्वर ज्योतिर्लिंग किस राज्य में स्थित है?","o":["गुजरात","उत्तर प्रदेश","बिहार","केरल"]}},
+{"answer":1,"en":{"q":"The Ramanathaswamy Jyotirlinga is on which island?","o":["Majuli","Rameswaram","Diu","Elephanta"]},"hi":{"q":"रामनाथस्वामी ज्योतिर्लिंग किस द्वीप से सम्बन्धित है?","o":["माजुली","रामेश्वरम","दीव","एलीफेंटा"]}},
+{"answer":0,"en":{"q":"In which state is the Kamakhya Shakti Peeth?","o":["Assam","Odisha","Bihar","Sikkim"]},"hi":{"q":"कामाख्या शक्ति पीठ किस राज्य में स्थित है?","o":["असम","ओडिशा","बिहार","सिक्किम"]}},
+{"answer":1,"en":{"q":"In which Union Territory is the Vaishno Devi Temple?","o":["Ladakh","Jammu and Kashmir","Chandigarh","Delhi"]},"hi":{"q":"वैष्णो देवी मन्दिर किस केन्द्र शासित प्रदेश में स्थित है?","o":["लद्दाख","जम्मू और कश्मीर","चण्डीगढ़","दिल्ली"]}},
+{"answer":1,"en":{"q":"What kind of poem is Kalidasa's 'Meghaduta'?","o":["Epic","Messenger poem","Play","Purana"]},"hi":{"q":"कालिदास की 'मेघदूत' किस प्रकार का काव्य है?","o":["महाकाव्य","दूत काव्य","नाटक","पुराण"]}},
+{"answer":0,"en":{"q":"Raghuvamsha is the work of which poet?","o":["Kalidasa","Magha","Bharavi","Banabhatta"]},"hi":{"q":"रघुवंश किस कवि की रचना है?","o":["कालिदास","माघ","भारवि","बाणभट्ट"]}},
+{"answer":1,"en":{"q":"Who wrote the Kiratarjuniya?","o":["Kalidasa","Bharavi","Magha","Bhavabhuti"]},"hi":{"q":"किरातार्जुनीय के रचयिता कौन हैं?","o":["कालिदास","भारवि","माघ","भवभूति"]}},
+{"answer":0,"en":{"q":"Who wrote the Shishupala Vadha?","o":["Magha","Kalhana","Panini","Dandin"]},"hi":{"q":"शिशुपालवध किसने लिखा था?","o":["माघ","कल्हण","पाणिनि","दण्डी"]}},
+{"answer":0,"en":{"q":"Bharata Muni is the author of which text?","o":["Natyashastra","Arthashastra","Yoga Sutras","Ashtadhyayi"]},"hi":{"q":"भरत मुनि किस ग्रंथ के रचयिता माने जाते हैं?","o":["नाट्यशास्त्र","अर्थशास्त्र","योग सूत्र","अष्टाध्यायी"]}},
+{"answer":0,"en":{"q":"The Natyashastra deals with what?","o":["Drama and dance","Ayurveda","Astrology","Mathematics"]},"hi":{"q":"नाट्यशास्त्र का सम्बन्ध किससे है?","o":["नाट्य और नृत्य","आयुर्वेद","ज्योतिष","गणित"]}},
+{"answer":0,"en":{"q":"The Surya Siddhanta is a text on what?","o":["Astronomy","Ayurveda","Grammar","Politics"]},"hi":{"q":"सूर्य सिद्धान्त किस विषय से सम्बन्धित ग्रंथ है?","o":["खगोल विज्ञान","आयुर्वेद","व्याकरण","राजनीति"]}},
+{"answer":0,"en":{"q":"Which is a famous work of Varahamihira?","o":["Brihat Samhita","Lilavati","Nirukta","Manusmriti"]},"hi":{"q":"वराहमिहिर की प्रसिद्ध रचना कौन-सी है?","o":["बृहत्संहिता","लीलावती","निरुक्त","मनुस्मृति"]}},
+{"answer":1,"en":{"q":"Who wrote the Panchasiddhantika?","o":["Aryabhata","Varahamihira","Brahmagupta","Bhaskaracharya"]},"hi":{"q":"पंचसिद्धान्तिका किसने लिखी थी?","o":["आर्यभट","वराहमिहिर","ब्रह्मगुप्त","भास्कराचार्य"]}},
+{"answer":0,"en":{"q":"Brahmagupta is associated with the observatory of which city?","o":["Ujjain","Kashi","Mathura","Takshashila"]},"hi":{"q":"ब्रह्मगुप्त किस नगर की वेधशाला से सम्बन्धित थे?","o":["उज्जैन","काशी","मथुरा","तक्षशिला"]}},
+{"answer":1,"en":{"q":"In which state was Nalanda University mainly located?","o":["Uttar Pradesh","Bihar","Madhya Pradesh","Odisha"]},"hi":{"q":"नालन्दा विश्वविद्यालय मुख्यतः किस राज्य में स्थित था?","o":["उत्तर प्रदेश","बिहार","मध्य प्रदेश","ओडिशा"]}},
+{"answer":1,"en":{"q":"What was ancient Takshashila famous for?","o":["Only Ayurveda","Higher learning in many subjects","Only astrology","Only philosophy"]},"hi":{"q":"प्राचीन काल में तक्षशिला किसके लिए प्रसिद्ध थी?","o":["केवल आयुर्वेद","विविध विषयों की उच्च शिक्षा","केवल ज्योतिष","केवल दर्शन"]}},
+{"answer":0,"en":{"q":"Sanskrit is traditionally also called the language of whom?","o":["The gods (Deva Bhasha)","Kings","Common folk","Villages"]},"hi":{"q":"संस्कृत को परम्परागत रूप से किस नाम से भी पुकारा जाता है?","o":["देव भाषा","राज भाषा","लोक भाषा","ग्राम्य भाषा"]}},
+{"answer":0,"en":{"q":"Who is considered the rishi of the Gayatri Mantra?","o":["Vishwamitra","Vashishtha","Bharadwaja","Atri"]},"hi":{"q":"गायत्री मंत्र के ऋषि कौन माने जाते हैं?","o":["विश्वामित्र","वशिष्ठ","भरद्वाज","अत्रि"]}},
+{"answer":1,"en":{"q":"What was the name of Sage Atri's wife?","o":["Arundhati","Anasuya","Lopamudra","Gargi"]},"hi":{"q":"महर्षि अत्रि की पत्नी का नाम क्या था?","o":["अरुन्धती","अनसूया","लोपामुद्रा","गार्गी"]}},
+{"answer":1,"en":{"q":"Arundhati was the wife of which sage?","o":["Kashyapa","Vashishtha","Gautama","Agastya"]},"hi":{"q":"अरुन्धती किस महर्षि की पत्नी थीं?","o":["कश्यप","वशिष्ठ","गौतम","अगस्त्य"]}},
+{"answer":0,"en":{"q":"Lopamudra is associated with which sage?","o":["Agastya","Bharadwaja","Kanva","Jamadagni"]},"hi":{"q":"लोपामुद्रा किस महर्षि से सम्बन्धित हैं?","o":["अगस्त्य","भरद्वाज","कण्व","जमदग्नि"]}},
+{"answer":0,"en":{"q":"For which sacrifice is Sage Dadhichi famous?","o":["Giving up his bones","Giving up a kingdom","Penance","Forest exile"]},"hi":{"q":"ऋषि दधीचि किस त्याग के लिए प्रसिद्ध हैं?","o":["अस्थि दान","राज्य त्याग","तपस्या","वनवास"]}},
+{"answer":1,"en":{"q":"Indra's Vajra was made from whose bones?","o":["Agastya","Dadhichi","Kashyapa","Gautama"]},"hi":{"q":"इन्द्र का वज्र किस ऋषि की अस्थियों से बना था?","o":["अगस्त्य","दधीचि","कश्यप","गौतम"]}},
+{"answer":1,"en":{"q":"Saraswati is chiefly the goddess of what?","o":["Wealth","Knowledge","Power","Agriculture"]},"hi":{"q":"सरस्वती मुख्यतः किसकी देवी मानी जाती हैं?","o":["धन","विद्या","शक्ति","कृषि"]}},
+{"answer":1,"en":{"q":"Lakshmi is chiefly associated with what?","o":["Knowledge","Wealth and prosperity","War","Penance"]},"hi":{"q":"लक्ष्मी जी का सम्बन्ध मुख्यतः किससे है?","o":["ज्ञान","सम्पत्ति और समृद्धि","युद्ध","तपस्या"]}},
+{"answer":1,"en":{"q":"Maa Annapurna is the goddess of what?","o":["Learning","Food and nourishment","Power","Music"]},"hi":{"q":"माँ अन्नपूर्णा किसकी देवी मानी जाती हैं?","o":["विद्या","अन्न और पोषण","शक्ति","संगीत"]}},
+{"answer":0,"en":{"q":"What is another well-known name of Lord Ganesha?","o":["Vighnaharta","Chakradhari","Neelkantha","Madhava"]},"hi":{"q":"भगवान गणेश का एक अन्य प्रसिद्ध नाम क्या है?","o":["विघ्नहर्ता","चक्रधारी","नीलकण्ठ","माधव"]}},
+{"answer":0,"en":{"q":"What is another well-known name of Skanda?","o":["Kartikeya","Narayana","Bhairava","Rudra"]},"hi":{"q":"स्कन्द का एक अन्य प्रसिद्ध नाम क्या है?","o":["कार्तिकेय","नारायण","भैरव","रुद्र"]}},
+{"answer":1,"en":{"q":"Nandi is the foremost devotee of whom?","o":["Vishnu","Shiva","Rama","Krishna"]},"hi":{"q":"नन्दी किस भगवान के परम भक्त माने जाते हैं?","o":["विष्णु","शिव","राम","कृष्ण"]}},
+{"answer":1,"en":{"q":"Garuda is the mount of which deity?","o":["Shiva","Vishnu","Brahma","Surya"]},"hi":{"q":"गरुड़ किस भगवान के वाहन हैं?","o":["शिव","विष्णु","ब्रह्मा","सूर्य"]}},
+{"answer":0,"en":{"q":"From which event did the horse Uchchaihshravas emerge?","o":["The churning of the ocean","The Kurukshetra war","The Ashvamedha","The Rajasuya"]},"hi":{"q":"उच्चैःश्रवा घोड़ा किस घटना से प्रकट हुआ था?","o":["समुद्र मंथन","कुरुक्षेत्र युद्ध","अश्वमेध","राजसूय"]}},
+{"answer":0,"en":{"q":"What is Kamadhenu?","o":["A divine cow","A divine horse","A divine elephant","A divine bird"]},"hi":{"q":"कामधेनु का सम्बन्ध किससे है?","o":["दिव्य गौ","दिव्य अश्व","दिव्य हाथी","दिव्य पक्षी"]}},
+{"answer":1,"en":{"q":"Airavata is the mount of which deity?","o":["Agni","Indra","Varuna","Kubera"]},"hi":{"q":"ऐरावत किस देवता का वाहन है?","o":["अग्नि","इन्द्र","वरुण","कुबेर"]}},
+{"answer":0,"en":{"q":"Kubera is considered the god of what?","o":["Wealth","Fire","Water","Wind"]},"hi":{"q":"कुबेर को किसका देवता माना जाता है?","o":["धन","अग्नि","जल","वायु"]}},
+{"answer":1,"en":{"q":"Yama is the lord of which realm?","o":["Svarga","Yamaloka","Vaikuntha","Kailasa"]},"hi":{"q":"यम को किस लोक का अधिपति माना जाता है?","o":["स्वर्ग","यमलोक","वैकुण्ठ","कैलास"]}},
+{"answer":1,"en":{"q":"Agni Deva is chiefly associated with what?","o":["Water","Fire and sacrifice","Wind","Earth"]},"hi":{"q":"अग्नि देव का मुख्य सम्बन्ध किससे है?","o":["जल","अग्नि और यज्ञ","वायु","पृथ्वी"]}},
+{"answer":1,"en":{"q":"Varuna Deva is chiefly associated with which element?","o":["Fire","Water","Wind","Earth"]},"hi":{"q":"वरुण देव मुख्यतः किस तत्व से सम्बन्धित हैं?","o":["अग्नि","जल","वायु","पृथ्वी"]}},
+{"answer":2,"en":{"q":"Vayu is the deity of which element?","o":["Water","Fire","Air","Space"]},"hi":{"q":"वायु देव किस तत्व के देवता हैं?","o":["जल","अग्नि","वायु","आकाश"]}},
+{"answer":1,"en":{"q":"What is Indra's chief weapon?","o":["Trident","Vajra (thunderbolt)","Discus","Bow"]},"hi":{"q":"इन्द्र देव का मुख्य अस्त्र क्या है?","o":["त्रिशूल","वज्र","चक्र","धनुष"]}},
+{"answer":0,"en":{"q":"What is the name of Surya's charioteer?","o":["Aruna","Garuda","Nandi","Matali"]},"hi":{"q":"भगवान सूर्य के सारथि का नाम क्या है?","o":["अरुण","गरुड़","नन्दी","मातलि"]}},
+{"answer":0,"en":{"q":"Chandra Deva is associated with which celestial body?","o":["Moon","Mars","Venus","Mercury"]},"hi":{"q":"चन्द्र देव का सम्बन्ध किस खगोलीय पिण्ड से है?","o":["चन्द्रमा","मंगल","शुक्र","बुध"]}},
+{"answer":2,"en":{"q":"How many grahas make up the Navagraha?","o":["7","8","9","10"]},"hi":{"q":"नवग्रह में कुल कितने ग्रह माने जाते हैं?","o":["7","8","9","10"]}},
+{"answer":1,"en":{"q":"What are Rahu and Ketu traditionally considered?","o":["Moons","Shadow planets","Lunar mansions","Stars"]},"hi":{"q":"राहु और केतु को परम्परागत रूप से क्या माना जाता है?","o":["उपग्रह","छाया ग्रह","नक्षत्र","तारा"]}}
 ];
